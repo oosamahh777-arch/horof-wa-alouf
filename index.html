@@ -74,19 +74,16 @@
                 <div class="hidden md:flex items-center gap-5 text-sm font-extrabold text-slate-300">
                     <button onclick="goToStartScreen()" class="hover:text-sky-400 transition">الرئيسية</button>
                     <button onclick="goToCategorySetup()" class="hover:text-sky-400 transition">العب</button>
-                    <button onclick="openQuestionBankModal()" class="hover:text-sky-400 transition">بنك الأسئلة</button>
                 </div>
             </div>
 
             <div class="flex items-center gap-2 shrink-0">
                 <button
-                    onclick="openQuestionBankModal()"
-                    title="بنك الأسئلة"
-                    class="px-3.5 py-2 rounded-xl bg-blue-950 hover:bg-blue-900 text-sky-300 border border-blue-700/60 transition text-xs font-black flex items-center gap-1.5 active:scale-95"
+                    onclick="goToCategorySetup()"
+                    class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white border border-blue-400/40 transition text-xs font-black flex items-center gap-1.5 active:scale-95"
                 >
-                    <span>📚</span>
-                    <span>الأسئلة</span>
-                    <span id="totalBankCountBadge" class="bg-blue-600 text-white text-[10px] font-black px-1.5 py-0.5 rounded-full tabular-nums">0</span>
+                    <span>🎮</span>
+                    <span>ابدأ التحدي</span>
                 </button>
             </div>
         </div>
@@ -181,12 +178,12 @@
                     </button>
 
                     <button
-                        onclick="openQuestionBankModal()"
+                        onclick="autoPickRandom10AndStart()"
                         class="dock-card-tilt bg-blue-950 hover:bg-blue-900 text-sky-200 border border-blue-600/50 rounded-2xl p-3.5 shadow-lg transition active:scale-95 flex flex-col items-center justify-center min-h-[82px] col-span-2 sm:col-span-1"
                     >
                         <div class="dock-card-untilt text-center">
-                            <div class="text-sm font-black leading-tight">بنك الأسئلة</div>
-                            <div class="text-[10px] font-bold text-blue-300 mt-0.5">إضافة وتصفح</div>
+                            <div class="text-sm font-black leading-tight">تحدي الفرق</div>
+                            <div class="text-[10px] font-bold text-blue-300 mt-0.5">باور • TU • فالكونز</div>
                         </div>
                     </button>
                 </div>
@@ -417,49 +414,20 @@
                         </span>
                     </div>
 
-                    <div class="bg-slate-950 rounded-2xl p-3.5 border border-blue-900/60 flex flex-col items-center gap-3">
-                        <div class="w-28 h-28 rounded-2xl qr-pattern border-4 border-sky-400 p-2 flex items-center justify-center relative bg-white">
-                            <div class="bg-slate-950 px-2 py-1 rounded-lg border border-sky-400 text-[10px] font-black text-sky-300 shadow-xs">
-                                SCAN ME
-                            </div>
-                        </div>
+                <div id="soundChallengeBox" class="hidden bg-blue-950/60 border border-sky-700/60 rounded-2xl p-4 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-black text-sky-200">🔊 مقطع صوتي للمستمع</span>
                         <button
-                            id="scanBarcodeBtn"
-                            onclick="revealBarcodeContent()"
-                            class="w-full max-w-xs py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-black shadow-sm transition active:scale-95"
+                            type="button"
+                            onclick="playCurrentQuestionSound()"
+                            class="px-3.5 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-black transition active:scale-95"
                         >
-                            📷 تصوير الباركود
+                            ▶️ شغّل الصوت الآن
                         </button>
                     </div>
-
-                    <div id="barcodeScannedCard" class="hidden bg-slate-950 rounded-2xl p-3.5 border border-blue-800/70 space-y-2.5 animate-pop">
-                        <div class="flex items-center gap-3">
-                            <div id="barcodeSceneVisual" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-800 text-white flex items-center justify-center text-3xl shrink-0 shadow-xs">
-                                🎶
-                            </div>
-                            <div class="min-w-0 flex-1">
-                                <div class="text-[10px] font-extrabold text-sky-400">الاسم / العمل المطلوب</div>
-                                <div id="barcodeTitleText" class="text-sm font-black text-white leading-snug">أغنية معروفة</div>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center gap-2.5 bg-slate-900 rounded-xl p-2.5 border border-slate-800">
-                            <div id="barcodeArtistAvatar" class="w-11 h-11 rounded-xl bg-blue-950 border border-blue-700/60 flex items-center justify-center text-2xl shrink-0">
-                                🎤
-                            </div>
-                            <div>
-                                <div class="text-[10px] font-bold text-slate-400">المغني / الشخصية</div>
-                                <div id="barcodeArtistName" class="text-xs font-black text-sky-200">فنان معروف</div>
-                            </div>
-                        </div>
-
-                        <div class="bg-blue-950/60 border border-blue-800/60 rounded-xl p-2.5">
-                            <div class="text-[10px] font-black text-sky-300 mb-0.5">كيف تشرحها بدون كلام؟</div>
-                            <p id="barcodeHowToActText" class="text-xs font-bold text-slate-200 leading-relaxed">
-                                مثّل الفكرة بحركات واضحة دون نطق أي حرف.
-                            </p>
-                        </div>
-                    </div>
+                    <p class="text-[11px] font-bold text-slate-300">
+                        استمع إلى النغمة/الإشارة الصوتية ثم خمّن مصدرها أو معناها قبل كشف الإجابة.
+                    </p>
                 </div>
 
                 <div class="space-y-1.5">
@@ -664,7 +632,7 @@
                     {
                         id: "player_name_cat",
                         name: "اسم اللاعب",
-                        icon: "👟",
+                        icon: "🪪",
                         desc: "تخمين اسم اللاعب من أبرز أرقامه وأنديته ومحطاته الكروية الشهيرة.",
                         questions: {
                             200: [
@@ -684,7 +652,7 @@
                     {
                         id: "players_challenge_cat",
                         name: "تحدي اللاعبين",
-                        icon: "🔥",
+                        icon: "⚔️",
                         desc: "مقارنات وتحديات بين اللاعبين والمنتقالات والبطولات التي حققوها.",
                         questions: {
                             200: [
@@ -1075,7 +1043,7 @@
                     {
                         id: "fortnite_game_cat",
                         name: "فورتنايت",
-                        icon: "🧱",
+                        icon: "🪂",
                         desc: "أطوار ومصطلحات وعناصر لعبة فورتنايت (Fortnite).",
                         questions: {
                             200: [
@@ -1122,7 +1090,7 @@
                     {
                         id: "al_hofra_series_cat",
                         name: "الحفرة",
-                        icon: "🕳️",
+                        icon: "🎬",
                         desc: "أسئلة وتحديات عن المسلسل التركي الشهير «الحفرة» (Çukur).",
                         questions: {
                             200: [
@@ -1142,7 +1110,7 @@
                     {
                         id: "bab_al_hara_cat",
                         name: "باب الحارة",
-                        icon: "🏘️",
+                        icon: "🧔🏻",
                         desc: "شخصيات وحارات ومواقف من المسلسل الشامي الشهير «باب الحارة».",
                         questions: {
                             200: [
@@ -1333,19 +1301,19 @@
                         id: "prophets_stories",
                         name: "قصص الأنبياء",
                         icon: "✨",
-                        desc: "مواقف وعِبر من قصص الأنبياء عليهم السلام.",
+                        desc: "أسئلة جديدة ومتنوعة من قصص الأنبياء عليهم السلام.",
                         questions: {
                             200: [
                                 { q: "من النبي الذي ابتلعه الحوت ثم نجا بفضل الله؟", a: "يونس عليه السلام", extra: "دعا ربه في الظلمات." },
                                 { q: "من النبي الذي أُوتي ملكاً عظيماً وفهم منطق الطير؟", a: "سليمان عليه السلام", extra: "عليه وعلى نبينا أفضل الصلاة والسلام." }
                             ],
                             400: [
-                                { q: "من النبي الذي اشتهر بالصبر على البلاء؟", a: "أيوب عليه السلام", extra: "ضرب به المثل في الصبر والاحتساب." },
-                                { q: "من النبي الملقب بكليم الله؟", a: "موسى عليه السلام", extra: "كلّمه الله تكليماً." }
+                                { q: "ما اسم السفينة العظيمة التي صنعها نوح عليه السلام بأمر الله؟", a: "فلك نوح (السفينة)", extra: "نجا فيها المؤمنون ومن كل زوجين اثنين." },
+                                { q: "من النبي الذي بنى الكعبة المشرفة مع ابنه إسماعيل عليهما السلام؟", a: "إبراهيم عليه السلام", extra: "رفع قواعد البيت من مكة." }
                             ],
                             600: [
-                                { q: "من النبي الذي بُعث إلى قوم ثمود وكانت معجزته الناقة؟", a: "صالح عليه السلام", extra: "أُرسلت ناقة الله آية لقومه." },
-                                { q: "من النبي الذي كان يُعرف بتأويل الرؤى في مصر؟", a: "يوسف عليه السلام", extra: "له سورة كاملة باسمه في القرآن الكريم." }
+                                { q: "ما القميص أو الآية التي ارتبطت بعودة البصر ليعقوب عليه السلام؟", a: "قميص يوسف عليه السلام", extra: "أُلقِي على وجهه فارتد بصيراً." },
+                                { q: "ما العصا التي تحولت بإذن الله أمام فرعون وسحرته؟", a: "عصا موسى عليه السلام", extra: "تلقف ما يأفكون." }
                             ]
                         }
                     }
@@ -1410,6 +1378,153 @@
                         id: "power_team_cat",
                         name: "فريق باور",
                         icon: "⚡",
+                        desc: "أسئلة عن فريق باور سبورت (POWR)، قصر باور، وأبرز أعضائه مثل شونق ومجرم قيمز.",
+                        questions: {
+                            200: [
+                                { q: "من أبرز صناع المحتوى المعروفين في باور سبورت ومجتمع قصر باور؟", a: "شونق (أحمد شونق) ومجرم قيمز (ريان الأحمري)", extra: "إلى جانب أعضاء معروفين مثل فيرفول وأبو عابد ودحومي999." },
+                                { q: "ما اسم المكان أو الفكرة الشهيرة المرتبطة بتجمّع أعضاء باور وتحدياتهم؟", a: "قصر باور / باور سبورت (POWR)", extra: "من أشهر فرق المحتوى والرياضات الإلكترونية السعودية." }
+                            ],
+                            400: [
+                                { q: "ما اسم صانع المحتوى السعودي المعروف بلقب «مجرم قيمز» في مجتمع باور؟", a: "ريان الأحمري (مجرم قيمز)", extra: "من الأسماء المعروفة جداً في مقاطع وتحديات الشباب." },
+                                { q: "ما اسم صانع المحتوى السعودي الشهير بلقب «شونق» في باور؟", a: "أحمد شونق", extra: "من أبرز وجوه باور في المقاطع والتحديات." }
+                            ],
+                            600: [
+                                { q: "من الأسماء المعروفة في مقاطع وتحديات باور بجانب شونق ومجرم قيمز؟", a: "فيرفول، أبو عابد، أبو خليل، ودحومي999", extra: "تجمعهم فعاليات ومقاطع وتحديات متنوعة." },
+                                { q: "ما الاختصار الإنجليزي المعروف لفريق باور؟", a: "POWR", extra: "فريق سعودي معروف في المحتوى والألعاب." }
+                            ]
+                        }
+                    },
+                    {
+                        id: "falcons_team_cat",
+                        name: "فريق فالكونز",
+                        icon: "🦅",
+                        desc: "أسئلة عن فريق فالكونز (Team Falcons)، بطولاته، وأبرز أعضائه وصناع محتواه.",
+                        questions: {
+                            200: [
+                                { q: "من أشهر صناع المحتوى المرتبطين بفريق فالكونز؟", a: "بندريتا، أبو عمر، أبو عبير، وعزيز", extra: "إلى جانب أعضاء آخرين في الفريق." },
+                                { q: "في أي دولة يقع مقر نادي فريق فالكونز (Team Falcons)؟", a: "المملكة العربية السعودية", extra: "من أبرز منظمات الرياضات الإلكترونية السعودية." }
+                            ],
+                            400: [
+                                { q: "بأي بطولة عالمية كبرى تُوّج فريق فالكونز وحقق فيها إنجازاً لافتاً؟", a: "كأس العالم للرياضات الإلكترونية (Esports World Cup)", extra: "تألق الفريق في المنافسات العالمية." },
+                                { q: "من الأسماء المعروفة في مقاطع وفعاليات فريق فالكونز؟", a: "دربحه، للي، فواز، وصليح", extra: "يظهرون في تحديات وسلاسل مثل الغالي والرخيص وغيرها." }
+                            ],
+                            600: [
+                                { q: "ما رمز وشعار نادي فريق فالكونز (Falcons)؟", a: "الصقر باللون الأخضر", extra: "مستوحى من الصقور والهوية السعودية." },
+                                { q: "في أي لعبة تنافسية حقق فريق فالكونز ألقاباً وبطولات عالمية بارزة أيضاً؟", a: "روكت ليق (Rocket League) والرياضات الإلكترونية", extra: "يملك فرقاً وتنافسات في عدة ألعاب." }
+                            ]
+                        }
+                    },
+                    {
+                        id: "tuyo_team_cat",
+                        name: "فريق تو يو (TU)",
+                        icon: "🅰️",
+                        desc: "أسئلة عن فريق تو يو / TU وأعضائه ومشاركاته في التحديات ودوري صناع المحتوى.",
+                        questions: {
+                            200: [
+                                { q: "ما الاختصار الإنجليزي المعروف لفريق «تي يو / تو يو»؟", a: "TU", extra: "فريق سعودي معروف في المحتوى والتحديات." },
+                                { q: "من أبرز الأسماء المرتبطة بفريق TU في التحديات والمقاطع؟", a: "توبز، ياسر مخ، هنودي، وأبو تريك", extra: "يشاركون في سباقات الأسئلة وتحديات الفرق." }
+                            ],
+                            400: [
+                                { q: "في أي بطولة أو فعالية ظهرت مواجهات فرق مثل TU وباور وفالكونز؟", a: "دوري صناع المحتوى وفعاليات صناع المحتوى", extra: "تجمع فرق المحتوى السعودية في منافسات وتحديات." },
+                                { q: "من الأسماء المعروفة بقوة حضورها في تحديات ومسابقات فريق TU؟", a: "توبز وياسر مخ", extra: "ظهرا في عدة سباقات أسئلة وتحديات." }
+                            ],
+                            600: [
+                                { q: "كيف يظهر فريق TU في مقاطع التحديات والسباقات؟", a: "في تحديات الأسئلة والمواجهات الجماعية بين الفرق", extra: "يتنافس أعضاؤه في اختبارات السرعة والذكاء." },
+                                { q: "من الأسماء المرتبطة بتحديات ومقاطع فريق TU بجانب توبز وياسر؟", a: "هنودي وأبو تريك", extra: "من الأسماء المعروفة في مقاطع التحديات." }
+                            ]
+                        }
+                    }
+                ]
+            },
+            {
+                id: "entertainment_cat",
+                name: "ترفيه وتحديات",
+                icon: "🎭",
+                subCategories: [
+                    {
+                        id: "fix_mistake_cat",
+                        name: "صحّح الخطأ",
+                        icon: "🛠️",
+                        desc: "عبارات مختلفة فيها معلومة خاطئة؛ اكتشف الخطأ وصحّحه بشكل صحيح!",
+                        questions: {
+                            200: [
+                                { q: "صحّح الخطأ: «تقع مصر في قارة آسيا». ما التصحيح الصحيح؟", a: "خطأ؛ تقع مصر في قارة أفريقيا", extra: "أفريقيا هي القارة الأساسية لمصر." },
+                                { q: "صحّح الخطأ: «عدد أيام الأسبوع 8 أيام». ما التصحيح الصحيح؟", a: "خطأ؛ عدد أيام الأسبوع 7 أيام", extra: "السبت، الأحد، الاثنين، الثلاثاء، الأربعاء، الخميس، الجمعة." }
+                            ],
+                            400: [
+                                { q: "صحّح الخطأ: «يغلي الماء النقي عند درجة 50 مئوية». ما التصحيح الصحيح؟", a: "خطأ؛ يغلي الماء النقي عند 100 درجة مئوية عند مستوى سطح البحر", extra: "100°C هي درجة غليان الماء القياسية." },
+                                { q: "صحّح الخطأ: «كوكب المريخ هو أكبر كواكب المجموعة الشمسية». ما التصحيح الصحيح؟", a: "خطأ؛ المشتري هو أكبر كواكب المجموعة الشمسية", extra: "المشتري أضخم الكواكب في مجموعتنا الشمسية." }
+                            ],
+                            600: [
+                                { q: "صحّح الخطأ: «تقع مدينة طوكيو في كوريا الجنوبية». ما التصحيح الصحيح؟", a: "خطأ؛ تقع مدينة طوكيو في اليابان وهي عاصمتها", extra: "عاصمة كوريا الجنوبية هي سيول." },
+                                { q: "صحّح الخطأ: «مضيق جبل طارق يربط البحر الأحمر بالمحيط الهندي». ما التصحيح الصحيح؟", a: "خطأ؛ يربط البحر الأبيض المتوسط بالمحيط الأطلسي", extra: "مضيق باب المندب يرتبط بالبحر الأحمر." }
+                            ]
+                        }
+                    },
+                    {
+                        id: "gulf_art_cat",
+                        name: "فن خليجي",
+                        icon: "🎶",
+                        desc: "فنون وألوان وموروث وإيقاعات وفنانون من الفن الخليجي.",
+                        questions: {
+                            200: [
+                                { q: "ما الآلة الوترية الأساسية في الجلسات والفن الخليجي؟", a: "العود", extra: "أساس الطرب والجلسات الخليجية." },
+                                { q: "ما الفن الشعبي الإيقاعي المعروف في الخليج ويُؤدى بصفوف متقابلة وحماس؟", a: "العرضة / السامري / الخطوة", extra: "تختلف الألوان حسب المنطقة والمناسبة." }
+                            ],
+                            400: [
+                                { q: "ماذا يُسمى اللون الغنائي الذي يُؤدى غالباً في جلسات السمر على إيقاعات محددة؟", a: "الجلسة / السامري / الصوت / العدني", extra: "ألوان فنية عريقة في المنطقة." },
+                                { q: "ما اسم الآلة الإيقاعية التي تُضرب باليد وتُستخدم بكثرة في الفنون الشعبية؟", a: "المرواس / الطار / الدف", extra: "تضبط الإيقاع وتمنحه حيوية." }
+                            ],
+                            600: [
+                                { q: "ما الفن البحري التقليدي الشهير في الخليج المرتبط برحلات الغوص والبحر؟", a: "الفجري / النهمة", extra: "من الفنون البحرية الأصيلة." },
+                                { q: "ما الذي يميز «الجلسة» الخليجية عن الحفل الكبير؟", a: "القرب والبساطة والطرب المباشر والعود والإيقاع", extra: "تُقام غالباً في أجواء حميمية." }
+                            ]
+                        }
+                    },
+                    {
+                        id: "thinking_cat",
+                        name: "تفكير",
+                        icon: "🧠",
+                        desc: "أسئلة ذكاء ومنطق وسرعة بديهة وتفكير خارج الصندوق.",
+                        questions: {
+                            200: [
+                                { q: "شيء يمشي بلا أقدام ويدخل الآذان بلا استئذان؟", a: "الصوت", extra: "ينتقل عبر الهواء." },
+                                { q: "ما الشيء الذي كلما زاد نقص؟", a: "العمر أو الحفرة", extra: "كلما مر الوقت زاد العمر وقصرت المدة." }
+                            ],
+                            400: [
+                                { q: "أب وأم لديهما 6 أبناء ذكور، ولكل ابن أخت واحدة؛ كم عدد الأبناء في العائلة كاملة؟", a: "7 أبناء (6 أولاد وبنت واحدة)", extra: "لأن البنت أخت لجميع الأولاد الستة." },
+                                { q: "إذا كان هناك 3 تفاحات وأخذت منها تفاحتين، فكم تفاحة معك؟", a: "تفاحتان", extra: "لأنك أخذت اثنتين فقط." }
+                            ],
+                            600: [
+                                { q: "قطار طوله 100 متر يسير بسرعة 100 كم/ساعة؛ كم يحتاج ليقطع مسافة 100 كيلومتر بنفس السرعة؟", a: "ساعة واحدة", extra: "100 كم بسرعة 100 كم في الساعة = ساعة." },
+                                { q: "ما العدد الذي إذا ضربته في نفسه ثم أضفت إليه 10 يصبح الناتج 35؟", a: "5 (لأن 5×5 = 25، و25+10 = 35)", extra: "تفكير رياضي سريع." }
+                            ]
+                        }
+                    },
+                    {
+                        id: "guess_sound_cat",
+                        name: "خمّن الصوت",
+                        icon: "🔊",
+                        desc: "اضغط على زر تشغيل الصوت للاستماع إلى النغمة/الإشارة الصوتية وتخمينها!",
+                        questions: {
+                            200: [
+                                { q: "اضغط «شغّل الصوت الآن» واستمع إلى نبضات الساعة المتتابعة؛ ما الذي يحاكي هذا الصوت؟", a: "دقات ساعة / منبه", extra: "نبضات منتظمة متتابعة.", soundPattern: "tick" },
+                                { q: "اضغط «شغّل الصوت الآن» واستمع إلى نغمة الإنذار الصاعدة؛ ما الذي يشبه هذا الصوت؟", a: "تنبيه أو إنذار تصاعدي", extra: "تردد يصعد تدريجياً.", soundPattern: "alarm" }
+                            ],
+                            400: [
+                                { q: "اضغط «شغّل الصوت الآن» واستمع إلى نغمة الإشعار المزدوجة؛ ماذا تمثل هذه النغمة؟", a: "إشعار رسالة أو تنبيه سريع", extra: "نغمتان متتاليتان سريعتان.", soundPattern: "notify" },
+                                { q: "اضغط «شغّل الصوت الآن» واستمع إلى نبضات السونار؛ ما الذي يشبه هذا الصوت؟", a: "رادار أو سونار بحري / نبض استشعار", extra: "نبضة صافية يتبعها صدى خفيف.", soundPattern: "sonar" }
+                            ],
+                            600: [
+                                { q: "اضغط «شغّل الصوت الآن» واستمع إلى التتابع الموسيقي؛ ما نوع الإشارة المسموعة؟", a: "سلم أو لحن صاعد ثلاثي", extra: "ثلاث نغمات متصاعدة.", soundPattern: "chime" },
+                                { q: "اضغط «شغّل الصوت الآن» واستمع إلى هبوط التردد؛ ماذا يصف هذا الصوت؟", a: "هبوط أو إغلاق طاقة / نهاية إشارة", extra: "تردد ينخفض من الأعلى للأسفل.", soundPattern: "powerdown" }
+                            ]
+                        }
+                    },
+                    {
+                        id: "power_team_cat",
+                        name: "فريق باور",
+                        icon: "🔋",
                         desc: "تحديات وأسئلة عن فريق باور ومنافساته وأجواء التحدي والبطولات.",
                         questions: {
                             200: [
@@ -2435,33 +2550,98 @@
                 qPromptLabel.textContent = "نص السؤال:";
             }
 
+            const soundBox = document.getElementById("soundChallengeBox");
+            if (qData.soundPattern) {
+                soundBox.classList.remove("hidden");
+            } else {
+                soundBox.classList.add("hidden");
+            }
+
             document.getElementById("questionTextBox").textContent = qData.q;
-            document.getElementById("answerTextBox").textContent = qData.a;
-            document.getElementById("answerExtraBox").textContent = qData.extra || "";
-            document.getElementById("answerRevealBox").classList.add("hidden");
-            document.getElementById("revealAnswerBtn").classList.remove("hidden");
+        function playCurrentQuestionSound() {
+            const pattern = currentQuestionObj && currentQuestionObj.data ? currentQuestionObj.data.soundPattern : "chime";
+            try {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+                const now = ctx.currentTime;
 
-            qTimeRemaining = 60;
-            updateTimerUI();
-
-            hideAllSections();
-            document.getElementById("questionScreen").classList.remove("hidden");
-            window.scrollTo({ top: 0, behavior: "smooth" });
-
-            startQuestionTimer();
-        }
-
-        function revealBarcodeContent() {
-            if (!currentQuestionObj || !currentQuestionObj.data) return;
-            playTone("click");
-            const d = currentQuestionObj.data;
-            document.getElementById("barcodeSceneVisual").textContent = d.sceneEmoji || "🎬";
-            document.getElementById("barcodeTitleText").textContent = d.a || "مطلوب تمثيلها بدون كلام";
-            document.getElementById("barcodeArtistAvatar").textContent = d.artistEmoji || "🎤";
-            document.getElementById("barcodeArtistName").textContent = d.artistName || "شخصية / فنان";
-            document.getElementById("barcodeHowToActText").textContent = d.howToAct || d.extra || "مثّل الفكرة بحركات واضحة دون التحدث.";
-            document.getElementById("barcodeScannedCard").classList.remove("hidden");
-            document.getElementById("scanBarcodeBtn").textContent = "✅ تم تصوير الباركود";
+                if (pattern === "tick") {
+                    [0, 0.25, 0.5, 0.75].forEach(offset => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.type = "square";
+                        osc.frequency.setValueAtTime(920, now + offset);
+                        gain.gain.setValueAtTime(0.08, now + offset);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.06);
+                        osc.start(now + offset);
+                        osc.stop(now + offset + 0.06);
+                    });
+                } else if (pattern === "alarm") {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.type = "sawtooth";
+                    osc.frequency.setValueAtTime(340, now);
+                    osc.frequency.linearRampToValueAtTime(860, now + 0.65);
+                    gain.gain.setValueAtTime(0.09, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+                    osc.start(now);
+                    osc.stop(now + 0.7);
+                } else if (pattern === "notify") {
+                    [0, 0.16].forEach((offset, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.type = "sine";
+                        osc.frequency.setValueAtTime(idx === 0 ? 660 : 880, now + offset);
+                        gain.gain.setValueAtTime(0.11, now + offset);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.14);
+                        osc.start(now + offset);
+                        osc.stop(now + offset + 0.14);
+                    });
+                } else if (pattern === "sonar") {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.type = "sine";
+                    osc.frequency.setValueAtTime(1180, now);
+                    osc.frequency.exponentialRampToValueAtTime(740, now + 0.55);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+                    osc.start(now);
+                    osc.stop(now + 0.6);
+                } else if (pattern === "powerdown") {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.type = "triangle";
+                    osc.frequency.setValueAtTime(720, now);
+                    osc.frequency.exponentialRampToValueAtTime(160, now + 0.75);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
+                    osc.start(now);
+                    osc.stop(now + 0.8);
+                } else {
+                    [440, 554.37, 659.25].forEach((freq, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.type = "triangle";
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.15);
+                        gain.gain.setValueAtTime(0.1, now + idx * 0.15);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.15 + 0.25);
+                        osc.start(now + idx * 0.15);
+                        osc.stop(now + idx * 0.15 + 0.25);
+                    });
+                }
+            } catch (_) {}
         }
 
         function startQuestionTimer() {
