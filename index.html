@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>حروف وألوف • تحدي الفئات</title>
+    <title>حروف وألوف • ساحة التحدي</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,13 +14,13 @@
             -webkit-tap-highlight-color: transparent;
         }
         body {
-            background: #f3f4f6;
+            background: #060a13;
             min-height: 100vh;
             margin: 0;
-            color: #0f172a;
+            color: #f1f5f9;
         }
         .hero-gradient {
-            background: linear-gradient(105deg, #e53935 0%, #f4511e 52%, #fb8c00 100%);
+            background: linear-gradient(120deg, #050811 0%, #0b1936 52%, #1d4ed8 100%);
         }
         .dock-card-tilt {
             transform: skewX(-8deg);
@@ -32,7 +32,7 @@
             width: 6px;
         }
         .custom-scroll::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
+            background: #334155;
             border-radius: 9999px;
         }
         @keyframes popIn {
@@ -54,27 +54,27 @@
     </style>
 </head>
 <body>
-    <!-- شريط التنقل العلوي للموقع (شعار ثابت غير قابل للتعديل من الواجهة) -->
-    <nav class="bg-white/95 backdrop-blur-xs border-b border-slate-200 sticky top-0 z-30">
+    <!-- شريط التنقل العلوي للموقع (شعار ثابت غير قابل للتعديل من الواجهة، هوية سوداء وزرقاء) -->
+    <nav class="bg-slate-950/95 backdrop-blur-xs border-b border-blue-900/60 sticky top-0 z-30">
         <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
             <div class="flex items-center gap-5 min-w-0">
                 <div class="flex items-center gap-2.5 shrink-0 select-none">
                     <div
                         aria-label="شعار حروف وألوف"
-                        class="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-500 to-amber-500 text-white font-black flex items-center justify-center shadow-sm border border-amber-200"
+                        class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 via-sky-500 to-slate-900 text-white font-black flex items-center justify-center shadow-md border border-blue-400/40"
                     >
                         <span class="text-base font-black leading-none">ح أ</span>
                     </div>
                     <button onclick="goToStartScreen()" class="text-right">
-                        <div class="text-lg font-black text-rose-600 leading-none">حروف وألوف</div>
-                        <div class="text-[11px] font-bold text-slate-400 mt-0.5">حروف • ألوف • فئات</div>
+                        <div class="text-lg font-black text-sky-400 leading-none">حروف وألوف</div>
+                        <div class="text-[11px] font-bold text-slate-400 mt-0.5">ساحة التحدي • أزرق وأسود</div>
                     </button>
                 </div>
 
-                <div class="hidden md:flex items-center gap-5 text-sm font-extrabold text-slate-700">
-                    <button onclick="goToStartScreen()" class="hover:text-rose-600 transition">الرئيسية</button>
-                    <button onclick="goToCategorySetup()" class="hover:text-rose-600 transition">العب</button>
-                    <button onclick="openQuestionBankModal()" class="hover:text-rose-600 transition">بنك الأسئلة</button>
+                <div class="hidden md:flex items-center gap-5 text-sm font-extrabold text-slate-300">
+                    <button onclick="goToStartScreen()" class="hover:text-sky-400 transition">الرئيسية</button>
+                    <button onclick="goToCategorySetup()" class="hover:text-sky-400 transition">العب</button>
+                    <button onclick="openQuestionBankModal()" class="hover:text-sky-400 transition">بنك الأسئلة</button>
                 </div>
             </div>
 
@@ -82,11 +82,11 @@
                 <button
                     onclick="openQuestionBankModal()"
                     title="بنك الأسئلة"
-                    class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition text-xs font-black flex items-center gap-1.5 active:scale-95"
+                    class="px-3.5 py-2 rounded-xl bg-blue-950 hover:bg-blue-900 text-sky-300 border border-blue-700/60 transition text-xs font-black flex items-center gap-1.5 active:scale-95"
                 >
                     <span>📚</span>
                     <span>الأسئلة</span>
-                    <span id="totalBankCountBadge" class="bg-emerald-600 text-white text-[10px] font-black px-1.5 py-0.5 rounded-full tabular-nums">0</span>
+                    <span id="totalBankCountBadge" class="bg-blue-600 text-white text-[10px] font-black px-1.5 py-0.5 rounded-full tabular-nums">0</span>
                 </button>
             </div>
         </div>
@@ -97,24 +97,24 @@
 
         <!-- 1. الصفحة الرئيسية -->
         <section id="startScreen" class="animate-pop">
-            <div class="hero-gradient text-white pt-10 pb-20 px-4 relative overflow-hidden">
+            <div class="hero-gradient text-white pt-10 pb-20 px-4 relative overflow-hidden border-b border-blue-800/40">
                 <div class="max-w-4xl mx-auto text-center space-y-3">
-                    <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-xs border border-white/25 px-4 py-1 rounded-full text-xs font-extrabold">
-                        <span>✨</span>
+                    <div class="inline-flex items-center gap-2 bg-blue-950/80 backdrop-blur-xs border border-blue-400/30 px-4 py-1 rounded-full text-xs font-extrabold text-sky-200">
+                        <span>⚡</span>
                         <span>حياكم الله • صلّوا على النبي ﷺ</span>
                     </div>
-                    <h1 class="text-4xl sm:text-5xl font-black tracking-tight leading-tight drop-shadow-xs">
+                    <h1 class="text-4xl sm:text-5xl font-black tracking-tight leading-tight text-white">
                         حروف وألوف
                     </h1>
-                    <p class="text-base sm:text-lg font-extrabold text-white/95">
+                    <p class="text-base sm:text-lg font-extrabold text-sky-200">
                         الجواب عليك، والتحدي علينا
                     </p>
-                    <p class="text-xs sm:text-sm font-bold text-white/85">
-                        حتى 10 فئات • شقين لكل مستوى (200×2 • 400×2 • 600×2) • 3 وسائل مساعدة
+                    <p class="text-xs sm:text-sm font-bold text-slate-300">
+                        حتى 10 فئات • شقين لكل مستوى (200×2 • 400×2 • 600×2) • كورة، ألعاب، مسلسلات، أفلام، مغنين، ولا كلمة
                     </p>
                 </div>
 
-                <div class="absolute inset-x-0 bottom-0 h-8 bg-[#f3f4f6] rounded-t-[42px]"></div>
+                <div class="absolute inset-x-0 bottom-0 h-8 bg-[#060a13] rounded-t-[42px]"></div>
             </div>
 
             <!-- شريط البطاقات السريعة المائلة أسفل البانر -->
@@ -122,37 +122,37 @@
                 <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
                     <button
                         onclick="quickSelectCategoryAndGo('letters_game')"
-                        class="dock-card-tilt bg-blue-600 hover:bg-blue-700 text-white rounded-2xl p-3.5 shadow-md transition active:scale-95 flex flex-col items-center justify-center min-h-[82px]"
+                        class="dock-card-tilt bg-blue-600 hover:bg-blue-500 text-white rounded-2xl p-3.5 shadow-lg border border-blue-400/30 transition active:scale-95 flex flex-col items-center justify-center min-h-[82px]"
                     >
                         <div class="dock-card-untilt text-center">
                             <div class="text-base font-black leading-tight">حروف</div>
-                            <div class="text-[10px] font-bold text-blue-100 mt-0.5">ألغاز الحروف</div>
+                            <div class="text-[10px] font-bold text-blue-100 mt-0.5">تحدي الحروف</div>
                         </div>
                     </button>
 
                     <button
                         onclick="quickSelectCategoryAndGo('alouf_challenge')"
-                        class="dock-card-tilt bg-amber-400 hover:bg-amber-500 text-slate-950 rounded-2xl p-3.5 shadow-md transition active:scale-95 flex flex-col items-center justify-center min-h-[82px]"
+                        class="dock-card-tilt bg-sky-500 hover:bg-sky-400 text-slate-950 rounded-2xl p-3.5 shadow-lg border border-sky-300/40 transition active:scale-95 flex flex-col items-center justify-center min-h-[82px]"
                     >
                         <div class="dock-card-untilt text-center">
                             <div class="text-base font-black leading-tight">ألوف</div>
-                            <div class="text-[10px] font-bold text-amber-950/80 mt-0.5">تحدي الألوف</div>
+                            <div class="text-[10px] font-bold text-slate-900/80 mt-0.5">تحدي الألوف</div>
                         </div>
                     </button>
 
                     <button
-                        onclick="quickSelectCategoryAndGo('world_cup')"
-                        class="dock-card-tilt bg-emerald-700 hover:bg-emerald-800 text-white rounded-2xl p-3.5 shadow-md transition active:scale-95 flex flex-col items-center justify-center min-h-[82px]"
+                        onclick="quickSelectCategoryAndGo('saudi_league_cat')"
+                        class="dock-card-tilt bg-indigo-700 hover:bg-indigo-600 text-white rounded-2xl p-3.5 shadow-lg border border-indigo-400/30 transition active:scale-95 flex flex-col items-center justify-center min-h-[82px]"
                     >
                         <div class="dock-card-untilt text-center">
-                            <div class="text-sm font-black leading-tight">كأس العالم</div>
-                            <div class="text-[10px] font-bold text-emerald-100 mt-0.5">كورة وبطولات</div>
+                            <div class="text-xs font-black leading-tight">الدوري السعودي</div>
+                            <div class="text-[10px] font-bold text-indigo-200 mt-0.5">كورة ونجوم</div>
                         </div>
                     </button>
 
                     <button
                         onclick="goToCategorySetup()"
-                        class="dock-card-tilt bg-red-700 hover:bg-red-800 text-white rounded-2xl p-3.5 shadow-lg ring-2 ring-white transition active:scale-95 flex flex-col items-center justify-center min-h-[82px]"
+                        class="dock-card-tilt bg-blue-500 hover:bg-blue-400 text-slate-950 rounded-2xl p-3.5 shadow-xl ring-2 ring-sky-300 transition active:scale-95 flex flex-col items-center justify-center min-h-[82px]"
                     >
                         <div class="dock-card-untilt text-center">
                             <div class="text-lg font-black leading-none">+</div>
@@ -162,81 +162,101 @@
 
                     <button
                         onclick="autoPickRandom10AndStart()"
-                        class="dock-card-tilt bg-white hover:bg-slate-50 text-slate-900 border border-slate-200 rounded-2xl p-3.5 shadow-md transition active:scale-95 flex flex-col items-center justify-center min-h-[82px]"
+                        class="dock-card-tilt bg-slate-900 hover:bg-slate-800 text-sky-300 border border-blue-700/60 rounded-2xl p-3.5 shadow-lg transition active:scale-95 flex flex-col items-center justify-center min-h-[82px]"
                     >
                         <div class="dock-card-untilt text-center">
                             <div class="text-sm font-black leading-tight">جولة سريعة</div>
-                            <div class="text-[10px] font-bold text-slate-500 mt-0.5">10 فئات فورية</div>
+                            <div class="text-[10px] font-bold text-slate-400 mt-0.5">10 فئات فورية</div>
                         </div>
                     </button>
 
                     <button
-                        onclick="quickSelectCategoryAndGo('wala_songs_scenes')"
-                        class="dock-card-tilt bg-zinc-800 hover:bg-zinc-900 text-white rounded-2xl p-3.5 shadow-md transition active:scale-95 flex flex-col items-center justify-center min-h-[82px]"
+                        onclick="quickSelectCategoryAndGo('wala_general_cat')"
+                        class="dock-card-tilt bg-zinc-900 hover:bg-zinc-800 text-white border border-blue-800/50 rounded-2xl p-3.5 shadow-lg transition active:scale-95 flex flex-col items-center justify-center min-h-[82px]"
                     >
                         <div class="dock-card-untilt text-center">
                             <div class="text-sm font-black leading-tight">ولا كلمة</div>
-                            <div class="text-[10px] font-bold text-zinc-300 mt-0.5">باركود وتمثيل</div>
+                            <div class="text-[10px] font-bold text-sky-300 mt-0.5">عامة وكروية</div>
                         </div>
                     </button>
 
                     <button
                         onclick="openQuestionBankModal()"
-                        class="dock-card-tilt bg-cyan-500 hover:bg-cyan-600 text-white rounded-2xl p-3.5 shadow-md transition active:scale-95 flex flex-col items-center justify-center min-h-[82px] col-span-2 sm:col-span-1"
+                        class="dock-card-tilt bg-blue-950 hover:bg-blue-900 text-sky-200 border border-blue-600/50 rounded-2xl p-3.5 shadow-lg transition active:scale-95 flex flex-col items-center justify-center min-h-[82px] col-span-2 sm:col-span-1"
                     >
                         <div class="dock-card-untilt text-center">
                             <div class="text-sm font-black leading-tight">بنك الأسئلة</div>
-                            <div class="text-[10px] font-bold text-cyan-50 mt-0.5">إضافة وتصفح</div>
+                            <div class="text-[10px] font-bold text-blue-300 mt-0.5">إضافة وتصفح</div>
                         </div>
                     </button>
                 </div>
 
                 <!-- بطاقة الفرق وبدء اللعب -->
-                <div class="mt-6 bg-white rounded-3xl p-5 border border-slate-200 shadow-xs space-y-4">
+                <div class="mt-6 bg-slate-900/95 rounded-3xl p-5 border border-blue-900/60 shadow-lg space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
-                            <h2 class="text-base font-black text-slate-900">تجهيز الفرق للمواجهة</h2>
-                            <p class="text-xs font-semibold text-slate-500">عدّل أسماء الفرق ثم اختر فئاتك (بما فيها حروف وألوف) وابدأ فوراً</p>
+                            <h2 class="text-base font-black text-white">تجهيز الفرق للمواجهة</h2>
+                            <p class="text-xs font-semibold text-slate-400">عدّل أسماء الفرق ثم اختر فئاتك (بما فيها حروف وألوف، الكورة، الألعاب، المسلسلات، والمغنين)</p>
                         </div>
                         <button
-                            onclick="goToCategorySetup()"
-                            class="px-5 py-3 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-black shadow-sm transition active:scale-95 shrink-0"
+                            onclick="quickSelectCategoryAndGo('wala_general_cat')"
+                            class="dock-card-tilt bg-zinc-900 hover:bg-zinc-800 text-white border border-blue-800/50 rounded-2xl p-3.5 shadow-lg transition active:scale-95 flex flex-col items-center justify-center min-h-[82px]"
+                        >
+                            <div class="dock-card-untilt text-center">
+                                <div class="text-sm font-black leading-tight">ولا كلمة</div>
+                                <div class="text-[10px] font-bold text-sky-300 mt-0.5">عامة وكروية</div>
+                            </div>
+                        </button>
+
+                        <button
+                            onclick="quickSelectCategoryAndGo('fix_mistake_cat')"
+                            class="dock-card-tilt bg-cyan-950 hover:bg-cyan-900 text-cyan-200 border border-cyan-600/50 rounded-2xl p-3.5 shadow-lg transition active:scale-95 flex flex-col items-center justify-center min-h-[82px]"
+                        >
+                            <div class="dock-card-untilt text-center">
+                                <div class="text-sm font-black leading-tight">صحّح الخطأ</div>
+                                <div class="text-[10px] font-bold text-cyan-300 mt-0.5">اكتشف الغلط</div>
+                            </div>
+                        </button>
+
+                        <button
+                            onclick="openQuestionBankModal()"
+                            class="dock-card-tilt bg-blue-950 hover:bg-blue-900 text-sky-200 border border-blue-600/50 rounded-2xl p-3.5 shadow-lg transition active:scale-95 flex flex-col items-center justify-center min-h-[82px] col-span-2 sm:col-span-1"
                         >
                             اختيار الفئات (حتى 10) ⬅️
                         </button>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-3">
-                            <label class="block text-[11px] font-extrabold text-blue-800 mb-1">الفريق الأول</label>
+                        <div class="bg-blue-950/60 border border-blue-800/60 rounded-2xl p-3">
+                            <label class="block text-[11px] font-extrabold text-sky-300 mb-1">الفريق الأول</label>
                             <input
                                 id="team1NameInput"
                                 type="text"
                                 value="الفريق الأزرق"
                                 maxlength="20"
-                                class="w-full bg-white border border-blue-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                class="w-full bg-slate-950 border border-blue-700/60 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                             />
                         </div>
-                        <div class="bg-rose-50/70 border border-rose-200 rounded-2xl p-3">
-                            <label class="block text-[11px] font-extrabold text-rose-800 mb-1">الفريق الثاني</label>
+                        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3">
+                            <label class="block text-[11px] font-extrabold text-blue-300 mb-1">الفريق الثاني</label>
                             <input
                                 id="team2NameInput"
                                 type="text"
-                                value="الفريق الأحمر"
+                                value="الفريق الليلي"
                                 maxlength="20"
-                                class="w-full bg-white border border-rose-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                                class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
                             />
                         </div>
                     </div>
                 </div>
 
-                <!-- عرض سريع لأقسام الفئات المرتبة بنمط البطاقات -->
+                <!-- عرض سريع لأبرز الفئات -->
                 <div class="mt-6 space-y-4">
                     <div class="flex items-center justify-between">
-                        <span class="px-5 py-1.5 rounded-full bg-orange-500 text-white text-xs font-black shadow-xs">
-                            حروف وألوف والفئات المميزة
+                        <span class="px-5 py-1.5 rounded-full bg-blue-600 text-white text-xs font-black shadow-xs">
+                            أبرز الفئات المتاحة
                         </span>
-                        <button onclick="goToCategorySetup()" class="text-xs font-extrabold text-orange-600 hover:underline">
+                        <button onclick="goToCategorySetup()" class="text-xs font-extrabold text-sky-400 hover:underline">
                             عرض جميع الأقسام والفئات ⬅️
                         </button>
                     </div>
@@ -248,25 +268,25 @@
 
         <!-- 2. شاشة اختيار الفئات والتخصصات -->
         <section id="categorySetupScreen" class="hidden max-w-6xl mx-auto px-4 pt-6 space-y-5 animate-pop">
-            <div class="bg-white rounded-3xl p-4 sm:p-5 border border-slate-200 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="bg-slate-900 rounded-3xl p-4 sm:p-5 border border-blue-900/60 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div class="space-y-1">
-                    <h2 class="text-lg font-black text-slate-900">اختر فئات الجولة (الحد الأقصى 10 فئات)</h2>
-                    <p class="text-xs font-bold text-slate-500">اضغط على البطاقة لتحديدها، أو اضغط على أيقونة <span class="text-sky-600 font-black">i</span> لمعرفة وصف الفئة</p>
+                    <h2 class="text-lg font-black text-white">اختر فئات الجولة (الحد الأقصى 10 فئات)</h2>
+                    <p class="text-xs font-bold text-slate-400">اضغط على البطاقة لتحديدها، أو اضغط على أيقونة <span class="text-sky-400 font-black">i</span> لمعرفة وصف الفئة</p>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2">
-                    <span id="selectedCountPill" class="px-3.5 py-2 rounded-xl bg-orange-100 text-orange-900 text-xs font-black tabular-nums">
+                    <span id="selectedCountPill" class="px-3.5 py-2 rounded-xl bg-blue-950 text-sky-300 border border-blue-700/60 text-xs font-black tabular-nums">
                         0 / 10
                     </span>
                     <button
                         onclick="autoPickRandom10()"
-                        class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-black transition active:scale-95"
+                        class="px-3.5 py-2 rounded-xl bg-blue-900/80 hover:bg-blue-800 text-sky-200 border border-blue-600/50 text-xs font-black transition active:scale-95"
                     >
                         🎲 اختيار عشوائي (10)
                     </button>
                     <button
                         onclick="clearSelectedSubs()"
-                        class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-black transition active:scale-95"
+                        class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-black transition active:scale-95"
                     >
                         مسح الكل
                     </button>
@@ -274,20 +294,20 @@
                         id="startBoardBtn"
                         onclick="startJeopardyBoard()"
                         disabled
-                        class="px-4 py-2 rounded-xl bg-emerald-600 disabled:bg-slate-300 disabled:text-slate-500 hover:bg-emerald-700 text-white text-xs font-black shadow-xs transition active:scale-95"
+                        class="px-4 py-2 rounded-xl bg-blue-600 disabled:bg-slate-800 disabled:text-slate-500 hover:bg-blue-500 text-white text-xs font-black shadow-md transition active:scale-95"
                     >
                         ابدأ اللعب 🚀
                     </button>
                 </div>
             </div>
 
-            <div class="bg-slate-900 text-white rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="flex items-center gap-2 text-xs font-extrabold text-amber-300 shrink-0">
+            <div class="bg-slate-950 border border-blue-900/60 text-white rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-2 text-xs font-extrabold text-sky-300 shrink-0">
                     <span>الفئات المختارة:</span>
-                    <span id="selectedNamesPreviewCount" class="text-slate-300 font-bold">(0 فئة)</span>
+                    <span id="selectedNamesPreviewCount" class="text-slate-400 font-bold">(0 فئة)</span>
                 </div>
                 <div id="selectedChipsBox" class="flex flex-wrap gap-1.5">
-                    <span class="text-xs text-slate-400">لم تختر أي فئة بعد...</span>
+                    <span class="text-xs text-slate-500">لم تختر أي فئة بعد...</span>
                 </div>
             </div>
 
@@ -297,27 +317,27 @@
         <!-- 3. شاشة لوحة اللعب الرئيسية -->
         <section id="boardScreen" class="hidden max-w-5xl mx-auto px-4 pt-6 space-y-4 animate-pop">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div id="scoreCardTeam1" class="rounded-2xl p-4 border-2 transition-all bg-blue-50 border-blue-500 shadow-xs">
+                <div id="scoreCardTeam1" class="rounded-2xl p-4 border-2 transition-all bg-blue-950/90 border-blue-500 shadow-md">
                     <div class="flex items-center justify-between">
-                        <span id="displayTeam1Name" class="text-sm font-black text-blue-950 truncate">الفريق الأزرق</span>
+                        <span id="displayTeam1Name" class="text-sm font-black text-white truncate">الفريق الأزرق</span>
                         <span id="turnBadge1" class="text-xs font-extrabold bg-blue-600 text-white px-2.5 py-0.5 rounded-full">دوره</span>
                     </div>
-                    <div id="scoreTeam1" class="text-3xl font-black text-blue-700 mt-1 tabular-nums">0</div>
+                    <div id="scoreTeam1" class="text-3xl font-black text-sky-300 mt-1 tabular-nums">0</div>
                 </div>
 
-                <div id="scoreCardTeam2" class="rounded-2xl p-4 border-2 transition-all bg-white border-slate-200 opacity-85">
+                <div id="scoreCardTeam2" class="rounded-2xl p-4 border-2 transition-all bg-slate-900 border-slate-800 opacity-85">
                     <div class="flex items-center justify-between">
-                        <span id="displayTeam2Name" class="text-sm font-black text-slate-800 truncate">الفريق الأحمر</span>
-                        <span id="turnBadge2" class="text-xs font-extrabold bg-slate-200 text-slate-600 px-2.5 py-0.5 rounded-full hidden">دوره</span>
+                        <span id="displayTeam2Name" class="text-sm font-black text-slate-200 truncate">الفريق الليلي</span>
+                        <span id="turnBadge2" class="text-xs font-extrabold bg-slate-800 text-slate-400 px-2.5 py-0.5 rounded-full hidden">دوره</span>
                     </div>
-                    <div id="scoreTeam2" class="text-3xl font-black text-rose-600 mt-1 tabular-nums">0</div>
+                    <div id="scoreTeam2" class="text-3xl font-black text-blue-400 mt-1 tabular-nums">0</div>
                 </div>
             </div>
 
-            <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-xs">
+            <div class="bg-slate-900 rounded-2xl p-3.5 border border-blue-900/60 shadow-xs">
                 <div class="flex items-center justify-between mb-2.5 px-1">
-                    <span class="text-xs font-black text-slate-700">وسائل المساعدة للفريق الحالي:</span>
-                    <button onclick="switchActiveTeam()" class="text-xs font-extrabold text-indigo-600 hover:underline">
+                    <span class="text-xs font-black text-slate-200">وسائل المساعدة للفريق الحالي:</span>
+                    <button onclick="switchActiveTeam()" class="text-xs font-extrabold text-sky-400 hover:underline">
                         تبديل الدور 🔄
                     </button>
                 </div>
@@ -325,33 +345,33 @@
                     <button
                         id="lifelineDoubleBtn"
                         onclick="activateDoublePoints()"
-                        class="py-2.5 px-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-black transition active:scale-95 flex flex-col items-center gap-0.5"
+                        class="py-2.5 px-2 rounded-xl bg-blue-950 hover:bg-blue-900 border border-blue-700/60 text-sky-200 text-xs font-black transition active:scale-95 flex flex-col items-center gap-0.5 disabled:opacity-40"
                     >
                         <span>🔥 تدبيل ×2</span>
-                        <span id="doubleStatusText" class="text-[10px] font-bold text-amber-700">جاهز</span>
+                        <span id="doubleStatusText" class="text-[10px] font-bold text-blue-300">جاهز</span>
                     </button>
                     <button
                         id="lifelineStealBtn"
                         onclick="activateStealTurn()"
-                        class="py-2.5 px-2 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-300 text-purple-900 text-xs font-black transition active:scale-95 flex flex-col items-center gap-0.5"
+                        class="py-2.5 px-2 rounded-xl bg-indigo-950 hover:bg-indigo-900 border border-indigo-700/60 text-indigo-200 text-xs font-black transition active:scale-95 flex flex-col items-center gap-0.5 disabled:opacity-40"
                     >
                         <span>⚡ سرقة السؤال</span>
-                        <span id="stealStatusText" class="text-[10px] font-bold text-purple-700">جاهز</span>
+                        <span id="stealStatusText" class="text-[10px] font-bold text-indigo-300">جاهز</span>
                     </button>
                     <button
                         id="lifelineTimeBtn"
                         onclick="activateExtraTime()"
-                        class="py-2.5 px-2 rounded-xl bg-cyan-50 hover:bg-cyan-100 border border-cyan-300 text-cyan-900 text-xs font-black transition active:scale-95 flex flex-col items-center gap-0.5"
+                        class="py-2.5 px-2 rounded-xl bg-slate-950 hover:bg-slate-800 border border-sky-700/60 text-sky-200 text-xs font-black transition active:scale-95 flex flex-col items-center gap-0.5 disabled:opacity-40"
                     >
                         <span>⏱️ +20 ثانية</span>
-                        <span id="timeBoostStatusText" class="text-[10px] font-bold text-cyan-700">جاهز</span>
+                        <span id="timeBoostStatusText" class="text-[10px] font-bold text-sky-400">جاهز</span>
                     </button>
                 </div>
             </div>
 
-            <div class="flex items-center justify-between px-1 text-xs font-extrabold text-slate-600">
+            <div class="flex items-center justify-between px-1 text-xs font-extrabold text-slate-400">
                 <span id="remainingTilesText">المتبقي: 0 شق</span>
-                <button onclick="goToCategorySetup()" class="text-orange-600 hover:underline">
+                <button onclick="goToCategorySetup()" class="text-sky-400 hover:underline">
                     تغيير الفئات
                 </button>
             </div>
@@ -361,82 +381,82 @@
 
         <!-- 4. شاشة السؤال / تحدي ولا كلمة بالباركود -->
         <section id="questionScreen" class="hidden max-w-3xl mx-auto px-4 pt-6 space-y-4 animate-pop">
-            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+            <div class="bg-slate-900 rounded-3xl p-5 sm:p-6 border border-blue-900/60 shadow-lg space-y-4">
                 <div class="flex items-center justify-between gap-2">
-                    <span id="qModalCategoryBadge" class="px-3.5 py-1 rounded-full bg-orange-50 text-orange-900 border border-orange-200 text-xs font-black">
+                    <span id="qModalCategoryBadge" class="px-3.5 py-1 rounded-full bg-blue-950 text-sky-300 border border-blue-700/60 text-xs font-black">
                         الفئة
                     </span>
-                    <span id="qModalPointsBadge" class="px-3.5 py-1 rounded-full bg-amber-100 text-amber-950 border border-amber-300 text-xs font-black tabular-nums">
+                    <span id="qModalPointsBadge" class="px-3.5 py-1 rounded-full bg-blue-600 text-white border border-blue-400/40 text-xs font-black tabular-nums">
                         200 نقطة
                     </span>
                 </div>
 
-                <div class="bg-slate-900 text-white rounded-2xl p-3.5 flex items-center justify-between">
+                <div class="bg-slate-950 text-white rounded-2xl p-3.5 border border-slate-800 flex items-center justify-between">
                     <div class="flex items-center gap-3">
-                        <div id="qTimerCircle" class="w-12 h-12 rounded-2xl bg-emerald-500/20 border-2 border-emerald-400 text-emerald-300 flex items-center justify-center font-black text-lg tabular-nums">
+                        <div id="qTimerCircle" class="w-12 h-12 rounded-2xl bg-sky-500/20 border-2 border-sky-400 text-sky-300 flex items-center justify-center font-black text-lg tabular-nums">
                             60
                         </div>
                         <div>
                             <div class="text-xs font-black">الوقت المتبقي</div>
-                            <div id="qTimerStatusLabel" class="text-[11px] text-slate-300 font-semibold">ينكشف الجواب تلقائياً عند الصفر</div>
+                            <div id="qTimerStatusLabel" class="text-[11px] text-slate-400 font-semibold">ينكشف الجواب تلقائياً عند الصفر</div>
                         </div>
                     </div>
                     <button
                         onclick="add15SecondsToCurrentQuestion()"
-                        class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-extrabold transition active:scale-95"
+                        class="px-3 py-1.5 rounded-xl bg-blue-950 hover:bg-blue-900 border border-blue-700/60 text-sky-300 text-xs font-extrabold transition active:scale-95"
                     >
                         +15ث
                     </button>
                 </div>
 
-                <div id="walaKalimaBanner" class="hidden bg-gradient-to-br from-fuchsia-50 to-purple-50 border border-purple-200 rounded-2xl p-4 space-y-3">
+                <div id="walaKalimaBanner" class="hidden bg-blue-950/60 border border-blue-700/60 rounded-2xl p-4 space-y-3">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-black text-purple-900">🤐 تحدي «ولا كلمة» بالباركود</span>
-                        <span id="barcodeCodeLabel" class="text-xs font-mono font-extrabold bg-white px-2.5 py-0.5 rounded-lg border border-purple-200 text-purple-800">
+                        <span class="text-xs font-black text-sky-200">🤐 تحدي «ولا كلمة» بالباركود</span>
+                        <span id="barcodeCodeLabel" class="text-xs font-mono font-extrabold bg-slate-950 px-2.5 py-0.5 rounded-lg border border-blue-700/60 text-sky-300">
                             WK-200-1
                         </span>
                     </div>
 
-                    <div class="bg-white rounded-2xl p-3.5 border border-purple-200/80 flex flex-col items-center gap-3">
-                        <div class="w-28 h-28 rounded-2xl qr-pattern border-4 border-slate-900 p-2 flex items-center justify-center relative">
-                            <div class="bg-white/95 px-2 py-1 rounded-lg border border-slate-900 text-[10px] font-black text-slate-900 shadow-xs">
+                    <div class="bg-slate-950 rounded-2xl p-3.5 border border-blue-900/60 flex flex-col items-center gap-3">
+                        <div class="w-28 h-28 rounded-2xl qr-pattern border-4 border-sky-400 p-2 flex items-center justify-center relative bg-white">
+                            <div class="bg-slate-950 px-2 py-1 rounded-lg border border-sky-400 text-[10px] font-black text-sky-300 shadow-xs">
                                 SCAN ME
                             </div>
                         </div>
                         <button
                             id="scanBarcodeBtn"
                             onclick="revealBarcodeContent()"
-                            class="w-full max-w-xs py-2.5 px-4 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-black shadow-sm transition active:scale-95"
+                            class="w-full max-w-xs py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-black shadow-sm transition active:scale-95"
                         >
                             📷 تصوير الباركود
                         </button>
                     </div>
 
-                    <div id="barcodeScannedCard" class="hidden bg-white rounded-2xl p-3.5 border border-purple-200 space-y-2.5 animate-pop">
+                    <div id="barcodeScannedCard" class="hidden bg-slate-950 rounded-2xl p-3.5 border border-blue-800/70 space-y-2.5 animate-pop">
                         <div class="flex items-center gap-3">
-                            <div id="barcodeSceneVisual" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-600 to-indigo-700 text-white flex items-center justify-center text-3xl shrink-0 shadow-xs">
+                            <div id="barcodeSceneVisual" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-800 text-white flex items-center justify-center text-3xl shrink-0 shadow-xs">
                                 🎶
                             </div>
                             <div class="min-w-0 flex-1">
-                                <div class="text-[10px] font-extrabold text-purple-600">الاسم / العمل المطلوب</div>
-                                <div id="barcodeTitleText" class="text-sm font-black text-slate-900 leading-snug">أغنية: كان يا ما كان</div>
+                                <div class="text-[10px] font-extrabold text-sky-400">الاسم / العمل المطلوب</div>
+                                <div id="barcodeTitleText" class="text-sm font-black text-white leading-snug">أغنية معروفة</div>
                             </div>
                         </div>
 
-                        <div class="flex items-center gap-2.5 bg-slate-50 rounded-xl p-2.5 border border-slate-200/80">
-                            <div id="barcodeArtistAvatar" class="w-11 h-11 rounded-xl bg-amber-100 border border-amber-300 flex items-center justify-center text-2xl shrink-0">
+                        <div class="flex items-center gap-2.5 bg-slate-900 rounded-xl p-2.5 border border-slate-800">
+                            <div id="barcodeArtistAvatar" class="w-11 h-11 rounded-xl bg-blue-950 border border-blue-700/60 flex items-center justify-center text-2xl shrink-0">
                                 🎤
                             </div>
                             <div>
-                                <div class="text-[10px] font-bold text-slate-500">المغني / الشخصية</div>
-                                <div id="barcodeArtistName" class="text-xs font-black text-slate-800">فنان معروف</div>
+                                <div class="text-[10px] font-bold text-slate-400">المغني / الشخصية</div>
+                                <div id="barcodeArtistName" class="text-xs font-black text-sky-200">فنان معروف</div>
                             </div>
                         </div>
 
-                        <div class="bg-amber-50/90 border border-amber-200 rounded-xl p-2.5">
-                            <div class="text-[10px] font-black text-amber-900 mb-0.5">كيف تشرحها بدون كلام؟</div>
-                            <p id="barcodeHowToActText" class="text-xs font-bold text-amber-950 leading-relaxed">
-                                أشِر بإصبعك كأنك تحكي قصة قديمة بدون نطق أي حرف.
+                        <div class="bg-blue-950/60 border border-blue-800/60 rounded-xl p-2.5">
+                            <div class="text-[10px] font-black text-sky-300 mb-0.5">كيف تشرحها بدون كلام؟</div>
+                            <p id="barcodeHowToActText" class="text-xs font-bold text-slate-200 leading-relaxed">
+                                مثّل الفكرة بحركات واضحة دون نطق أي حرف.
                             </p>
                         </div>
                     </div>
@@ -444,7 +464,7 @@
 
                 <div class="space-y-1.5">
                     <div id="qPromptLabel" class="text-xs font-extrabold text-slate-400">نص السؤال:</div>
-                    <p id="questionTextBox" class="text-lg font-black text-slate-900 leading-relaxed bg-slate-50 border border-slate-200/80 rounded-2xl p-4">
+                    <p id="questionTextBox" class="text-lg font-black text-white leading-relaxed bg-slate-950 border border-slate-800 rounded-2xl p-4">
                         جاري تحميل السؤال...
                     </p>
                 </div>
@@ -452,38 +472,38 @@
                 <button
                     id="revealAnswerBtn"
                     onclick="revealCurrentAnswer()"
-                    class="w-full py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-black text-sm transition active:scale-[0.99]"
+                    class="w-full py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-black text-sm transition active:scale-[0.99]"
                 >
                     👁️ إظهار الإجابة الآن
                 </button>
 
-                <div id="answerRevealBox" class="hidden bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-4 space-y-1 animate-pop">
-                    <div class="text-xs font-black text-emerald-800">✅ الإجابة الصحيحة:</div>
-                    <div id="answerTextBox" class="text-lg font-black text-emerald-950"></div>
-                    <div id="answerExtraBox" class="text-xs font-bold text-emerald-800/90"></div>
+                <div id="answerRevealBox" class="hidden bg-blue-950/80 border-2 border-sky-400 rounded-2xl p-4 space-y-1 animate-pop">
+                    <div class="text-xs font-black text-sky-300">✅ الإجابة الصحيحة:</div>
+                    <div id="answerTextBox" class="text-lg font-black text-white"></div>
+                    <div id="answerExtraBox" class="text-xs font-bold text-sky-200/90"></div>
                 </div>
 
                 <div class="pt-1 space-y-2.5">
-                    <div class="text-xs font-extrabold text-slate-500 text-center">لمن تُحتسب النقاط؟</div>
+                    <div class="text-xs font-extrabold text-slate-400 text-center">لمن تُحتسب النقاط؟</div>
                     <div class="grid grid-cols-2 gap-2.5">
                         <button
                             id="awardTeam1Btn"
                             onclick="awardPointsToTeam(1)"
-                            class="py-3 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-black transition active:scale-95 truncate"
+                            class="py-3 px-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-black transition active:scale-95 truncate"
                         >
                             + للفريق الأول
                         </button>
                         <button
                             id="awardTeam2Btn"
                             onclick="awardPointsToTeam(2)"
-                            class="py-3 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-black transition active:scale-95 truncate"
+                            class="py-3 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-black transition active:scale-95 truncate"
                         >
                             + للفريق الثاني
                         </button>
                     </div>
                     <button
                         onclick="awardPointsToTeam(0)"
-                        class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition active:scale-95"
+                        class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-extrabold transition active:scale-95"
                     >
                         ولا فريق (إغلاق الشق والعودة للوحة)
                     </button>
@@ -493,29 +513,29 @@
 
         <!-- 5. شاشة النتائج النهائية -->
         <section id="winnerScreen" class="hidden max-w-xl mx-auto px-4 pt-8 space-y-4 animate-pop text-center">
-            <div class="hero-gradient text-white rounded-3xl p-7 shadow-lg space-y-2">
+            <div class="hero-gradient text-white rounded-3xl p-7 border border-blue-700/50 shadow-lg space-y-2">
                 <div class="text-4xl">🏆</div>
-                <div class="text-xs font-extrabold bg-black/20 inline-block px-3 py-1 rounded-full">
+                <div class="text-xs font-extrabold bg-slate-950/60 inline-block px-3 py-1 rounded-full text-sky-300">
                     نهاية الجولة
                 </div>
                 <h2 id="winnerAnnouncementTitle" class="text-2xl font-black">مبروك للفائز!</h2>
-                <p id="winnerSubText" class="text-xs font-bold text-white/90"></p>
+                <p id="winnerSubText" class="text-xs font-bold text-sky-200"></p>
             </div>
 
-            <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-2.5">
-                <div class="flex items-center justify-between text-sm font-black p-3 rounded-xl bg-blue-50 text-blue-950">
+            <div class="bg-slate-900 rounded-2xl p-4 border border-blue-900/60 space-y-2.5">
+                <div class="flex items-center justify-between text-sm font-black p-3 rounded-xl bg-blue-950 text-sky-200">
                     <span id="finalTeam1Label">الفريق الأزرق</span>
                     <span id="finalTeam1Score" class="tabular-nums">0</span>
                 </div>
-                <div class="flex items-center justify-between text-sm font-black p-3 rounded-xl bg-rose-50 text-rose-950">
-                    <span id="finalTeam2Label">الفريق الأحمر</span>
+                <div class="flex items-center justify-between text-sm font-black p-3 rounded-xl bg-slate-950 text-blue-300">
+                    <span id="finalTeam2Label">الفريق الليلي</span>
                     <span id="finalTeam2Score" class="tabular-nums">0</span>
                 </div>
             </div>
 
             <button
                 onclick="goToStartScreen()"
-                class="w-full py-3.5 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white font-black text-sm shadow-md transition"
+                class="w-full py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-black text-sm shadow-md transition"
             >
                 بدء جولة جديدة 🔄
             </button>
@@ -523,19 +543,19 @@
     </main>
 
     <!-- نافذة معلومات الفئة عند الضغط على زر i -->
-    <div id="categoryInfoModal" class="hidden fixed inset-0 bg-slate-950/65 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-        <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl p-5 space-y-3 animate-pop">
+    <div id="categoryInfoModal" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-blue-800/70 text-white w-full max-w-sm rounded-3xl shadow-2xl p-5 space-y-3 animate-pop">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2">
                     <span id="catInfoIcon" class="text-2xl">🔤</span>
-                    <h3 id="catInfoTitle" class="text-base font-black text-slate-900">اسم الفئة</h3>
+                    <h3 id="catInfoTitle" class="text-base font-black text-sky-300">اسم الفئة</h3>
                 </div>
-                <button onclick="closeCategoryInfoModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-black">✕</button>
+                <button onclick="closeCategoryInfoModal()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-black">✕</button>
             </div>
-            <p id="catInfoDesc" class="text-xs font-bold text-slate-600 leading-relaxed"></p>
+            <p id="catInfoDesc" class="text-xs font-bold text-slate-300 leading-relaxed"></p>
             <button
                 id="catInfoSelectBtn"
-                class="w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-black transition"
+                class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-black transition"
             >
                 اختيار / إلغاء هذه الفئة
             </button>
@@ -543,14 +563,14 @@
     </div>
 
     <!-- نافذة بنك الأسئلة -->
-    <div id="questionBankModal" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 flex items-center justify-center p-3">
-        <div class="bg-white w-full max-w-lg max-h-[88vh] rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-pop">
-            <div class="bg-slate-900 text-white px-4 py-3.5 flex items-center justify-between shrink-0">
+    <div id="questionBankModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-xs z-50 flex items-center justify-center p-3">
+        <div class="bg-slate-900 border border-blue-900/70 text-white w-full max-w-lg max-h-[88vh] rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-pop">
+            <div class="bg-slate-950 text-white px-4 py-3.5 border-b border-blue-900/60 flex items-center justify-between shrink-0">
                 <div class="flex items-center gap-2">
                     <span class="text-lg">📚</span>
                     <div>
-                        <h3 class="text-sm font-black">بنك الأسئلة</h3>
-                        <p class="text-[10px] text-slate-300">إضافة أسئلة عامة وتصفّح الأسئلة المسجلة</p>
+                        <h3 class="text-sm font-black text-sky-300">بنك الأسئلة</h3>
+                        <p class="text-[10px] text-slate-400">إضافة أسئلة عامة وتصفّح الأسئلة المسجلة</p>
                     </div>
                 </div>
                 <button onclick="closeQuestionBankModal()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm">
@@ -559,53 +579,15 @@
             </div>
 
             <div class="p-4 overflow-y-auto custom-scroll space-y-4 flex-1">
-                <div class="bg-amber-50/90 border border-amber-300 rounded-2xl p-3.5 space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-black text-amber-950">➕ إضافة سؤال جديد</span>
-                        <span class="text-[10px] font-bold text-amber-800 bg-amber-200/70 px-2 py-0.5 rounded-full">يُحفظ للجميع</span>
-                    </div>
-
-                    <div>
-                        <label class="block text-[11px] font-extrabold text-slate-700 mb-1">الفئة</label>
-                        <select id="newQSubSelect" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-800"></select>
-                    </div>
-
-                    <div>
-                        <label class="block text-[11px] font-extrabold text-slate-700 mb-1">مستوى الصعوبة</label>
-                        <select id="newQLevelSelect" class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-800">
-                            <option value="200">200 (سهل)</option>
-                            <option value="400">400 (متوسط)</option>
-                            <option value="600">600 (صعب)</option>
-                        </select>
-                    </div>
-
-                    <div>
-                        <label class="block text-[11px] font-extrabold text-slate-700 mb-1">نص السؤال / التحدي</label>
-                        <textarea id="newQTextInput" rows="2" placeholder="اكتب السؤال هنا..." class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-800"></textarea>
-                    </div>
-
-                    <div>
-                        <label class="block text-[11px] font-extrabold text-slate-700 mb-1">الإجابة</label>
-                        <input id="newQAnswerInput" type="text" placeholder="اكتب الإجابة الصحيحة..." class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-800" />
-                    </div>
-
-                    <div>
-                        <label class="block text-[11px] font-extrabold text-slate-700 mb-1">معلومة إضافية / شرح تمثيل (اختياري)</label>
-                        <input id="newQExtraInput" type="text" placeholder="مثال: تلميح أو شرح..." class="w-full bg-white border border-slate-300 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-800" />
-                    </div>
-
-                    <button
-                        onclick="addCustomQuestion()"
-                        class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black transition active:scale-95"
-                    >
-                        حفظ السؤال 💾
-                    </button>
+                <div class="bg-blue-950/50 border border-blue-800/60 rounded-2xl p-3 flex items-center justify-between">
+                    <span class="text-xs font-black text-sky-300">📖 تصفّح الأسئلة الجاهزة المسجلة في الفئات</span>
+                    <span class="text-[11px] font-extrabold text-sky-200 bg-blue-900/70 px-2.5 py-0.5 rounded-full">جاهز للعب</span>
                 </div>
 
                 <div class="space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-black text-slate-800">تصفّح الأسئلة المسجلة</span>
-                        <select id="bankFilterSubSelect" onchange="renderBankQuestionsList()" class="bg-slate-100 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-700">
+                        <span class="text-xs font-black text-slate-200">اختر الفئة لاستعراض أسئلتها</span>
+                        <select id="bankFilterSubSelect" onchange="renderBankQuestionsList()" class="bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-bold text-sky-300">
                             <option value="ALL">كل الفئات</option>
                         </select>
                     </div>
@@ -615,7 +597,7 @@
         </div>
     </div>
 
-    <div id="toastBanner" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white border border-slate-700 px-4 py-2.5 rounded-2xl text-xs font-extrabold shadow-xl z-50 max-w-xs text-center"></div>
+    <div id="toastBanner" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-950 text-sky-200 border border-blue-600/70 px-4 py-2.5 rounded-2xl text-xs font-extrabold shadow-xl z-50 max-w-xs text-center"></div>
 
     <script>
         const SERVER_CUSTOM_QUESTIONS = [];
@@ -630,19 +612,22 @@
                         id: "letters_game",
                         name: "حروف",
                         icon: "🔠",
-                        desc: "تحديات الحروف العربية؛ خمّن الكلمة أو الاسم أو المعلومة التي تبدأ بالحرف المطلوب.",
+                        desc: "تحديات الحروف العربية؛ خمن الاسم أو الكلمة أو المعلومة التي تبدأ بالحرف المطلوب.",
                         questions: {
                             200: [
                                 { q: "كلمة تبدأ بحرف (م) وتعني مكاناً يُحفظ فيه المال بأمان؟", a: "مصرف / بنك", extra: "يبدأ بحرف الميم." },
-                                { q: "اسم كوكب في مجموعتنا الشمسية يبدأ بحرف (ز) وله حلقات شهيرة؟", a: "زحل", extra: "يبدأ بحرف الزاي." }
+                                { q: "كوكب في مجموعتنا الشمسية يبدأ بحرف (ز) وله حلقات واضحة؟", a: "زحل", extra: "يبدأ بحرف الزاي." },
+                                { q: "فصل من فصول السنة يبدأ بحرف (ر) وتزهر فيه النباتات؟", a: "الربيع", extra: "يبدأ بحرف الراء." }
                             ],
                             400: [
-                                { q: "حيوان سريع جداً يبدأ بحرف (ف) ويُعد أسرع الحيوانات البرية؟", a: "الفهد", extra: "يبدأ بحرف الفاء." },
-                                { q: "بحر يقع بين آسيا وأفريقيا ويبدأ بحرف (أ)؟", a: "البحر الأحمر (أو بحر العرب)", extra: "أحد أهم الممرات البحرية." }
+                                { q: "حيوان بري سريع جداً يبدأ بحرف (ف)؟", a: "الفهد", extra: "يبدأ بحرف الفاء." },
+                                { q: "عاصمة أوروبية تبدأ بحرف (ل) ويخترقها نهر التايمز؟", a: "لندن", extra: "عاصمة المملكة المتحدة." },
+                                { q: "أداة موسيقية وترية عربية تبدأ بحرف (ع)؟", a: "العود", extra: "من أشهر الآلات الشرقية." }
                             ],
                             600: [
-                                { q: "مدينة سعودية تاريخية ساحلية تبدأ بحرف (ي) وتُلقب بلؤلؤة الخليج؟", a: "ينبع", extra: "تقع على ساحل البحر الأحمر." },
-                                { q: "معدن ثمين يبدأ بحرف (ب) ويُستخدم بكثرة في المجوهرات الفاخرة؟", a: "البلاتين", extra: "أندر من الذهب في كثير من الأحيان." }
+                                { q: "مدينة ساحلية سعودية تاريخية تبدأ بحرف (ي) وتقع على البحر الأحمر؟", a: "ينبع", extra: "تشتهر بالصناعات والواجهة البحرية." },
+                                { q: "معدن ثمين يبدأ بحرف (ب) ويُستخدم في المجوهرات الفاخرة؟", a: "البلاتين", extra: "يبدأ بحرف الباء." },
+                                { q: "مضيق بحري يربط الخليج العربي بخليج عُمان ويبدأ بحرف (هـ)؟", a: "مضيق هرمز", extra: "ممر بحري استراتيجي مهم." }
                             ]
                         }
                     },
@@ -654,62 +639,583 @@
                         questions: {
                             200: [
                                 { q: "كم صفراً يوجد في العدد ألف (1,000)؟", a: "3 أصفار", extra: "10 × 10 × 10 = 1,000." },
-                                { q: "كم يساوي ألفان وخمسمائة (2,500) مقسوماً على 5؟", a: "500", extra: "25 ÷ 5 = 5 مع صفرين." }
+                                { q: "كم يساوي ألفان وخمسمائة (2,500) مقسوماً على 5؟", a: "500", extra: "25 ÷ 5 = 5 مع صفرين." },
+                                { q: "كم يساوي 4 آلاف زائد 6 آلاف؟", a: "10 آلاف (10,000)", extra: "4,000 + 6,000 = 10,000." }
                             ],
                             400: [
                                 { q: "كم كيلومتراً تقريباً يبلغ محيط الأرض عند خط الاستواء بالآلاف؟", a: "حوالي 40 ألف كيلومتر", extra: "يقارب 40,075 كم." },
-                                { q: "إذا كان معك 10 آلاف وصرفْت 3,500، كم يتبقى معك؟", a: "6,500", extra: "10,000 - 3,500 = 6,500." }
+                                { q: "إذا كان معك 10 آلاف وصرفْت 3,500، كم يتبقى معك؟", a: "6,500", extra: "10,000 - 3,500 = 6,500." },
+                                { q: "كم يساوي نصف الـ 50 ألف؟", a: "25 ألف (25,000)", extra: "50,000 ÷ 2 = 25,000." }
                             ],
                             600: [
                                 { q: "كم يساوي 12 × 1,000 مطروحاً منه 2,000؟", a: "10,000 (عشرة آلاف)", extra: "12,000 - 2,000 = 10,000." },
-                                { q: "في أي ألفية ميلادية نعيش حالياً؟", a: "الألفية الثالثة الميلادية", extra: "بدأت من عام 2001م إلى 3000م." }
+                                { q: "في أي ألفية ميلادية نعيش حالياً؟", a: "الألفية الثالثة الميلادية", extra: "بدأت من عام 2001م إلى 3000م." },
+                                { q: "كم يساوي 100 ألف مقسوماً على 20؟", a: "5 آلاف (5,000)", extra: "100,000 ÷ 20 = 5,000." }
                             ]
                         }
                     }
                 ]
             },
             {
-                id: "general_cat",
-                name: "عام",
-                icon: "💡",
+                id: "football_cat",
+                name: "الكورة والبطولات",
+                icon: "⚽",
                 subCategories: [
                     {
-                        id: "general_info",
-                        name: "معلومات عامة",
-                        icon: "📋",
-                        desc: "أسئلة متنوعة في الثقافة والمعرفة العامة تناسب جميع الأعمار.",
+                        id: "player_name_cat",
+                        name: "اسم اللاعب",
+                        icon: "👟",
+                        desc: "تخمين اسم اللاعب من أبرز أرقامه وأنديته ومحطاته الكروية الشهيرة.",
                         questions: {
                             200: [
-                                { q: "ما هو أكبر كوكب في المجموعة الشمسية؟", a: "المشتري", extra: "يتميز بحجمه الكبير وحزام سحبه." },
-                                { q: "كم عدد أيام السنة البسيطة في التقويم الميلادي؟", a: "365 يوماً", extra: "والكبيسة 366 يوماً." }
+                                { q: "مهاجم برتغالي شهير يرتدي الرقم 7 ولعب لريال مدريد واليونايتد والنصر؟", a: "كريستيانو رونالدو", extra: "الهداف التاريخي لدوري أبطال أوروبا." },
+                                { q: "نجم أرجنتيني تُوّج بكأس العالم 2022 وحقق الكرة الذهبية مرات قياسية؟", a: "ليونيل ميسي", extra: "لعب لبرشلونة وباريس سان جيرمان وإنتر ميامي." }
                             ],
                             400: [
-                                { q: "ما هو الغاز الأكثر وفرة في الغلاف الجوي للأرض؟", a: "النيتروجين", extra: "يشكل قرابة 78% من الهواء." },
-                                { q: "ما هو أعمق محيط في العالم؟", a: "المحيط الهادئ", extra: "يضم خندق ماريانا العميق." }
+                                { q: "مهاجم مصري دولي تألق مع ليفربول وحقق لقب هداف الدوري الإنجليزي؟", a: "محمد صلاح", extra: "الملك المصري في البريميرليغ." },
+                                { q: "مهاجم فرنسي سريع تألق مع باريس سان جيرمان وريال مدريد وحقق مونديال 2018؟", a: "كيليان مبابي", extra: "سجل هاتريك في نهائي كأس العالم 2022." }
                             ],
                             600: [
-                                { q: "ما هو العنصر الكيميائي الذي رمزه (Au)؟", a: "الذهب", extra: "من اسمه اللاتيني Aurum." },
-                                { q: "كم عدد العظام في جسم الإنسان البالغ غالباً؟", a: "206 عظمة", extra: "تبدأ أكثر عند الولادة ثم تلتحم بعضها." }
+                                { q: "صانع ألعاب بلجيكي معروف بتمريراته الحاسمة وتألق طويلاً مع مانشستر سيتي؟", a: "كيفين دي بروين", extra: "من أبرز صانعي اللعب في جيله." },
+                                { q: "مهاجم نرويجي طويل القامة كسر أرقاماً تهديفية مبكرة في الدوري الإنجليزي؟", a: "إيرلينغ هالاند", extra: "تألق مع دورتموند ومانشستر سيتي." }
                             ]
                         }
                     },
                     {
-                        id: "history_cat",
-                        name: "تاريخ",
-                        icon: "🏛️",
-                        desc: "محطات وأحداث وحضارات تاريخية بارزة.",
+                        id: "players_challenge_cat",
+                        name: "تحدي اللاعبين",
+                        icon: "🔥",
+                        desc: "مقارنات وتحديات بين اللاعبين والمنتقالات والبطولات التي حققوها.",
                         questions: {
                             200: [
-                                { q: "ما هي الحضارة القديمة التي بنت الأهرامات الكبرى في الجيزة؟", a: "الحضارة المصرية القديمة", extra: "أشهرها هرم خوفو الأكبر." },
-                                { q: "في أي قارة نشأت أقدم الحضارات الإنسانية المعروفة؟", a: "آسيا (بلاد الرافدين) وأفريقيا", extra: "مهد الحضارات العريقة." }
+                                { q: "كم عدد اللاعبين الأساسيين في كل فريق داخل أرضية الملعب في كرة القدم؟", a: "11 لاعباً", extra: "10 لاعبين وحارس مرمى." },
+                                { q: "أي لاعب يُعرف في كرة القدم بلقب «الظاهرة» البرازيلية؟", a: "رونالدو نازاريو", extra: "تُوّج بكأس العالم مرتين مع البرازيل." }
                             ],
                             400: [
-                                { q: "من هو الرحالة العربي الشهير الملقب بشيخ الرحالة؟", a: "ابن بطوطة", extra: "له كتابه الشهير تحفة النظار." },
-                                { q: "ما اسم الكتاب التاريخي الشهير لابن خلدون؟", a: "مقدمة ابن خلدون", extra: "يُعد من أهم المؤلفات في العمران والتاريخ." }
+                                { q: "من اللاعب الذي سجل هدف الفوز لمنتخب إسبانيا في نهائي كأس العالم 2010؟", a: "أندريس إنييستا", extra: "في الشوط الإضافي أمام هولندا." },
+                                { q: "أي لاعب سجل أسرع هاتريك في تاريخ الدوري الإنجليزي الممتاز؟", a: "ساديو ماني", extra: "سجله في دقيقتين و56 ثانية مع ساوثهامبتون." }
                             ],
                             600: [
-                                { q: "في أي قرن ميلادي انطلقت الثورة الصناعية الأولى؟", a: "القرن الثامن عشر الميلادي", extra: "بدأت في بريطانيا ثم انتشرت عالمياً." },
-                                { q: "ما اسم المدينة التاريخية التي كانت عاصمة الدولة العباسية لفترات طويلة؟", a: "بغداد", extra: "أسسها الخليفة أبو جعفر المنصور." }
+                                { q: "من اللاعب الوحيد الذي فاز بكأس العالم لاعباً ومدرباً مع منتخب البرازيل؟", a: "ماريو زاغالو", extra: "رحمه الله، رمز كبير في تاريخ الكرة البرازيلية." },
+                                { q: "من اللاعب الذي أحرز هدف التتويج لألمانيا في نهائي كأس العالم 2014؟", a: "ماريو غوتزه", extra: "سجل في الوقت الإضافي أمام الأرجنتين." }
+                            ]
+                        }
+                    },
+                    {
+                        id: "player_childhood_cat",
+                        name: "طفولة لاعب",
+                        icon: "🧒",
+                        desc: "بدايات نجوم كرة القدم في الطفولة والأحياء الشعبية وقصص صعودهم.",
+                        questions: {
+                            200: [
+                                { q: "نجم برتغالي بدأ اللعب في شوارع ماديرا وكان يلقب بـ «الطفل الباكي» أو «الطفل المشاغب» في بداياته؟", a: "كريستيانو رونالدو", extra: "انتقل صغيراً إلى لشبونة ثم إلى مانشستر يونايتد." },
+                                { q: "نجم أرجنتيني عانى في صغره من نقص هرمون النمو ثم أصبح من أعظم لاعبي التاريخ؟", a: "ليونيل ميسي", extra: "بدأ مسيرته في روزاريو ثم انتقل إلى برشلونة." }
+                            ],
+                            400: [
+                                { q: "نجم مصري نشأ في قرية نجريج بمحافظة الغربية وكان يقطع مسافات طويلة للتدريب في صغره؟", a: "محمد صلاح", extra: "تدرج حتى أصبح من أبرز نجوم الدوري الإنجليزي." },
+                                { q: "نجم برازيلي نشأ في أحياء فقيرة وتعلم المهارات الكروية في الشوارع والأزقة قبل أن يصبح أسطورة؟", a: "رونالدينيو أو بيليه", extra: "مهارات الشارع صنعت أسلوبهم الفريد." }
+                            ],
+                            600: [
+                                { q: "نجم فرنسي نشأ في ضاحية بوندي قرب باريس وكان معلقاً بصور نجوم ريال مدريد منذ طفولته؟", a: "كيليان مبابي", extra: "برز مبكراً مع موناكو ثم مع منتخب فرنسا." },
+                                { q: "نجم كرواتي عاش طفولته في ظروف صعبة وتدرب في ملاعب جبلية قبل أن يقود بلاده لنهائي كأس العالم 2018؟", a: "لوكا مودريتش", extra: "فاز بالكرة الذهبية عام 2018." }
+                            ]
+                        }
+                    },
+                    {
+                        id: "footballer_cat",
+                        name: "لاعب كرة قدم",
+                        icon: "⚽",
+                        desc: "تحديات مباشرة لتخمين لاعب كرة قدم من مركزه أو جنسيته أو أبرز لقطاته.",
+                        questions: {
+                            200: [
+                                { q: "لاعب كرة قدم إنجليزي سابق اشتهر بقميص الرقم 7 في مانشستر يونايتد وريال مدريد وبضرباته الحرة؟", a: "ديفيد بيكهام", extra: "لعب أيضاً لمنتخب إنجلترا ولأندية أخرى." },
+                                { q: "لاعب كرة قدم برازيلي اشتهر بابتسامته ومراوغاته الساحرة مع برشلونة وميلان؟", a: "رونالدينيو", extra: "تُوّج بالكرة الذهبية وكأس العالم 2002." }
+                            ],
+                            400: [
+                                { q: "لاعب كرة قدم فرنسي أسطوري في خط الوسط سجّل هدفين بالرأس في نهائي كأس العالم 1998؟", a: "زين الدين زيدان", extra: "من أعظم لاعبي الوسط في تاريخ اللعبة." },
+                                { q: "لاعب كرة قدم إسباني اشتهر بتمريراته الدقيقة وإيقاع اللعب مع برشلونة ومنتخب إسبانيا؟", a: "تشافي هيرنانديز", extra: "أحد أعمدة الجيل الذهبي الإسباني." }
+                            ],
+                            600: [
+                                { q: "لاعب كرة قدم إيطالي اشتهر بلقب «إل كابيتانو» وقضى مسيرته كاملة مع روما؟", a: "فرانشيسكو توتي", extra: "رمز تاريخي لنادي روما الإيطالي." },
+                                { q: "لاعب كرة قدم ألماني حارس مرمى اشتهر بلقب «الأخطبوط» أو «الحارس الليبرو»؟", a: "مانويل نوير", extra: "تُوّج بكأس العالم 2014 مع ألمانيا." }
+                            ]
+                        }
+                    },
+                    {
+                        id: "half_face_player_cat",
+                        name: "نصف وجه لاعب",
+                        icon: "🌓",
+                        desc: "دمج نصف وجه لاعب مع نصف وجه لاعب آخر؛ اذكر اسم اللاعب الأول واسم اللاعب الثاني!",
+                        questions: {
+                            200: [
+                                {
+                                    q: "🌓 صورة مدمجة: النصف الأيمن لوجه لاعب برتغالي رقم 7، والنصف الأيسر لوجه لاعب أرجنتيني بطل مونديال 2022؛ من هذا ومن هذا؟",
+                                    a: "الأول: كريستيانو رونالدو • الثاني: ليونيل ميسي",
+                                    extra: "نصف وجه رونالدو + نصف وجه ميسي."
+                                },
+                                {
+                                    q: "🌓 صورة مدمجة: النصف الأيمن لوجه مهاجم مصري في ليفربول، والنصف الأيسر لوجه مهاجم فرنسي سريع؛ من هذا ومن هذا؟",
+                                    a: "الأول: محمد صلاح • الثاني: كيليان مبابي",
+                                    extra: "نصف وجه صلاح + نصف وجه مبابي."
+                                }
+                            ],
+                            400: [
+                                {
+                                    q: "🌓 صورة مدمجة: النصف الأيمن لوجه مهاجم نرويجي طويل القامة، والنصف الأيسر لوجه صانع ألعاب بلجيكي في مانشستر سيتي؛ من هذا ومن هذا؟",
+                                    a: "الأول: إيرلينغ هالاند • الثاني: كيفين دي بروين",
+                                    extra: "نصف وجه هالاند + نصف وجه دي بروين."
+                                },
+                                {
+                                    q: "🌓 صورة مدمجة: النصف الأيمن لوجه ساحر برازيلي مبتسم، والنصف الأيسر لوجه أسطورة وسط فرنسية؛ من هذا ومن هذا؟",
+                                    a: "الأول: رونالدينيو • الثاني: زين الدين زيدان",
+                                    extra: "نصف وجه رونالدينيو + نصف وجه زيدان."
+                                }
+                            ],
+                            600: [
+                                {
+                                    q: "🌓 صورة مدمجة: النصف الأيمن لوجه حارس ألماني بطل عالم، والنصف الأيسر لوجه قائد إيطالي لروما؛ من هذا ومن هذا؟",
+                                    a: "الأول: مانويل نوير • الثاني: فرانشيسكو توتي",
+                                    extra: "نصف وجه نوير + نصف وجه توتي."
+                                },
+                                {
+                                    q: "🌓 صورة مدمجة: النصف الأيمن لوجه لاعب وسط كرواتي، والنصف الأيسر لوجه لاعب وسط إسباني؛ من هذا ومن هذا؟",
+                                    a: "الأول: لوكا مودريتش • الثاني: تشافي هيرنانديز",
+                                    extra: "نصف وجه مودريتش + نصف وجه تشافي."
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        id: "player_career_cat",
+                        name: "مسيرة لاعب",
+                        icon: "🛤️",
+                        desc: "تتبع الأندية والمحطات في مسيرة اللاعب لتكتشف من هو صاحب هذه المسيرة.",
+                        questions: {
+                            200: [
+                                { q: "مسيرة لاعب: سبورتينغ لشبونة ⬅️ مانشستر يونايتد ⬅️ ريال مدريد ⬅️ يوفنتوس ⬅️ مانشستر يونايتد ⬅️ النصر؛ من هو؟", a: "كريستيانو رونالدو", extra: "مسيرة حافلة بالألقاب والأرقام في عدة دوريات." },
+                                { q: "مسيرة لاعب: برشلونة ⬅️ باريس سان جيرمان ⬅️ إنتر ميامي؛ من هو؟", a: "ليونيل ميسي", extra: "قضى أغلب مسيرته الأوروبية في برشلونة." }
+                            ],
+                            400: [
+                                { q: "مسيرة لاعب: المقاولون العرب ⬅️ بازل ⬅️ تشيلسي ⬅️ فيورنتينا ⬅️ روما ⬅️ ليفربول؛ من هو؟", a: "محمد صلاح", extra: "تألق بشكل لافت مع ليفربول." },
+                                { q: "مسيرة لاعب: موناكو ⬅️ باريس سان جيرمان ⬅️ ريال مدريد؛ من هو؟", a: "كيليان مبابي", extra: "أحد أبرز المهاجمين في جيله." }
+                            ],
+                            600: [
+                                { q: "مسيرة لاعب: شالكه ⬅️ بايرن ميونخ؛ من هو؟", a: "مانويل نوير", extra: "حقق نجاحات كبيرة مع بايرن ميونخ ومنتخب ألمانيا." },
+                                { q: "مسيرة لاعب: دينامو زغرب ⬅️ توتنهام ⬅️ ريال مدريد؛ من هو؟", a: "لوكا مودريتش", extra: "حقق عدة ألقاب لدوري أبطال أوروبا مع ريال مدريد." }
+                            ]
+                        }
+                    },
+                    {
+                        id: "coach_career_cat",
+                        name: "مسيرة مدرب",
+                        icon: "📋",
+                        desc: "تتبع الأندية والمنتخبات التي درّبها المدير الفني لتكتشف من هو المدرب.",
+                        questions: {
+                            200: [
+                                { q: "مسيرة مدرب: برشلونة ⬅️ بايرن ميونخ ⬅️ مانشستر سيتي؛ من هو هذا المدرب؟", a: "بيب غوارديولا", extra: "معروف بأسلوب الاستحواذ والتنظيم التكتيكي." },
+                                { q: "مسيرة مدرب: بورتو ⬅️ تشيلسي ⬅️ إنتر ميلان ⬅️ ريال مدريد ⬅️ مانشستر يونايتد ⬅️ توتنهام ⬅️ روما؛ من هو؟", a: "جوزيه مورينيو", extra: "الملقب بـ «السبيشال وان»." }
+                            ],
+                            400: [
+                                { q: "مسيرة مدرب: يوفنتوس ⬅️ ميلان ⬅️ تشيلسي ⬅️ باريس سان جيرمان ⬅️ ريال مدريد ⬅️ بايرن ميونخ؛ من هو؟", a: "كارلو أنشيلوتي", extra: "من أكثر المدربين تتويجاً بدوري أبطال أوروبا." },
+                                { q: "مسيرة مدرب: ماينز ⬅️ بوروسيا دورتموند ⬅️ ليفربول؛ من هو؟", a: "يورغن كلوب", extra: "اشتهر بأسلوب الضغط العالي والحماس الكبير." }
+                            ],
+                            600: [
+                                { q: "مسيرة مدرب: قاد ريال مدريد للفوز بدوري أبطال أوروبا 3 مرات متتالية (2016، 2017، 2018)؛ من هو؟", a: "زين الدين زيدان", extra: "إنجاز تاريخي في البطولة الأوروبية." },
+                                { q: "مسيرة مدرب: قاد منتخب الأرجنتين للتتويج بكأس العالم 2022 وكوبا أمريكا؛ من هو؟", a: "ليونيل سكالوني", extra: "أعاد الأرجنتين لمنصات التتويج العالمية." }
+                            ]
+                        }
+                    },
+                    {
+                        id: "saudi_league_cat",
+                        name: "الدوري السعودي",
+                        icon: "🇸🇦",
+                        desc: "كل ما يتعلق بدوري روشن السعودي، الأندية، الأرقام، والنجوم.",
+                        questions: {
+                            200: [
+                                { q: "ما الاسم التجاري الحديث للدوري السعودي للمحترفين؟", a: "دوري روشن السعودي", extra: "يضم نخبة من الأندية والنجوم العالميين والمحليين." },
+                                { q: "ما أكثر نادٍ تحقيقاً لبطولة الدوري السعودي عبر تاريخه؟", a: "الهلال", extra: "يملك الرقم القياسي في عدد ألقاب الدوري." }
+                            ],
+                            400: [
+                                { q: "ما اسم ملعب نادي الهلال في الرياض؟", a: "المملكة أرينا (أو ملعب الأول بارك للنصر)", extra: "تستضيف الرياض أبرز مواجهات الدوري." },
+                                { q: "أي نادٍ سعودي يُلقب بـ «العميد»؟", a: "الاتحاد", extra: "يقع مقره في مدينة جدة." }
+                            ],
+                            600: [
+                                { q: "أي نادٍ سعودي يُلقب بـ «الراقي» أو «قلعة الكؤوس»؟", a: "الأهلي", extra: "يقع مقره في مدينة جدة." },
+                                { q: "أي نادٍ سعودي يُلقب بـ «العالمي»؟", a: "النصر", extra: "يقع مقره في مدينة الرياض." }
+                            ]
+                        }
+                    },
+                    {
+                        id: "league_name_cat",
+                        name: "اسم الدوري",
+                        icon: "🏅",
+                        desc: "تخمين اسم البطولة أو الدوري من البلد أو الشعار أو أشهر أنديته.",
+                        questions: {
+                            200: [
+                                { q: "ما اسم دوري الدرجة الأولى في إنجلترا؟", a: "الدوري الإنجليزي الممتاز (Premier League)", extra: "يُعرف أيضاً بالبريميرليغ." },
+                                { q: "ما اسم دوري الدرجة الأولى في إسبانيا؟", a: "الدوري الإسباني (La Liga)", extra: "يضم ريال مدريد وبرشلونة وأتلتيكو مدريد." }
+                            ],
+                            400: [
+                                { q: "ما اسم دوري الدرجة الأولى في إيطاليا؟", a: "الدوري الإيطالي (Serie A)", extra: "يضم إنتر وميلان ويوفنتوس ونابولي." },
+                                { q: "ما اسم دوري الدرجة الأولى في ألمانيا؟", a: "الدوري الألماني (Bundesliga)", extra: "يضم بايرن ميونخ ودورتموند ولايبزيغ." }
+                            ],
+                            600: [
+                                { q: "ما اسم دوري الدرجة الأولى في فرنسا؟", a: "الدوري الفرنسي (Ligue 1)", extra: "يُعرف بليغ 1." },
+                                { q: "ما اسم البطولة الأوروبية الأهم للأندية في القارة العجوز؟", a: "دوري أبطال أوروبا (UEFA Champions League)", extra: "تُقام سنوياً وتجمع أبطال الدوريات والفرق الكبرى." }
+                            ]
+                        }
+                    },
+                    {
+                        id: "player_kits_cat",
+                        name: "أطقم اللاعبين",
+                        icon: "👕",
+                        desc: "ألوان وأطقم المنتخبات والأندية الشهيرة ومميزاتها.",
+                        questions: {
+                            200: [
+                                { q: "ما اللون الأساسي الشهير لقميص منتخب البرازيل؟", a: "الأصفر مع لمسات خضراء أو زرقاء", extra: "يُعرف بقميص السيليساو." },
+                                { q: "ما اللون الأساسي لقميص نادي ريال مدريد؟", a: "الأبيض", extra: "لذلك يُلقب النادي بالملكي أو الميرينغي." }
+                            ],
+                            400: [
+                                { q: "ما ألوان القميص الأساسي لمنتخب الأرجنتين؟", a: "الأبيض والأزرق السماوي المخطط", extra: "قميص بطل العالم 2022." },
+                                { q: "ما ألوان القميص الأساسي الشهير لنادي برشلونة؟", a: "الأزرق والأحمر (البلوغرانا)", extra: "يُعرف بقميص البلوغرانا." }
+                            ],
+                            600: [
+                                { q: "ما لون القميص الأساسي لمنتخب هولندا الذي يشتهر به؟", a: "البرتقالي", extra: "تُلقب الطواحين بالبرتقالي." },
+                                { q: "ما ألوان القميص الأساسي لمنتخب السعودية؟", a: "الأخضر والأبيض", extra: "شعار الأخضر السعودي." }
+                            ]
+                        }
+                    },
+                    {
+                        id: "football_alerts_cat",
+                        name: "إشعارات كروية",
+                        icon: "🔔",
+                        desc: "مواقف وقوانين وقرارات وإشعارات داخل الملعب وبين الشوطين.",
+                        questions: {
+                            200: [
+                                { q: "ما لون البطاقة التي تعني الطرد المباشر من المباراة؟", a: "البطاقة الحمراء", extra: "تُخرج اللاعب من الملعب وتمنع فريقه من تعويضه." },
+                                { q: "كم تبلغ مدة الشوط الأصلي الواحد في مباراة كرة القدم؟", a: "45 دقيقة", extra: "إجمالي الوقت الأصلي 90 دقيقة." }
+                            ],
+                            400: [
+                                { q: "ما اختصار تقنية الفيديو المساعدة للحكام في كرة القدم؟", a: "VAR", extra: "تُراجع الحالات المؤثرة مثل الأهداف وركلات الجزاء والبطاقات." },
+                                { q: "ماذا يُسمى احتساب ثلاثة أهداف للاعب واحد في مباراة واحدة؟", a: "هاتريك (Hat-trick)", extra: "وإذا سجل أربعة يُقال سوبر هاتريك." }
+                            ],
+                            600: [
+                                { q: "كم تبلغ المسافة القياسية لنقطة ركلة الجزاء عن خط المرمى؟", a: "11 متراً (حوالي 12 ياردة)", extra: "من القواعد الثابتة في كرة القدم." },
+                                { q: "متى يُحتسب هدف «الأوفسايد» أو التسلل؟", a: "عندما يكون المهاجم متقدماً على ثاني آخر مدافع لحظة لعب الكرة إليه", extra: "وفق قوانين لعبة كرة القدم." }
+                            ]
+                        }
+                    },
+                    {
+                        id: "world_cup",
+                        name: "كأس العالم",
+                        icon: "🏆",
+                        desc: "بطولات كأس العالم، المنتخبات، الأهداف التاريخية، وأرقام المونديال.",
+                        questions: {
+                            200: [
+                                { q: "ما المنتخب الأكثر تتويجاً بكأس العالم عبر التاريخ؟", a: "البرازيل (5 ألقاب)", extra: "توجت أعوام 1958، 1962، 1970، 1994، 2002." },
+                                { q: "كل كم سنة تُقام بطولة كأس العالم لكرة القدم؟", a: "كل 4 سنوات", extra: "تُقام تحت إشراف الاتحاد الدولي لكرة القدم (فيفا)." }
+                            ],
+                            400: [
+                                { q: "من هو الهداف التاريخي لبطولات كأس العالم؟", a: "ميروسلاف كلوزه (16 هدفاً)", extra: "سجل 16 هدفاً في 4 نسخ متتالية مع ألمانيا." },
+                                { q: "ما أول دولة عربية استضافت نهائيات كأس العالم؟", a: "قطر (مونديال 2022)", extra: "أُقيمت البطولة في نوفمبر وديسمبر 2022." }
+                            ],
+                            600: [
+                                { q: "من أصغر لاعب سجّل هدفاً في تاريخ نهائيات كأس العالم؟", a: "بيليه (17 عاماً و239 يوماً)", extra: "سجل في مونديال السويد 1958 أمام ويلز." },
+                                { q: "أي منتخب تُوّج بأول نسخة لكأس العالم عام 1930؟", a: "الأوروغواي", extra: "استضافت البطولة وفازت في النهائي على الأرجنتين." }
+                            ]
+                        }
+                    }
+                ]
+            },
+            {
+                id: "games_cat",
+                name: "الألعاب الإلكترونية",
+                icon: "🎮",
+                subCategories: [
+                    {
+                        id: "fifa_game_cat",
+                        name: "فيفا",
+                        icon: "⚽",
+                        desc: "أطوار وبطولات وتفاصيل ألعاب كرة القدم الشهيرة (فيفا / EA FC).",
+                        questions: {
+                            200: [
+                                { q: "ما الطور الشهير لبناء التشكيلات وفتح البكجات والمنافسات في ألعاب فيفا / EA FC؟", a: "ألتيميت تيم (Ultimate Team)", extra: "من أشهر أطوار اللعبة عالمياً." },
+                                { q: "ما اسم نمط اللعب الذي تقود فيه لاعباً واحداً أو نادياً عبر المواسم؟", a: "طور المسيرة (Career Mode)", extra: "يتيح الانتقالات والتدريب والبطولات." }
+                            ],
+                            400: [
+                                { q: "ماذا يُقصد بمصطلح «الكيمستري» أو التناغم في تشكيلة ألتيميت تيم؟", a: "الانسجام والربط بين لاعبي التشكيلة", extra: "يؤثر على تعزيز قدرات اللاعبين داخل الملعب." },
+                                { q: "أي بطاقة خاصة تُمنح غالباً لأفضل لاعبي الأسبوع في الدوريات؟", a: "فريق الأسبوع (TOTW)", extra: "تُصدر بناءً على الأداء الحقيقي للاعبين." }
+                            ],
+                            600: [
+                                { q: "ما الطور التنافسي الأسبوعي الشهير الذي يُلعب فيه عدد محدد من المباريات لجوائز كبرى؟", a: "فوت شامبيونز (FUT Champions / WL)", extra: "يتطلب تركيزاً عالياً ومنافسة قوية." },
+                                { q: "ما المهارة أو الزر الأساسي الذي يُستخدم لتنفيذ تسديدة «الفاينس» المقوسة؟", a: "R1 / RB مع زر التسديد (حسب الإعدادات)", extra: "تُستخدم للتسديد المقوس المتقن نحو الزاوية." }
+                            ]
+                        }
+                    },
+                    {
+                        id: "game_poster_cat",
+                        name: "بوستر لعبة",
+                        icon: "🖼️",
+                        desc: "تخمين اسم اللعبة من غلافها أو بوسترها أو شخصيتها الرئيسية على الغلاف.",
+                        questions: {
+                            200: [
+                                { q: "لعبة بوسترها يظهر شخصية ترتدي خوذة خضراء وتُعرف بـ «ماستر شيف»؟", a: "هيلو (Halo)", extra: "أيقونة ألعاب التصويب والخيال العلمي." },
+                                { q: "لعبة بوسترها يرتبط بالسباك الأحمر «ماريو» في عالم الفطر والأميرات؟", a: "سوبر ماريو (Super Mario)", extra: "أشهر شخصية في تاريخ ألعاب الفيديو." }
+                            ],
+                            400: [
+                                { q: "لعبة أكشن ومغامرات على غلافها محارب أسطوري بفأس أو نصل الفوضى يُدعى كريتوس؟", a: "غاد أوف وور (God of War)", extra: "من أشهر حصريات بلايستيشن." },
+                                { q: "لعبة مغامرات وعالم مفتوح بوسترها يظهر شخصيات جريمة ومطاردات في مدن خيالية؟", a: "غراند ثفت أوتو (GTA)", extra: "سلسلة عالم مفتوح ذات شعبية ضخمة." }
+                            ],
+                            600: [
+                                { q: "لعبة مغامرات وتسلق وبقاء يظهر على غلافها بطل يرتدي سترة خضراء أو زرقاء في مملكة هايرول؟", a: "ذا ليجند أوف زيلدا (The Legend of Zelda)", extra: "من روائع ألعاب المغامرات والألغاز." },
+                                { q: "لعبة بقاء ووحوش يظهر على غلافها عناصر الرعب والنجاة والزومبي والفيروسات؟", a: "ريزدنت إيفل (Resident Evil)", extra: "رائدة ألعاب رعب البقاء." }
+                            ]
+                        }
+                    },
+                    {
+                        id: "game_outfit_cat",
+                        name: "طقم لعبة",
+                        icon: "🧥",
+                        desc: "أزياء وسكنات وأطقم الشخصيات الشهيرة في الألعاب.",
+                        questions: {
+                            200: [
+                                { q: "في لعبة ماين كرافت، ما اسم الشخصية الافتراضية ذات القميص الأزرق؟", a: "ستيف (Steve)", extra: "يرافقه غالباً شخصية أليكس (Alex)." },
+                                { q: "في فورتنايت، ماذا يُسمى الطقم أو المظهر الذي يرتديه اللاعب لشخصيته؟", a: "سكن (Skin / Outfit)", extra: "يتوفر في المتجر أو الباتل باس." }
+                            ],
+                            400: [
+                                { q: "في ريد ديد ريدمبشن 2، ما نوع الملابس والقبعة التي تميز آرثر مورغان؟", a: "زي رعاة البقر (الكاوبوي) والقبعة الجلدية", extra: "يناسب أجواء الغرب الأمريكي القديم." },
+                                { q: "في ألعاب كول أوف ديوتي، ما نوع الزي الذي يرتديه الجنود حسب البيئة؟", a: "الزي العسكري التمويهي (Camouflage)", extra: "يختلف حسب الصحراء أو الغابة أو الثلج." }
+                            ],
+                            600: [
+                                { q: "في إلدن رينق، ماذا يُسمى الطقم الكامل من الدروع والخوذة والقفازات والأحذية؟", a: "طقم درع (Armor Set)", extra: "يوفر مقاومة للضرر وشكلاً مميزاً للشخصية." },
+                                { q: "في أوفر ووتش، ماذا يُسمى المظهر الخاص الذي يغيّر شكل البطل بالكامل؟", a: "سكن أسطوري / ميثيك (Legendary / Mythic Skin)", extra: "غالباً يغير المؤثرات أو الأصوات." }
+                            ]
+                        }
+                    },
+                    {
+                        id: "cod_game_cat",
+                        name: "كول أوف ديوتي",
+                        icon: "🎯",
+                        desc: "أطوار وخرائط ومصطلحات سلسلة كول أوف ديوتي (Call of Duty).",
+                        questions: {
+                            200: [
+                                { q: "ما اسم طور البقاء والقتال ضد موجات الزومبي الشهير في كول أوف ديوتي؟", a: "طور الزومبي (Zombies)", extra: "من أكثر الأطوار تعاونية وشعبية." },
+                                { q: "ما اسم طور الباتل رويال المجاني الشهير ضمن سلسلة كول أوف ديوتي؟", a: "وارزون (Warzone)", extra: "يجمع أعداداً كبيرة من اللاعبين في خرائط واسعة." }
+                            ],
+                            400: [
+                                { q: "ما اسم القائد العسكري الشهير ذي القناع الجمجمة في مودرن وورفير؟", a: "غوست (Ghost)", extra: "من أشهر شخصيات السلسلة." },
+                                { q: "ما اسم الكابتن الشهير في سلسلة مودرن وورفير؟", a: "كابتن برايس (Captain Price)", extra: "شخصية محورية في القصة." }
+                            ],
+                            600: [
+                                { q: "ما اسم طور اللعب الجماعي الذي يعتمد على السيطرة على نقاط محددة على الخريطة؟", a: "دومينيشن (Domination) أو هاردبوينت (Hardpoint)", extra: "أطوار تنافسية معروفة في الأونلاين." },
+                                { q: "ما اسم السلسلة الفرعية التي تركز غالباً على الحرب الباردة والعمليات السرية؟", a: "بلاك أوبس (Black Ops)", extra: "تضم أجزاء متعددة معروفة." }
+                            ]
+                        }
+                    },
+                    {
+                        id: "rdr_game_cat",
+                        name: "ريد ديد",
+                        icon: "🤠",
+                        desc: "عالم الغرب الأمريكي وشخصيات ومهام ريد ديد ريدمبشن (Red Dead Redemption).",
+                        questions: {
+                            200: [
+                                { q: "من هو بطل لعبة Red Dead Redemption 2؟", a: "آرثر مورغان (Arthur Morgan)", extra: "أحد أبرز شخصيات عصابة داتش." },
+                                { q: "ما الوسيلة الأساسية للتنقل السريع في عالم ريد ديد؟", a: "الحصان", extra: "ترتبط علاقته باللاعب وتطور مستواه مع الوقت." }
+                            ],
+                            400: [
+                                { q: "من هو زعيم العصابة في Red Dead Redemption 2 وبطل الجزء الأول؟", a: "داتش فان دير ليند (العصابة) وجون مارستون (بطل الجزء الأول)", extra: "شخصيتان أساسيتان في القصة." },
+                                { q: "ما القدرة التي تبطّئ الوقت لتصويب دقيق على الأعداء؟", a: "ديد آي (Dead Eye)", extra: "تُستخدم في المواجهات وإطلاق النار الدقيق." }
+                            ],
+                            600: [
+                                { q: "ما اسم المخيم الذي تقيم فيه العصابة في بداية أحداث RDR2 وسط الثلوج؟", a: "كولتر (Colter)", extra: "في الجبال الثلجية." },
+                                { q: "ماذا يحدث عندما تتصرف بلطف ومساعدة للناس مقارنة بالسرقة والقتل في اللعبة؟", a: "يرتفع شريط الشرف (Honor) أو ينخفض", extra: "يؤثر على الحوارات وبعض المواقف." }
+                            ]
+                        }
+                    },
+                    {
+                        id: "overwatch_game_cat",
+                        name: "أوفر ووتش",
+                        icon: "🛡️",
+                        desc: "أدوار وقدرات وأبطال لعبة أوفر ووتش (Overwatch).",
+                        questions: {
+                            200: [
+                                { q: "ما الأدوار الرئيسية الثلاثة للأبطال في أوفر ووتش؟", a: "تانك (Tank) • دامج (Damage) • سبورت (Support)", extra: "كل دور له مسؤوليته في الفريق." },
+                                { q: "من هي البطلة السريعة التي تستخدم المسدسات وتقفز عبر الزمن؟", a: "تريسر (Tracer)", extra: "وجه اللعبة وأسرع أبطالها حركة." }
+                            ],
+                            400: [
+                                { q: "من هو البطل المدرع الذي يحمل مطرقة ودرعاً طاقياً كبيراً؟", a: "راينهارت (Reinhardt)", extra: "من أشهر شخصيات التانك." },
+                                { q: "من هي البطلة التي تستطيع علاج الحلفاء والطيران بأجنحتها؟", a: "ميرسي (Mercy)", extra: "من أشهر شخصيات السبورت." }
+                            ],
+                            600: [
+                                { q: "ما اسم النينجا السيبورغ الذي يستخدم السيف والـ Shurikens ويتسلق الجدران؟", a: "غينجي (Genji)", extra: "يستطيع عكس المقذوفات بقدرته Deflect." },
+                                { q: "ماذا تُسمى القدرة الخاصة القصوى التي تشحن مع الوقت والقتال لكل بطل؟", a: "ألتيميت (Ultimate)", extra: "تُفعّل عند اكتمال شحنها بنسبة 100%." }
+                            ]
+                        }
+                    },
+                    {
+                        id: "re_game_cat",
+                        name: "ريزدنت إيفل",
+                        icon: "🧪",
+                        desc: "شخصيات وألغاز وأحداث سلسلة ريزدنت إيفل (Resident Evil).",
+                        questions: {
+                            200: [
+                                { q: "من هو الشرطي الشهير الذي يظهر في الجزء الثاني والرابع من ريزدنت إيفل؟", a: "ليون كينيدي (Leon S. Kennedy)", extra: "من أشهر شخصيات السلسلة." },
+                                { q: "ما اسم الشركة الشريرة الشهيرة المرتبطة بالتجارب والفيروسات في السلسلة؟", a: "أمبريلا (Umbrella Corporation)", extra: "شعارها المظلة الحمراء والبيضاء." }
+                            ],
+                            400: [
+                                { q: "من هي البطلة الشهيرة التي ظهرت في الجزء الأول والثالث؟", a: "جيل فالنتين (Jill Valentine)", extra: "من فريق S.T.A.R.S." },
+                                { q: "ما اسم العشب العلاجي الشهير الذي يُستخدم لاستعادة الصحة في اللعبة؟", a: "الأعشاب الخضراء / الحمراء / الصفراء (Herbs)", extra: "يمكن خلطها لتأثير أقوى." }
+                            ],
+                            600: [
+                                { q: "في أي مدينة موبوءة تدور أحداث ريزدنت إيفل 2 و3؟", a: "مدينة راكون (Raccoon City)", extra: "شهدت تفشياً كارثياً للفيروس." },
+                                { q: "ما اسم القرية والمنطقة التي يذهب إليها ليون في Resident Evil 4؟", a: "قرية أوروبية نائية (إسبانيا / الريف)", extra: "حيث يواجه سكاناً متأثرين بالطفيليات." }
+                            ]
+                        }
+                    },
+                    {
+                        id: "fortnite_game_cat",
+                        name: "فورتنايت",
+                        icon: "🧱",
+                        desc: "أطوار ومصطلحات وعناصر لعبة فورتنايت (Fortnite).",
+                        questions: {
+                            200: [
+                                { q: "ما الطور الأشهر في فورتنايت الذي يتنافس فيه 100 لاعب حتى يبقى آخر واحد؟", a: "باتل رويال (Battle Royale)", extra: "يتوفر بنمط البناء أو بدون بناء (Zero Build)." },
+                                { q: "ما المواد الأساسية الثلاث للبناء في فورتنايت؟", a: "الخشب • الطوب • المعدن", extra: "لكل مادة متانة وسرعة بناء مختلفة." }
+                            ],
+                            400: [
+                                { q: "ما اسم العاصفة الدائرية التي تضيق تدريجياً وتلحق الضرر خارجها؟", a: "الستورم (The Storm)", extra: "تجبر اللاعبين على التحرك نحو الدائرة الآمنة." },
+                                { q: "ما اسم الحافلة الطائرة التي ينطلق منها اللاعبون نحو الجزيرة؟", a: "باتل باص (Battle Bus)", extra: "يتنقل اللاعبون منها بالمظلة." }
+                            ],
+                            600: [
+                                { q: "ما اسم الأداة التي تُستخدم لتنشيط بطاقة زميلك لإعادته إلى اللعب؟", a: "فان الإعادة (Reboot Van)", extra: "تتطلب أخذ بطاقة الزميل بعد إقصائه." },
+                                { q: "ما اسم عنصر الشفاء الذي يعيد الدروع والقدرة على التحمل أو الصحة؟", a: "شيلد بوشن / ميد كيت / تشاغ سبلاش", extra: "عناصر شفاء أساسية في المباريات." }
+                            ]
+                        }
+                    },
+                    {
+                        id: "elden_ring_cat",
+                        name: "إلدن رينق",
+                        icon: "⚔️",
+                        desc: "عالم الأراضي الوسطى وزعماء ومصطلحات إلدن رينق (Elden Ring).",
+                        questions: {
+                            200: [
+                                { q: "ما اسم العالم المفتوح الذي تدور فيه أحداث إلدن رينق؟", a: "الأراضي الوسطى (The Lands Between)", extra: "عالم واسع مليء بالزعماء والأسرار." },
+                                { q: "ماذا يُسمى لقب الشخصية الرئيسية التي تلعب بها في اللعبة؟", a: "التارنيشد (Tarnished)", extra: "يستيقظ للبحث عن شظايا حلقة إلدن." }
+                            ],
+                            400: [
+                                { q: "ما اسم الدابة الطيفية التي يمتطيها اللاعب للتنقل والقتال في العالم المفتوح؟", a: "تورنت (Torrent)", extra: "يُستدعى بواسطة صفارة طيفية." },
+                                { q: "ماذا يُسمى نقاط الاستراحة والحفظ وتجديد القوارير في اللعبة؟", a: "نقاط النعمة (Sites of Grace)", extra: "تظهر كضوء ذهبي مريح." }
+                            ],
+                            600: [
+                                { q: "من هي إحدى أشهر وأصعب الزعيمات في اللعبة وتُعرف بسيف ميغلا؟", a: "مالينيا (Malenia, Blade of Miquella)", extra: "من أشرس المواجهات في اللعبة." },
+                                { q: "ما اسم الشجرة الذهبية العملاقة التي تهيمن على أفق الأراضي الوسطى؟", a: "إردتري (The Erdtree)", extra: "رمز محوري في قصة وعالم اللعبة." }
+                            ]
+                        }
+                    }
+                ]
+            },
+            {
+                id: "series_movies_singers_cat",
+                name: "مسلسلات، أفلام ومغنين",
+                icon: "🎬",
+                subCategories: [
+                    {
+                        id: "al_hofra_series_cat",
+                        name: "الحفرة",
+                        icon: "🕳️",
+                        desc: "أسئلة وتحديات عن المسلسل التركي الشهير «الحفرة» (Çukur).",
+                        questions: {
+                            200: [
+                                { q: "ما اسم الحي الشهير الذي تدور فيه معظم أحداث مسلسل الحفرة؟", a: "حي الحفرة (Çukur)", extra: "يشتهر بشعاره المميز والولاء لأهله." },
+                                { q: "من هو الشقيق الأصغر الذي عاد إلى الحفرة وأصبح محور الأحداث؟", a: "ياماش كوشوفالي (Yamaç Koçovalı)", extra: "من عائلة كوشوفالي." }
+                            ],
+                            400: [
+                                { q: "من هو الأب وعميد عائلة كوشوفالي في بداية المسلسل؟", a: "إدريس كوشوفالي", extra: "شخصية محورية في الحفرة." },
+                                { q: "من هم إخوة ياماش الرئيسيون في عائلة كوشوفالي؟", a: "جومالي وسليم وكهرمان", extra: "لكل منهم دوره ومواقفه في المسلسل." }
+                            ],
+                            600: [
+                                { q: "ما اسم الشخصية الغامضة والمحبوبة التي ارتبطت بـ «فارتولو»؟", a: "صالح / فارتولو سعد الدين", extra: "من أبرز الشخصيات تطوراً في المسلسل." },
+                                { q: "ما الرمز المرسوم غالباً على جدران الحفرة ويمثل هويتها؟", a: "شعار الحفرة الهندسي المميز", extra: "يظهر في مشاهد عديدة في الحي." }
+                            ]
+                        }
+                    },
+                    {
+                        id: "bab_al_hara_cat",
+                        name: "باب الحارة",
+                        icon: "🏘️",
+                        desc: "شخصيات وحارات ومواقف من المسلسل الشامي الشهير «باب الحارة».",
+                        questions: {
+                            200: [
+                                { q: "ما اسم الحارة الرئيسية الشهيرة في مسلسل باب الحارة؟", a: "حارة الضبع", extra: "تضم شخصيات شامية معروفة." },
+                                { q: "من هو «أبو عصام» في مسلسل باب الحارة وما مهنته؟", a: "عصام / حكيم الحارة (أبو عصام)", extra: "يعمل حكيم الحارة ويحظى باحترام كبير." }
+                            ],
+                            400: [
+                                { q: "من هي الشخصية المشهورة بعبارتها «لك عكيد» أو «أبو شهاب»؟", a: "أبو شهاب (عقيد الحارة)", extra: "من أشهر شخصيات الحارة." },
+                                { q: "من هي الشخصية الشهيرة التي لُقبت بـ «الإدعشري» أو «أبو بدر»؟", a: "أبو بدر", extra: "من الشخصيات البارزة في الأجزاء الأولى." }
+                            ],
+                            600: [
+                                { q: "ما اسم العبارة الشهيرة التي كان يرددها «أبو حاتم» عند الترحيب والضيافة؟", a: "عوافي / أهلاً وسهلاً / على راسي", extra: "أبو حاتم صاحب القهوة في الحارة." },
+                                { q: "ما اسم «الفريزة» أو «أبو النار» في المسلسل؟", a: "أبو النار", extra: "من الشخصيات المعروفة في أحداث الحارة." }
+                            ]
+                        }
+                    },
+                    {
+                        id: "shabab_al_bomb_cat",
+                        name: "شباب البومب",
+                        icon: "📺",
+                        desc: "مواقف وشخصيات وحلقات المسلسل السعودي الشهير «شباب البومب».",
+                        questions: {
+                            200: [
+                                { q: "من هو بطل مسلسل شباب البومب الشهير؟", a: "عامر (فيصل العيسى)", extra: "الشخصية الرئيسية في المسلسل." },
+                                { q: "من هم أبرز أصدقاء عامر في المسلسل؟", a: "تركي وياسر وكفتة وشكش", extra: "يشكلون رباعياً كوميدياً معروفاً." }
+                            ],
+                            400: [
+                                { q: "من الشخصية التي تشتهر بعبارات مثل «أفا» أو «يا ولد» أو المواقف الطريفة مع عامر؟", a: "كفتة أو شكش أو تركي", extra: "لكل شخصية لزمة ومواقف مميزة." },
+                                { q: "ما الطابع العام لحلقات شباب البومب؟", a: "كوميديا اجتماعية شبابية تناقش قضايا معاصرة", extra: "يحظى بمتابعة واسعة في رمضان وخارجه." }
+                            ],
+                            600: [
+                                { q: "أين تجتمع الشلة غالباً لبدء خططهم ومقالبهم في الحلقات؟", a: "الاستراحة أو الملحق / البيت", extra: "نقطة انطلاق أغلب المواقف." },
+                                { q: "ما اسم الفيلم السينمائي المرتبط بسلسلة شباب البومب؟", a: "فيلم شباب البومب", extra: "نقل أجواء المسلسل إلى السينما." }
+                            ]
+                        }
+                    },
+                    {
+                        id: "movies_cat",
+                        name: "أفلام",
+                        icon: "🎞️",
+                        desc: "أفلام عالمية وعربية معروفة، مخرجوها، شخصياتها، وأشهر مقولاتها.",
+                        questions: {
+                            200: [
+                                { q: "فيلم رسوم متحركة شهير يتحدث عن شبل الأسد «سيمبا»؟", a: "الأسد الملك (The Lion King)", extra: "من أشهر أفلام ديزني." },
+                                { q: "سلسلة أفلام خيال علمي وأكشن تضم «آيرون مان» و«كابتن أمريكا» و«ثور»؟", a: "أفنجرز (The Avengers)", extra: "من عالم مارفل السينمائي." }
+                            ],
+                            400: [
+                                { q: "فيلم خيال علمي وتشويق من إخراج كريستوفر نولان يتحدث عن السفر عبر الزمن والثقوب السوداء؟", a: "إنترستيلر (Interstellar)", extra: "موسيقاه التصويرية لهانز زيمر معروفة جداً." },
+                                { q: "فيلم دراما وجريمة كلاسيكي شهير يبدأ بعبارة «أؤمن بأمريكا»؟", a: "الأب الروحي (The Godfather)", extra: "من أشهر كلاسيكيات السينما." }
+                            ],
+                            600: [
+                                { q: "فيلم إثارة وخيال علمي يتحدث عن زرع فكرة داخل الأحلام؟", a: "إنسبشن (Inception)", extra: "من إخراج كريستوفر نولان." },
+                                { q: "فيلم ثلاثية ملحمية شهير تدور أحداثه في الأرض الوسطى مع خاتم السلطة؟", a: "سيد الخواتم (The Lord of the Rings)", extra: "من أشهر السلاسل السينمائية." }
+                            ]
+                        }
+                    },
+                    {
+                        id: "singers_cat",
+                        name: "المغنين",
+                        icon: "🎤",
+                        desc: "تحديات عن عمالقة الغناء العربي والخليجي: أبوبكر سالم، عايض، محمد عبده، وعبادي الجوهر.",
+                        questions: {
+                            200: [
+                                { q: "من الفنان السعودي الملقب بـ «فنان العرب»؟", a: "محمد عبده", extra: "له مسيرة فنية طويلة وأعمال خالدة." },
+                                { q: "من الفنان السعودي الملقب بـ «أخطبوط العود»؟", a: "عبادي الجوهر", extra: "يشتهر بمهارته الاستثنائية في العزف على العود." }
+                            ],
+                            400: [
+                                { q: "من الفنان الحضرمي الكبير الملقب بـ «أصيل أبو بكر»؟", a: "أبوبكر سالم", extra: "من أبرز رموز الغناء الخليجي والعربي." },
+                                { q: "من الفنان السعودي الشاب المعروف بأعماله العاطفية وألبوماته الحديثة مثل «عايض 2020» وغيرها؟", a: "عايض يوسف", extra: "من أبرز أصوات الجيل الحديث." }
+                            ],
+                            600: [
+                                { q: "ما لقب الفنان أبوبكر سالم الشهير؟", a: "أصيل أبو بكر", extra: "ترك بصمة واضحة في الأغنية الخليجية." },
+                                { q: "من الفنان الذي جمع بين الغناء والعزف المنفرد الطويل على العود بلقب «أخطبوط العود»؟", a: "عبادي الجوهر", extra: "تألق في حفلات ومقطوعات عود شهيرة." }
                             ]
                         }
                     }
@@ -728,15 +1234,18 @@
                         questions: {
                             200: [
                                 { q: "ما هي عاصمة المملكة العربية السعودية؟", a: "الرياض", extra: "تقع في قلب المنطقة الوسطى." },
-                                { q: "ما اسم الصحراء الرملية الكبرى في جنوب المملكة؟", a: "الربع الخالي", extra: "من أكبر الصحاري الرملية المتصلة في العالم." }
+                                { q: "ما اسم الصحراء الرملية الكبرى في جنوب المملكة؟", a: "الربع الخالي", extra: "من أكبر الصحاري الرملية المتصلة في العالم." },
+                                { q: "ما اسم البحر الذي يحد المملكة من الجهة الغربية؟", a: "البحر الأحمر", extra: "يضم مدناً ساحلية مثل جدة وينبع وتبوك وأملج." }
                             ],
                             400: [
                                 { q: "في أي مدينة سعودية تقع منطقة العلا التاريخية وحِجر؟", a: "العلا", extra: "أول موقع سعودي يُدرج في التراث العالمي لليونسكو." },
-                                { q: "ما اسم الجبل الشهير في منطقة عسير الذي يُعد من أعلى القمم؟", a: "جبل السودة", extra: "يقع في منطقة عسير جنوب غرب المملكة." }
+                                { q: "ما اسم الجبل الشهير في منطقة عسير الذي يُعد من أعلى القمم؟", a: "جبل السودة", extra: "يقع في منطقة عسير جنوب غرب المملكة." },
+                                { q: "ما اسم الحي التاريخي المعروف في الدرعية؟", a: "حي الطريف", extra: "مُدرج في قائمة التراث العالمي لليونسكو." }
                             ],
                             600: [
-                                { q: "ما اسم الميناء التاريخي الرئيسي على البحر الأحمر في جدة؟", a: "جدة التاريخية (البلد)", extra: "بوابة الحرمين التاريخية." },
-                                { q: "كم يبلغ عدد مناطق المملكة العربية السعودية الإدارية؟", a: "13 منطقة إدارية", extra: "لكل منطقة إمارة ومدينة رئيسية." }
+                                { q: "ما اسم المنطقة التاريخية القديمة في قلب مدينة جدة؟", a: "جدة التاريخية (البلد)", extra: "تتميز بعمارتها التراثية والرواشين." },
+                                { q: "كم يبلغ عدد مناطق المملكة العربية السعودية الإدارية؟", a: "13 منطقة إدارية", extra: "لكل منطقة إمارة ومدينة رئيسية." },
+                                { q: "ما اسم المشروع السياحي والبيئي الشهير في شمال غرب المملكة على البحر الأحمر؟", a: "البحر الأحمر / أمالا / نيوم", extra: "من أبرز الوجهات السياحية والتنموية." }
                             ]
                         }
                     },
@@ -764,46 +1273,29 @@
             },
             {
                 id: "countries_cat",
-                name: "دول",
+                name: "دول وجغرافيا",
                 icon: "🌍",
                 subCategories: [
                     {
-                        id: "world_cup",
-                        name: "كأس العالم",
-                        icon: "🏆",
-                        desc: "بطولات كأس العالم، المنتخبات، الأهداف التاريخية، وأرقام المونديال.",
-                        questions: {
-                            200: [
-                                { q: "ما المنتخب الأكثر تتويجاً بكأس العالم عبر التاريخ؟", a: "البرازيل (5 ألقاب)", extra: "توجت أعوام 1958، 1962، 1970، 1994، 2002." },
-                                { q: "كل كم سنة تُقام بطولة كأس العالم لكرة القدم؟", a: "كل 4 سنوات", extra: "تُقام تحت إشراف الاتحاد الدولي لكرة القدم (فيفا)." }
-                            ],
-                            400: [
-                                { q: "من هو الهداف التاريخي لبطولات كأس العالم؟", a: "ميروسلاف كلوزه (16 هدفاً)", extra: "سجل 16 هدفاً في 4 نسخ متتالية مع ألمانيا." },
-                                { q: "ما أول دولة عربية استضافت نهائيات كأس العالم؟", a: "قطر (مونديال 2022)", extra: "أُقيمت البطولة في نوفمبر وديسمبر 2022." }
-                            ],
-                            600: [
-                                { q: "من أصغر لاعب سجّل هدفاً في تاريخ نهائيات كأس العالم؟", a: "بيليه (17 عاماً و239 يوماً)", extra: "سجل في مونديال السويد 1958 أمام ويلز." },
-                                { q: "أي منتخب تُوّج بأول نسخة لكأس العالم عام 1930؟", a: "الأوروغواي", extra: "استضافت البطولة وفازت في النهائي على الأرجنتين." }
-                            ]
-                        }
-                    },
-                    {
-                        id: "capitals_flags",
-                        name: "دول وعواصم",
+                        id: "geo_countries_capitals",
+                        name: "جغرافيا دول وعواصم",
                         icon: "🗺️",
-                        desc: "تحديات الدول والعواصم والعملات والخرائط.",
+                        desc: "تحديات جغرافية شاملة للدول والعواصم والبحار والقارات والمضائق.",
                         questions: {
                             200: [
                                 { q: "ما هي عاصمة اليابان؟", a: "طوكيو", extra: "أكبر المدن اليابانية سكاناً." },
-                                { q: "ما هي عاصمة مصر؟", a: "القاهرة", extra: "تُلقب بالقاهرة المعزية." }
+                                { q: "ما هي عاصمة مصر؟", a: "القاهرة", extra: "تُلقب بالقاهرة المعزية." },
+                                { q: "ما هي أكبر قارة في العالم من حيث المساحة؟", a: "قارة آسيا", extra: "تضم عدداً كبيراً من الدول والسكان." }
                             ],
                             400: [
                                 { q: "ما هي عاصمة أستراليا؟", a: "كانبرا", extra: "وليست سيدني أو ملبورن كما يظن البعض." },
-                                { q: "ما هي عاصمة كندا؟", a: "أوتاوا", extra: "تقع في مقاطعة أونتاريو." }
+                                { q: "ما هي عاصمة كندا؟", a: "أوتاوا", extra: "تقع في مقاطعة أونتاريو." },
+                                { q: "ما أطول نهر في قارة أفريقيا والعالم غالباً؟", a: "نهر النيل", extra: "يمر بعدة دول أفريقية ويصب في البحر المتوسط." }
                             ],
                             600: [
                                 { q: "ما هي عاصمة البرازيل؟", a: "برازيليا", extra: "صُممت لتكون العاصمة الإدارية الجديدة." },
-                                { q: "ما هي عاصمة سويسرا؟", a: "برن", extra: "تقع في غرب وسط البلاد." }
+                                { q: "ما هي عاصمة سويسرا؟", a: "برن", extra: "تقع في غرب وسط البلاد." },
+                                { q: "ما الدولة العربية التي تقع في أقصى المغرب العربي وتطل على المحيط الأطلسي والبحر المتوسط؟", a: "المغرب", extra: "عاصمتها الرباط." }
                             ]
                         }
                     }
@@ -822,15 +1314,18 @@
                         questions: {
                             200: [
                                 { q: "ما هي أطول سورة في القرآن الكريم؟", a: "سورة البقرة", extra: "عدد آياتها 286 آية." },
-                                { q: "كم عدد أركان الإسلام؟", a: "خمسة أركان", extra: "الشهادتان، الصلاة، الزكاة، الصوم، الحج." }
+                                { q: "كم عدد أركان الإسلام؟", a: "خمسة أركان", extra: "الشهادتان، الصلاة، الزكاة، الصوم، الحج." },
+                                { q: "ما اسم المسجد الذي بناه النبي ﷺ في المدينة المنورة عند وصوله؟", a: "المسجد النبوي", extra: "أحد المساجد الثلاثة التي تُشد إليها الرحال." }
                             ],
                             400: [
                                 { q: "ما السورة القرآنية التي لا تبدأ بالبسملة؟", a: "سورة التوبة", extra: "تبدأ بـ: براءة من الله ورسوله." },
-                                { q: "من هو أول الخلفاء الراشدين؟", a: "أبو بكر الصديق رضي الله عنه", extra: "لُقب بالصديق لتصديقه النبي ﷺ." }
+                                { q: "من هو أول الخلفاء الراشدين؟", a: "أبو بكر الصديق رضي الله عنه", extra: "لُقب بالصديق لتصديقه النبي ﷺ." },
+                                { q: "ما اسم الغزوة الأولى الكبرى في الإسلام؟", a: "غزوة بدر", extra: "وقعت في السنة الثانية للهجرة." }
                             ],
                             600: [
                                 { q: "ما اسم الغار الذي كان يتعبد فيه النبي ﷺ قبل البعثة؟", a: "غار حراء", extra: "يقع في جبل النور بمكة المكرمة." },
-                                { q: "في أي سنة هجرية فُرض صيام شهر رمضان؟", a: "السنة الثانية للهجرة", extra: "بعد غزوة بدر أو مقارباً لها." }
+                                { q: "في أي سنة هجرية فُرض صيام شهر رمضان؟", a: "السنة الثانية للهجرة", extra: "من أركان الإسلام العظيمة." },
+                                { q: "من الصحابي الذي لُقب بـ «سيف الله المسلول»؟", a: "خالد بن الوليد رضي الله عنه", extra: "اشتهر بعبقريته العسكرية وانتصاراته." }
                             ]
                         }
                     },
@@ -841,7 +1336,7 @@
                         desc: "مواقف وعِبر من قصص الأنبياء عليهم السلام.",
                         questions: {
                             200: [
-                                { q: "من النبي الذي ابتلعه الحوت ثم نجا بفضل الله؟", a: "يونس عليه السلام", extra: "دعا ربه في الظلمات: لا إله إلا أنت سبحانك إني كنت من الظالمين." },
+                                { q: "من النبي الذي ابتلعه الحوت ثم نجا بفضل الله؟", a: "يونس عليه السلام", extra: "دعا ربه في الظلمات." },
                                 { q: "من النبي الذي أُوتي ملكاً عظيماً وفهم منطق الطير؟", a: "سليمان عليه السلام", extra: "عليه وعلى نبينا أفضل الصلاة والسلام." }
                             ],
                             400: [
@@ -857,16 +1352,383 @@
                 ]
             },
             {
+                id: "animal_world_cat",
+                name: "عالم الحيوان",
+                icon: "🦁",
+                subCategories: [
+                    {
+                        id: "animal_world_sub",
+                        name: "عالم الحيوان",
+                        icon: "🐾",
+                        desc: "حقائق ومعلومات وقدرات مذهلة من عالم الحيوانات البرية والبحرية والطيور.",
+                        questions: {
+                            200: [
+                                { q: "ما الحيوان الذي يُلقب بـ «ملك الغابة»؟", a: "الأسد", extra: "يعيش غالباً في قطعان منظمة." },
+                                { q: "ما أسرع حيوان بري على وجه الأرض؟", a: "الفهد (الشيتا)", extra: "يستطيع الوصول لسرعات عالية جداً لمسافات قصيرة." },
+                                { q: "ما الحيوان الذي يُلقب بـ «سفينة الصحراء»؟", a: "الجمل", extra: "يتحمل العطش والحرارة في البيئات الصحراوية." }
+                            ],
+                            400: [
+                                { q: "ما أكبر حيوان ثديي يعيش على الأرض وفي المحيطات حالياً؟", a: "الحوت الأزرق", extra: "أضخم كائن حي معروف على الأرض." },
+                                { q: "ما الحيوان المعروف برقبته الطويلة جداً التي تساعده على الوصول لأوراق الأشجار العالية؟", a: "الزرافة", extra: "أطول الحيوانات البرية قامة." },
+                                { q: "كم عدد قلوب الأخطبوط عادةً؟", a: "3 قلوب", extra: "من أغرب وأذكى الكائنات البحرية." }
+                            ],
+                            600: [
+                                { q: "ما الطائر الذي لا يستطيع الطيران ولكنه سبّاح ماهر جداً ويعيش في المناطق الباردة؟", a: "البطريق", extra: "يتكيف بشكل مذهل مع المياه الباردة." },
+                                { q: "ما الحيوان الذي ينام وهو واقف أحياناً ويملك ذاكرة قوية جداً؟", a: "الفيل", extra: "من أضخم الحيوانات البرية وأكثرها ذكاءً." },
+                                { q: "ما الحيوان البرمائي الذي يبدأ حياته في الماء متنفساً بالخياشيم ثم يتحول لليابسة؟", a: "الضفدع", extra: "من البرمائيات المعروفة." }
+                            ]
+                        }
+                    }
+                ]
+            },
+            {
+                id: "teams_and_characters_cat",
+                name: "الفرق والشخصيات",
+                icon: "🛡️",
+                subCategories: [
+                    {
+                        id: "character_name_cat",
+                        name: "اسم شخصية",
+                        icon: "🎭",
+                        desc: "تخمين اسم الشخصية الشهيرة من صفاتها أو أشهر مقولاتها أو عالمها.",
+                        questions: {
+                            200: [
+                                { q: "شخصية كرتونية صفراء شهيرة تعيش في قاع البحر وتعمل في مقرمشات سلطع وتحب صنع البرغر؟", a: "سبونج بوب", extra: "يرافقه صديقه بسيط نجمة البحر." },
+                                { q: "شخصية بطل خارق يرتدي زياً أحمر وأزرق ويطلق شباك العنكبوت للتنقل بين المباني؟", a: "سبايدرمان (الرجل العنكبوت)", extra: "من أشهر شخصيات عالم الكوميكس." }
+                            ],
+                            400: [
+                                { q: "شخصية بطل خارق يرتدي بدلة حديدية متطورة تُدعى مارك؟", a: "آيرون مان (توني ستارك)", extra: "من أبرز شخصيات أفنجرز." },
+                                { q: "شخصية محقق ذكي جداً يرتدي معطفاً وقبعة ويعتمد على الملاحظة والاستنتاج؟", a: "شارلوك هولمز", extra: "أشهر شخصية بوليسية في الأدب." }
+                            ],
+                            600: [
+                                { q: "شخصية بطل فارس أو محارب خيالي يواجه تنيناً أو وحشاً في عوالم الفانتازيا؟", a: "جيرالت أوف ريفيا / فارس خيالي", extra: "شخصيات أيقونية في عوالم الخيال والمغامرات." },
+                                { q: "شخصية خيالية شهيرة ترتبط بعصا سحرية ومدرسة هوغوورتس؟", a: "هاري بوتر", extra: "بطل سلسلة هاري بوتر الشهيرة." }
+                            ]
+                        }
+                    },
+                    {
+                        id: "power_team_cat",
+                        name: "فريق باور",
+                        icon: "⚡",
+                        desc: "تحديات وأسئلة عن فريق باور ومنافساته وأجواء التحدي والبطولات.",
+                        questions: {
+                            200: [
+                                { q: "ما الذي يميز «فريق باور» في أجواء التحدي والبطولات؟", a: "الحماس والروح الجماعية والقوة التنافسية", extra: "اسم يوحي بالقوة والاندفاع في المنافسات." },
+                                { q: "إذا واجه «فريق باور» فريقاً آخر في جولة حاسمة، ما العنصر الأهم لحسم النقاط؟", a: "التركيز وسرعة الإجابة واستغلال وسائل المساعدة", extra: "التنسيق بين أعضاء الفريق يصنع الفارق." }
+                            ],
+                            400: [
+                                { q: "متى يكون استخدام «تدبيل ×2» أذكى قرار لفريق باور؟", a: "عند اختيار سؤال واثق من إجابته في مستوى عالٍ مثل 400 أو 600", extra: "يضاعف النقاط بشكل كبير." },
+                                { q: "كيف يستفيد فريق باور من ميزة «سرقة السؤال»؟", a: "عند توقع خطأ المنافس في سؤال صعب لاقتناص نقاطه", extra: "تقلب موازين النتيجة فجأة." }
+                            ],
+                            600: [
+                                { q: "ما الفارق بين الفوز بفارق بسيط والفوز باكتساح في جولات فريق باور؟", a: "اختيار الفئات المتقنة وعدم إهدار الأسئلة السهلة والمتوسطة", extra: "الاستمرارية تحسم البطولة." },
+                                { q: "ما شعار أو روح المنافسة التي تليق بفريق باور؟", a: "قوة الأداء، سرعة البديهة، وعدم الاستسلام حتى آخر شق", extra: "روح التحدي حتى النهاية." }
+                            ]
+                        }
+                    },
+                    {
+                        id: "falcons_team_cat",
+                        name: "فريق فالكون",
+                        icon: "🦅",
+                        desc: "تحديات وأسئلة عن فريق فالكون ورمزية الصقر في السرعة والدقة والتحدي.",
+                        questions: {
+                            200: [
+                                { q: "بماذا يشتهر «الصقر» (فالكون) في الطبيعة والرياضة والتحديات؟", a: "السرعة الفائقة والحدة في النظر والانقضاض الدقيق", extra: "رمز للرشاقة والدقة." },
+                                { q: "ما الصفة التي تجمع بين اسم «فالكون» وبين ألعاب الأسئلة والتحدي؟", a: "سرعة الالتقاط ودقة الإصابة في الإجابة", extra: "التركيز السريع أساس التفوق." }
+                            ],
+                            400: [
+                                { q: "إذا كان فريق فالكون متأخراً بـ 600 نقطة قبل آخر شقين، ما الخطة الأفضل؟", a: "اختيار شقوق الـ 600 مع تفعيل التدبيل إن كان متاحاً", extra: "تعويض الفارق يحتاج خطوة جريئة." },
+                                { q: "لماذا يُعد الصقر رمزاً مفضلاً في الفرق والبطولات؟", a: "لأنه يجمع بين القوة والهيبة والسرعة والانضباط", extra: "رمز معروف في الثقافة والرياضة." }
+                            ],
+                            600: [
+                                { q: "متى يفضل فريق فالكون حفظ وسيلة «+20 ثانية»؟", a: "للأسئلة المعقدة أو فئات التفكير والحساب التي تحتاج وقتاً إضافياً", extra: "تمنح هدوءاً أكبر قبل انتهاء المؤقت." },
+                                { q: "كيف يحافظ فريق فالكون على صدارته في منتصف الجولة؟", a: "بتنويع الفئات وتوزيع الأدوار بين أعضاء الفريق", extra: "كل لاعب يغطي تخصصه المفضل." }
+                            ]
+                        }
+                    },
+                    {
+                        id: "tuyo_team_cat",
+                        name: "فريق تويو",
+                        icon: "🐉",
+                        desc: "تحديات وأسئلة عن فريق تويو والمواجهات والحماس في الجولات.",
+                        questions: {
+                            200: [
+                                { q: "ما الذي يمنح «فريق تويو» أفضلية في بداية الجولة؟", a: "اختيار فئات مألوفة وبدء جمع النقاط بثبات", extra: "البداية القوية تعطي ثقة للفريق." },
+                                { q: "إذا أخطأ فريق تويو في سؤال، ما التصرف الصحيح فوراً؟", a: "إغلاق الشق بروح رياضية والتركيز على السؤال التالي", extra: "عدم التشتت يحافظ على التركيز." }
+                            ],
+                            400: [
+                                { q: "ما أهمية متابعة عدّاد الـ 60 ثانية أثناء دور فريق تويو؟", a: "لتنظيم التفكير وتجنب التوتر عند اقتراب نهاية الوقت", extra: "الوقت المنظم يمنع الأخطاء السريعة." },
+                                { q: "كيف يمكن لفريق تويو قلب النتيجة في منتصف اللوحة؟", a: "باستهداف الفئات التي يتقنها الفريق في مستويات 400 و600", extra: "نقاط أعلى تعني قفزة أسرع في الجدول." }
+                            ],
+                            600: [
+                                { q: "ما أكثر خطأ يقع فيه بعض الفرق عند اقتراب نهاية اللوحة؟", a: "التسرع في الإجابة أو إهمال وسائل المساعدة المتبقية", extra: "التروي يحسم الشقوق الأخيرة." },
+                                { q: "ما سر نجاح فريق تويو في الجولات الطويلة؟", a: "التشاور السريع والواضح وتوزيع النقاط بذكاء", extra: "الانسجام داخل الفريق مفتاح الفوز." }
+                            ]
+                        }
+                    }
+                ]
+            },
+            {
                 id: "entertainment_cat",
                 name: "ترفيه وتحديات",
                 icon: "🎭",
                 subCategories: [
                     {
+                        id: "fix_mistake_cat",
+                        name: "صحّح الخطأ",
+                        icon: "🛠️",
+                        desc: "نُعطيك عبارة فيها معلومة خاطئة عمداً، والمطلوب اكتشاف الخطأ وتصحيحه بشكل صحيح!",
+                        questions: {
+                            200: [
+                                { q: "صحّح الخطأ: «تقع مصر في قارة آسيا». ما التصحيح الصحيح؟", a: "خطأ؛ تقع مصر في قارة أفريقيا (مع امتداد شبه جزيرة سيناء في آسيا)", extra: "المعلومة الأساسية أن مصر في قارة أفريقيا." },
+                                { q: "صحّح الخطأ: «عاصمة المملكة العربية السعودية هي جدة». ما التصحيح الصحيح؟", a: "خطأ؛ عاصمة المملكة العربية السعودية هي الرياض", extra: "جدة مدينة ساحلية مهمة على البحر الأحمر." }
+                            ],
+                            400: [
+                                { q: "صحّح الخطأ: «يبلغ عدد أركان الإسلام 7 أركان». ما التصحيح الصحيح؟", a: "خطأ؛ عدد أركان الإسلام 5 أركان", extra: "الشهادتان، إقام الصلاة، إيتاء الزكاة، صوم رمضان، وحج البيت لمن استطاع إليه سبيلاً." },
+                                { q: "صحّح الخطأ: «أسرع حيوان بري على الأرض هو الأسد». ما التصحيح الصحيح؟", a: "خطأ؛ أسرع حيوان بري على الأرض هو الفهد (الشيتا)", extra: "الفهد يتفوق في السرعة القصوى البرية." }
+                            ],
+                            600: [
+                                { q: "صحّح الخطأ: «تُقام بطولة كأس العالم كل سنتين». ما التصحيح الصحيح؟", a: "خطأ؛ تُقام بطولة كأس العالم كل 4 سنوات", extra: "المدة القياسية بين كل نسخة وأخرى أربع سنوات." },
+                                { q: "صحّح الخطأ: «تقع مدينة طوكيو في كوريا الجنوبية». ما التصحيح الصحيح؟", a: "خطأ؛ تقع مدينة طوكيو في اليابان وهي عاصمتها", extra: "عاصمة كوريا الجنوبية هي سيول." }
+                            ]
+                        }
+                    },
+                    {
+                        id: "gulf_art_cat",
+                        name: "فن خليجي",
+                        icon: "🎶",
+                        desc: "فنون وألوان وموروث وإيقاعات وفنانون من الفن الخليجي.",
+                        questions: {
+                            200: [
+                                { q: "ما الآلة الوترية الأساسية في الجلسات والفن الخليجي؟", a: "العود", extra: "أساس الطرب والجلسات الخليجية." },
+                                { q: "ما الفن الشعبي الإيقاعي المعروف في الخليج ويُؤدى بصفوف متقابلة وحماس؟", a: "العرضة / السامري / الخطوة", extra: "تختلف الألوان حسب المنطقة والمناسبة." }
+                            ],
+                            400: [
+                                { q: "ماذا يُسمى اللون الغنائي الذي يُؤدى غالباً في جلسات السمر على إيقاعات محددة؟", a: "الجلسة / السامري / الصوت / العدني", extra: "ألوان فنية عريقة في المنطقة." },
+                                { q: "ما اسم الآلة الإيقاعية التي تُضرب باليد وتُستخدم بكثرة في الفنون الشعبية؟", a: "المرواس / الطار / الدف", extra: "تضبط الإيقاع وتمنحه حيوية." }
+                            ],
+                            600: [
+                                { q: "ما الفن البحري التقليدي الشهير في الخليج المرتبط برحلات الغوص والبحر؟", a: "الفجري / النهمة", extra: "من الفنون البحرية الأصيلة." },
+                                { q: "ما الذي يميز «الجلسة» الخليجية عن الحفل الكبير؟", a: "القرب والبساطة والطرب المباشر والعود والإيقاع", extra: "تُقام غالباً في أجواء حميمية." }
+                            ]
+                        }
+                    },
+                    {
+                        id: "thinking_cat",
+                        name: "تفكير",
+                        icon: "🧠",
+                        desc: "أسئلة ذكاء ومنطق وسرعة بديهة وتفكير خارج الصندوق.",
+                        questions: {
+                            200: [
+                                { q: "شيء يمشي بلا أقدام ويدخل الآذان بلا استئذان؟", a: "الصوت", extra: "ينتقل عبر الهواء." },
+                                { q: "ما الشيء الذي كلما زاد نقص؟", a: "العمر أو الحفرة", extra: "كلما مر الوقت زاد العمر وقصرت المدة." }
+                            ],
+                            400: [
+                                { q: "أب وأم لديهما 6 أبناء ذكور، ولكل ابن أخت واحدة؛ كم عدد الأبناء في العائلة كاملة؟", a: "7 أبناء (6 أولاد وبنت واحدة)", extra: "لأن البنت أخت لجميع الأولاد الستة." },
+                                { q: "إذا كان هناك 3 تفاحات وأخذت منها تفاحتين، فكم تفاحة معك؟", a: "تفاحتان", extra: "لأنك أخذت اثنتين فقط." }
+                            ],
+                            600: [
+                                { q: "قطار طوله 100 متر يسير بسرعة 100 كم/ساعة؛ كم يحتاج ليقطع مسافة 100 كيلومتر بنفس السرعة؟", a: "ساعة واحدة", extra: "100 كم بسرعة 100 كم في الساعة = ساعة." },
+                                { q: "ما العدد الذي إذا ضربته في نفسه ثم أضفت إليه 10 يصبح الناتج 35؟", a: "5 (لأن 5×5 = 25، و25+10 = 35)", extra: "تفكير رياضي سريع." }
+                            ]
+                        }
+                    },
+                    {
+                        id: "guess_sound_cat",
+                        name: "خمّن الصوت",
+                        icon: "🔊",
+                        desc: "تحديات الأصوات والمؤثرات والأصوات المميزة في حياتنا والطبيعة والألعاب.",
+                        questions: {
+                            200: [
+                                { q: "صوت دقات ساعة متواصلة في غرفة هادئة؛ ما الذي يصدره؟", a: "عقارب الساعة / منبه أو ساعة حائط", extra: "تيك تاك." },
+                                { q: "صوت صفير قوي مع بخار في المطبخ؛ ما الأداة التي تصدره غالباً؟", a: "قدر الضغط أو غلاية الماء", extra: "عند ارتفاع الضغط أو الغليان." }
+                            ],
+                            400: [
+                                { q: "صوت أزيز محرك سريع على حلبة سباق أو طريق سريع؛ ما الوسيلة؟", a: "سيارة رياضية أو دراجة نارية", extra: "صوت المحرك والعادم." },
+                                { q: "صوت صافرة حكم وسط ملعب ممتلئ؛ ماذا تعني غالباً؟", a: "توقف اللعب (خطأ أو هدف أو نهاية شوط)", extra: "إشارة الحكم الرسمية." }
+                            ],
+                            600: [
+                                { q: "صوت رعد يتبعه هطول مطر غزير؛ ما الظاهرة الجوية؟", a: "عاصفة رعدية ممطرة", extra: "يسبقها غالباً وميض البرق." },
+                                { q: "صوت نقر متسارع على أزرار لوحة مفاتيح مع صوت إشعار رسالة؛ ما المشهد؟", a: "شخص يكتب رسالة أو يبرمج على الحاسوب", extra: "صوت مألوف جداً." }
+                            ]
+                        }
+                    },
+                    {
+                        id: "riddle_proverb_cat",
+                        name: "لغز ومثل",
+                        icon: "📜",
+                        desc: "أمثال شعبية وحِكم وألغاز ذكية وربط المثل بالموقف.",
+                        questions: {
+                            200: [
+                                { q: "أكمل المثل الشهير: «اللي ما يعرف الصقر...»؟", a: "يشويه", extra: "يُقال لمن يجهل قيمة الشيء أو الشخص." },
+                                { q: "أكمل المثل: «في التأني السلامة وفي العجلة...»؟", a: "الندامة", extra: "دعوة للتروي وعدم التسرع." }
+                            ],
+                            400: [
+                                { q: "ما المثل الذي يُضرب لمن يبدأ عملاً أو رحلة منذ الصباح الباكر بنشاط؟", a: "من جدّ وجد / بكّر تظفر / الطيور على أشكالها تقع (حسب السياق)", extra: "التبكير والاجتهاد مفتاح النجاح." },
+                                { q: "أكمل المثل: «عصفور في اليد...»؟", a: "خير من عشرة على الشجرة", extra: "يُفضل المضمون القليل على الموعود الكثير." }
+                            ],
+                            600: [
+                                { q: "ما المثل الذي يُقال عندما يقع شخص في مأزق سببه هو بنفسه؟", a: "جنت على نفسها براقش / يداك أوكتا وفوك نفخ", extra: "أمثال عربية مشهورة في هذا المعنى." },
+                                { q: "لغز: أخت خالك وليست خالتك؛ فمن تكون؟", a: "أمك", extra: "أخت الخال هي الأم." }
+                            ]
+                        }
+                    },
+                    {
+                        id: "wala_general_cat",
+                        name: "ولا كلمة عامة",
+                        icon: "🤐",
+                        isWalaKalima: true,
+                        desc: "تحدي «ولا كلمة» عام بالباركود: صوّر الباركود لتظهر الفكرة والتمثيل بدون أي كلام.",
+                        questions: {
+                            200: [
+                                {
+                                    q: "صوّر الباركود لترى التحدي العام وكيفية التمثيل بدون نطق أي كلمة.",
+                                    a: "موقف: شخص ينتظر المصعد وهو متأخر",
+                                    extra: "تمثيل صامت بتعابير الوجه وحركة الساعة.",
+                                    barcodeCode: "WKG-200-1",
+                                    sceneEmoji: "🛗",
+                                    artistEmoji: "⏱️",
+                                    artistName: "تمثيل مواقف يومية",
+                                    howToAct: "انظر إلى معصمك بقلق ثم اضغط زر الاستدعاء وتنهد بحركة صامتة دون أي صوت."
+                                },
+                                {
+                                    q: "صوّر الباركود لترى التحدي العام وكيفية التمثيل بدون نطق أي كلمة.",
+                                    a: "شيء / موقف: إعداد القهوة الساخنة",
+                                    extra: "حركات صب وسخونة دون كلام.",
+                                    barcodeCode: "WKG-200-2",
+                                    sceneEmoji: "☕",
+                                    artistEmoji: "🎭",
+                                    artistName: "تمثيل حركي",
+                                    howToAct: "مثّل صب القهوة في الفنجان ثم قرّبه بحذر كأنه ساخن جداً وانفخ فيه برفق دون صوت."
+                                }
+                            ],
+                            400: [
+                                {
+                                    q: "صوّر الباركود لترى التحدي العام وكيفية التمثيل بدون نطق أي كلمة.",
+                                    a: "موقف: البحث عن إشارة شبكة ضعيفة",
+                                    extra: "رفع الجوال في الهواء بحركات صامتة.",
+                                    barcodeCode: "WKG-400-1",
+                                    sceneEmoji: "📶",
+                                    artistEmoji: "📱",
+                                    artistName: "مواقف عصرية",
+                                    howToAct: "امسك هاتفاً وهمياً، ارفعه للأعلى وتحرك يميناً ويساراً كأنك تبحث عن إشارة دون كلام."
+                                },
+                                {
+                                    q: "صوّر الباركود لترى التحدي العام وكيفية التمثيل بدون نطق أي كلمة.",
+                                    a: "موقف: الخروج تحت المطر المفاجئ",
+                                    extra: "حماية الرأس وحركة المطر دون صوت.",
+                                    barcodeCode: "WKG-400-2",
+                                    sceneEmoji: "🌧️",
+                                    artistEmoji: "☂️",
+                                    artistName: "تمثيل صامت",
+                                    howToAct: "مدّ كفك كأنك تتحسس قطرات المطر ثم ضع يدك أو مظلة وهمية فوق رأسك وأسرع دون كلام."
+                                }
+                            ],
+                            600: [
+                                {
+                                    q: "صوّر الباركود لترى التحدي العام وكيفية التمثيل بدون نطق أي كلمة.",
+                                    a: "موقف: محاولة تذكر كلمة سر نسيتها",
+                                    extra: "تفكير وحيرة صامتة.",
+                                    barcodeCode: "WKG-600-1",
+                                    sceneEmoji: "🔐",
+                                    artistEmoji: "🤔",
+                                    artistName: "تمثيل تعبيري",
+                                    howToAct: "انقر بأصابعك على لوحة مفاتيح وهمية ثم ضع يدك على رأسك بتفكير عميق دون نطق أي حرف."
+                                },
+                                {
+                                    q: "صوّر الباركود لترى التحدي العام وكيفية التمثيل بدون نطق أي كلمة.",
+                                    a: "موقف: الفوز في اللحظات الأخيرة",
+                                    extra: "ترقب ثم احتفال صامت.",
+                                    barcodeCode: "WKG-600-2",
+                                    sceneEmoji: "🎉",
+                                    artistEmoji: "🙌",
+                                    artistName: "تمثيل جماعي",
+                                    howToAct: "راقب بترقب شديد ثم ارفع يديك فجأة بابتسامة انتصار واحتفال صامت دون أي صوت."
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        id: "wala_football_cat",
+                        name: "ولا كلمة كروية",
+                        icon: "⚽",
+                        isWalaKalima: true,
+                        desc: "تحدي «ولا كلمة» كروية بالباركود: مثّل اللقطة أو القرار الكروي بدون كلام.",
+                        questions: {
+                            200: [
+                                {
+                                    q: "صوّر الباركود لترى التحدي الكروي وكيفية التمثيل بدون نطق أي كلمة.",
+                                    a: "لقطة كروية: تنفيذ ركلة جزاء",
+                                    extra: "تراجع ثم تسديد قوي بدون صوت.",
+                                    barcodeCode: "WKF-200-1",
+                                    sceneEmoji: "🥅",
+                                    artistEmoji: "👟",
+                                    artistName: "لقطات كرة القدم",
+                                    howToAct: "ضع كرة وهمية على الأرض، تراجع بضع خطوات، خذ نفساً، ثم مثّل التسديد بقوة دون كلام."
+                                },
+                                {
+                                    q: "صوّر الباركود لترى التحدي الكروي وكيفية التمثيل بدون نطق أي كلمة.",
+                                    a: "قرار تحكيمي: إشهار البطاقة الحمراء",
+                                    extra: "إشارة واضحة دون أي صوت.",
+                                    barcodeCode: "WKF-200-2",
+                                    sceneEmoji: "🟥",
+                                    artistEmoji: " whistle / حكم",
+                                    artistName: "حالات التحكيم",
+                                    howToAct: "مثّل صفارة الحكم ثم ارفع يدك للأعلى كأنك ترفع بطاقة حمراء حازمة دون كلام."
+                                }
+                            ],
+                            400: [
+                                {
+                                    q: "صوّر الباركود لترى التحدي الكروي وكيفية التمثيل بدون نطق أي كلمة.",
+                                    a: "لقطة كروية: حارس مرمى يتصدى لكرة خطيرة",
+                                    extra: "قفزة وتصدي بدون صوت.",
+                                    barcodeCode: "WKF-400-1",
+                                    sceneEmoji: "🧤",
+                                    artistEmoji: "🥅",
+                                    artistName: "لقطات حراس المرمى",
+                                    howToAct: "انحنِ بوضع الاستعداد ثم اقفز بيديك نحو الزاوية وكأنك تبعد كرة من المقص دون كلام."
+                                },
+                                {
+                                    q: "صوّر الباركود لترى التحدي الكروي وكيفية التمثيل بدون نطق أي كلمة.",
+                                    a: "لقطة كروية: احتفال تسجيل هدف حاسم",
+                                    extra: "فرحة صامتة بدون صوت.",
+                                    barcodeCode: "WKF-400-2",
+                                    sceneEmoji: "⚽",
+                                    artistEmoji: "🙌",
+                                    artistName: "احتفالات الأهداف",
+                                    howToAct: "اركض بخطوات سريعة نحو الزاوية ثم انزلق بركبتيك أو افتح ذراعيك بفرحة دون نطق كلمة."
+                                }
+                            ],
+                            600: [
+                                {
+                                    q: "صوّر الباركود لترى التحدي الكروي وكيفية التمثيل بدون نطق أي كلمة.",
+                                    a: "لقطة كروية: كرة مقصية / دبل كيك",
+                                    extra: "حركة بحذر وأمان بدون كلام.",
+                                    barcodeCode: "WKF-600-1",
+                                    sceneEmoji: "🤸",
+                                    artistEmoji: "⚽",
+                                    artistName: "مهارات كروية",
+                                    howToAct: "أشر بيدك نحو كرة عالية ثم مثّل حركة ركلة خلفية خفيفة وواضحة دون إصدار صوت."
+                                },
+                                {
+                                    q: "صوّر الباركود لترى التحدي الكروي وكيفية التمثيل بدون نطق أي كلمة.",
+                                    a: "لقطة كروية: تمريرة بينية طويلة تخترق الدفاع",
+                                    extra: "إشارة لمسة وطول مسافة بدون كلام.",
+                                    barcodeCode: "WKF-600-2",
+                                    sceneEmoji: "🎯",
+                                    artistEmoji: "👟",
+                                    artistName: "تكتيك ولعب",
+                                    howToAct: "أشر بيدك على الأرض كأنك تمرر تمريرة أرضية طويلة ثم أشر للأمام بانطلاق لاعب دون كلام."
+                                }
+                            ]
+                        }
+                    },
+                    {
                         id: "wala_songs_scenes",
                         name: "ولا كلمة",
                         icon: "🤐",
                         isWalaKalima: true,
-                        desc: "فقرة «ولا كلمة» بالباركود: صور الباركود لتظهر الأغنية أو المشهد واسم المغني وكيفية التمثيل بدون كلام.",
+                        desc: "فقرة «ولا كلمة» بالباركود: صوّر الباركود لتظهر الأغنية أو المشهد واسم المغني وكيفية التمثيل بدون كلام.",
                         questions: {
                             200: [
                                 {
@@ -876,7 +1738,7 @@
                                     barcodeCode: "WK-200-1",
                                     sceneEmoji: "🎵",
                                     artistEmoji: "🎙️",
-                                    artistName: "طلال مداح / فنان كلاسيكي",
+                                    artistName: "أبوبكر سالم / طرب أصيل",
                                     howToAct: "ضع يدك على قلبك بإجلال ثم أشر بإصبعك نحو الأعلى كأنك تصف شيئاً ثميناً جداً بدون كلام."
                                 },
                                 {
@@ -898,7 +1760,7 @@
                                     barcodeCode: "WK-400-1",
                                     sceneEmoji: "✨",
                                     artistEmoji: "🎤",
-                                    artistName: "أصالة / فنان خليجي",
+                                    artistName: "فنان خليجي / طرب",
                                     howToAct: "ارفع حاجبيك بشدة وافتح كفيك بانبهار كأنك ترى منظراً مذهلاً للغاية دون أي صوت."
                                 },
                                 {
@@ -920,7 +1782,7 @@
                                     barcodeCode: "WK-600-1",
                                     sceneEmoji: "🎶",
                                     artistEmoji: "🎸",
-                                    artistName: "نجاة الصغيرة / طرب أصيل",
+                                    artistName: "طرب كلاسيكي",
                                     howToAct: "أشر بيدك نحو الخارج أو الجانب مع تعبير تساؤل واضح وابتسامة واثقة دون نطق أي حرف."
                                 },
                                 {
@@ -935,26 +1797,6 @@
                                 }
                             ]
                         }
-                    },
-                    {
-                        id: "gaming_cat",
-                        name: "ألعاب فيديو",
-                        icon: "🎮",
-                        desc: "شخصيات وعوالم وألعاب إلكترونية شهيرة.",
-                        questions: {
-                            200: [
-                                { q: "ما اسم السباك الشهير ذي القبعة الحمراء من نينتندو؟", a: "ماريو (Mario)", extra: "بطل سلسلة ألعاب ماريو الشهيرة." },
-                                { q: "ما اسم لعبة البناء والمكعبات الشهيرة التي تتيح البقاء والإبداع؟", a: "ماين كرافت (Minecraft)", extra: "تعتمد على المكعبات واستكشاف العوالم." }
-                            ],
-                            400: [
-                                { q: "ما اسم القنفذ الأزرق السريع من شركة سيغا؟", a: "سونيك (Sonic)", extra: "يشتهر بالسرعة الفائقة وجمع الحلقات الذهبية." },
-                                { q: "في ألعاب كرة القدم الإلكترونية، ما البطاقة الخاصة باللاعبين المميزين؟", a: "بطاقة الخاصة / TOTW / Icon", extra: "تختلف مسمياتها حسب النسخ والطور." }
-                            ],
-                            600: [
-                                { q: "ما اسم السيف الأسطوري الشهير في سلسلة ذا ليجند أوف زيلدا؟", a: "ماستر سورد (Master Sword)", extra: "سيف البطل لينك في مملكة هايرول." },
-                                { q: "ما أول لعبة فيديو في التاريخ حققت انتشاراً تجارياً واسعاً في السبعينيات؟", a: "بونغ (Pong) أو سبيس إنفيدرز", extra: "من أوائل ألعاب الأركيد الكلاسيكية." }
-                            ]
-                        }
                     }
                 ]
             }
@@ -965,7 +1807,7 @@
         let selectedSubIds = [];
         let chosenSubCategories = [];
         let team1Name = "الفريق الأزرق";
-        let team2Name = "الفريق الأحمر";
+        let team2Name = "الفريق الليلي";
         let score1 = 0;
         let score2 = 0;
         let activeTeam = 1;
@@ -1060,12 +1902,12 @@
 
         function getBoardSlotsDefinition() {
             return [
-                { slotId: "200_1", points: 200, bankLevel: 200, splitLabel: "1", colorStyle: "from-emerald-500 to-teal-600 shadow-emerald-500/20", ringColor: "ring-emerald-300/40" },
-                { slotId: "200_2", points: 200, bankLevel: 200, splitLabel: "2", colorStyle: "from-teal-500 to-cyan-700 shadow-teal-500/20", ringColor: "ring-teal-300/40" },
-                { slotId: "400_1", points: 400, bankLevel: 400, splitLabel: "1", colorStyle: "from-amber-500 to-orange-600 shadow-amber-500/20", ringColor: "ring-amber-300/40" },
-                { slotId: "400_2", points: 400, bankLevel: 400, splitLabel: "2", colorStyle: "from-orange-500 to-red-600 shadow-orange-500/20", ringColor: "ring-orange-300/40" },
-                { slotId: "600_1", points: 600, bankLevel: 600, splitLabel: "1", colorStyle: "from-rose-600 to-purple-700 shadow-rose-500/20", ringColor: "ring-rose-300/40" },
-                { slotId: "600_2", points: 600, bankLevel: 600, splitLabel: "2", colorStyle: "from-purple-700 to-indigo-800 shadow-purple-700/20", ringColor: "ring-purple-300/40" }
+                { slotId: "200_1", points: 200, bankLevel: 200, side: "right", splitLabel: "يمين", colorStyle: "from-sky-600 to-blue-800 shadow-blue-900/30", ringColor: "ring-sky-300/30" },
+                { slotId: "400_1", points: 400, bankLevel: 400, side: "right", splitLabel: "يمين", colorStyle: "from-blue-700 to-indigo-900 shadow-blue-950/30", ringColor: "ring-blue-300/30" },
+                { slotId: "600_1", points: 600, bankLevel: 600, side: "right", splitLabel: "يمين", colorStyle: "from-indigo-800 to-slate-950 shadow-black/40", ringColor: "ring-indigo-300/30" },
+                { slotId: "200_2", points: 200, bankLevel: 200, side: "left", splitLabel: "يسار", colorStyle: "from-sky-600 to-blue-800 shadow-blue-900/30", ringColor: "ring-sky-300/30" },
+                { slotId: "400_2", points: 400, bankLevel: 400, side: "left", splitLabel: "يسار", colorStyle: "from-blue-700 to-indigo-900 shadow-blue-950/30", ringColor: "ring-blue-300/30" },
+                { slotId: "600_2", points: 600, bankLevel: 600, side: "left", splitLabel: "يسار", colorStyle: "from-indigo-800 to-slate-950 shadow-black/40", ringColor: "ring-indigo-300/30" }
             ];
         }
 
@@ -1133,11 +1975,11 @@
             const featuredIds = [
                 "letters_game",
                 "alouf_challenge",
-                "general_info",
-                "saudi_landmarks",
-                "world_cup",
-                "islamic_general",
-                "wala_songs_scenes"
+                "player_childhood_cat",
+                "half_face_player_cat",
+                "animal_world_sub",
+                "fix_mistake_cat",
+                "power_team_cat"
             ];
             const subs = featuredIds.map(id => findSubCategoryById(id)).filter(Boolean);
 
@@ -1145,8 +1987,8 @@
             subs.forEach(sub => {
                 const isSelected = selectedSubIds.includes(sub.id);
                 const card = document.createElement("div");
-                card.className = `relative bg-white rounded-2xl border-2 transition overflow-hidden shadow-xs cursor-pointer group ${
-                    isSelected ? "border-orange-500 ring-2 ring-orange-200" : "border-slate-200 hover:border-orange-300"
+                card.className = `relative bg-slate-900 rounded-2xl border-2 transition overflow-hidden shadow-md cursor-pointer group ${
+                    isSelected ? "border-sky-400 ring-2 ring-blue-500/40" : "border-blue-900/50 hover:border-blue-500"
                 }`;
                 card.onclick = () => toggleSubCategorySelection(sub.id);
 
@@ -1155,14 +1997,14 @@
                         type="button"
                         onclick="event.stopPropagation(); openCategoryInfoModal('${sub.id}')"
                         title="معلومات الفئة"
-                        class="absolute top-2 right-2 z-10 w-6 h-6 rounded-full bg-sky-500 hover:bg-sky-600 text-white text-xs font-black flex items-center justify-center shadow-xs"
+                        class="absolute top-2 right-2 z-10 w-6 h-6 rounded-full bg-blue-600 hover:bg-blue-500 text-white text-xs font-black flex items-center justify-center shadow-xs"
                     >
                         i
                     </button>
-                    <div class="h-28 bg-sky-100/80 flex items-center justify-center text-4xl select-none">
+                    <div class="h-28 bg-gradient-to-b from-slate-900 to-blue-950/70 flex items-center justify-center text-4xl select-none">
                         ${sub.icon}
                     </div>
-                    <div class="bg-orange-500 text-white text-center py-2 px-2 text-xs font-black truncate">
+                    <div class="bg-blue-700 text-white text-center py-2 px-2 text-xs font-black truncate">
                         ${sub.name}
                     </div>
                 `;
@@ -1176,12 +2018,12 @@
 
             GAME_CATALOG.forEach(group => {
                 const sectionBox = document.createElement("div");
-                sectionBox.className = "bg-slate-200/70 rounded-[28px] p-4 sm:p-5 border border-slate-200/90 space-y-4 relative";
+                sectionBox.className = "bg-slate-900/90 rounded-[28px] p-4 sm:p-5 border border-blue-900/60 space-y-4 relative";
 
                 const headerBadge = document.createElement("div");
                 headerBadge.className = "flex justify-center -mt-1";
                 headerBadge.innerHTML = `
-                    <span class="px-6 py-1.5 rounded-full bg-orange-500 text-white text-xs sm:text-sm font-black shadow-xs">
+                    <span class="px-6 py-1.5 rounded-full bg-blue-600 text-white text-xs sm:text-sm font-black shadow-md">
                         ${group.name}
                     </span>
                 `;
@@ -1193,8 +2035,8 @@
                 group.subCategories.forEach(sub => {
                     const isSelected = selectedSubIds.includes(sub.id);
                     const card = document.createElement("div");
-                    card.className = `relative bg-white rounded-2xl border-2 transition overflow-hidden shadow-xs cursor-pointer ${
-                        isSelected ? "border-orange-600 ring-2 ring-orange-300 -translate-y-0.5" : "border-white hover:border-orange-300"
+                    card.className = `relative bg-slate-950 rounded-2xl border-2 transition overflow-hidden shadow-md cursor-pointer ${
+                        isSelected ? "border-sky-400 ring-2 ring-blue-500/40 -translate-y-0.5" : "border-slate-800 hover:border-blue-600"
                     }`;
                     card.onclick = () => toggleSubCategorySelection(sub.id);
 
@@ -1203,15 +2045,15 @@
                             type="button"
                             onclick="event.stopPropagation(); openCategoryInfoModal('${sub.id}')"
                             title="وصف الفئة"
-                            class="absolute top-2 right-2 z-10 w-6 h-6 rounded-full bg-sky-500 hover:bg-sky-600 text-white text-xs font-black flex items-center justify-center shadow-xs"
+                            class="absolute top-2 right-2 z-10 w-6 h-6 rounded-full bg-blue-600 hover:bg-blue-500 text-white text-xs font-black flex items-center justify-center shadow-xs"
                         >
                             i
                         </button>
-                        ${isSelected ? `<span class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black shadow-xs">محددة</span>` : ""}
-                        <div class="h-28 bg-sky-100/80 flex items-center justify-center text-4xl select-none">
+                        ${isSelected ? `<span class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-full bg-sky-500 text-slate-950 text-[10px] font-black shadow-xs">محددة</span>` : ""}
+                        <div class="h-28 bg-gradient-to-b from-slate-900 to-blue-950/70 flex items-center justify-center text-4xl select-none">
                             ${sub.icon}
                         </div>
-                        <div class="bg-orange-500 text-white text-center py-2 px-2 text-xs font-black truncate">
+                        <div class="bg-blue-700 text-white text-center py-2 px-2 text-xs font-black truncate">
                             ${sub.name}
                         </div>
                     `;
@@ -1228,7 +2070,7 @@
             if (!sub) return;
             document.getElementById("catInfoIcon").textContent = sub.icon;
             document.getElementById("catInfoTitle").textContent = sub.name;
-            document.getElementById("catInfoDesc").textContent = sub.desc || "فئة متنوعة ضمن تحدي الفئات.";
+            document.getElementById("catInfoDesc").textContent = sub.desc || "فئة متنوعة ضمن ساحة التحدي.";
 
             const btn = document.getElementById("catInfoSelectBtn");
             const isSelected = selectedSubIds.includes(sub.id);
@@ -1307,7 +2149,7 @@
             const chipsBox = document.getElementById("selectedChipsBox");
             if (chipsBox) {
                 if (count === 0) {
-                    chipsBox.innerHTML = `<span class="text-xs text-slate-400">لم تختر أي فئة بعد...</span>`;
+                    chipsBox.innerHTML = `<span class="text-xs text-slate-500">لم تختر أي فئة بعد...</span>`;
                 } else {
                     chipsBox.innerHTML = selectedSubIds.map(id => {
                         const sub = findSubCategoryById(id);
@@ -1315,11 +2157,11 @@
                         return `
                             <button
                                 onclick="toggleSubCategorySelection('${sub.id}')"
-                                class="inline-flex items-center gap-1 bg-orange-500 hover:bg-orange-600 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-full transition"
+                                class="inline-flex items-center gap-1 bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-full transition"
                             >
                                 <span>${sub.icon}</span>
                                 <span>${sub.name}</span>
-                                <span class="text-orange-100">✕</span>
+                                <span class="text-sky-200">✕</span>
                             </button>
                         `;
                     }).join("");
@@ -1347,7 +2189,7 @@
             const t1 = document.getElementById("team1NameInput").value.trim();
             const t2 = document.getElementById("team2NameInput").value.trim();
             team1Name = t1 || "الفريق الأزرق";
-            team2Name = t2 || "الفريق الأحمر";
+            team2Name = t2 || "الفريق الليلي";
         }
 
         function goToCategorySetup() {
@@ -1407,17 +2249,17 @@
             const badge2 = document.getElementById("turnBadge2");
 
             if (activeTeam === 1) {
-                card1.className = "rounded-2xl p-4 border-2 transition-all bg-blue-50 border-blue-500 shadow-xs";
-                card2.className = "rounded-2xl p-4 border-2 transition-all bg-white border-slate-200 opacity-85";
+                card1.className = "rounded-2xl p-4 border-2 transition-all bg-blue-950/90 border-blue-500 shadow-md";
+                card2.className = "rounded-2xl p-4 border-2 transition-all bg-slate-900 border-slate-800 opacity-85";
                 badge1.className = "text-xs font-extrabold bg-blue-600 text-white px-2.5 py-0.5 rounded-full";
                 badge1.textContent = "دوره";
-                badge2.className = "text-xs font-extrabold bg-slate-200 text-slate-600 px-2.5 py-0.5 rounded-full hidden";
+                badge2.className = "text-xs font-extrabold bg-slate-800 text-slate-400 px-2.5 py-0.5 rounded-full hidden";
             } else {
-                card2.className = "rounded-2xl p-4 border-2 transition-all bg-rose-50 border-rose-500 shadow-xs";
-                card1.className = "rounded-2xl p-4 border-2 transition-all bg-white border-slate-200 opacity-85";
-                badge2.className = "text-xs font-extrabold bg-rose-600 text-white px-2.5 py-0.5 rounded-full";
+                card2.className = "rounded-2xl p-4 border-2 transition-all bg-indigo-950/90 border-sky-400 shadow-md";
+                card1.className = "rounded-2xl p-4 border-2 transition-all bg-slate-900 border-slate-800 opacity-85";
+                badge2.className = "text-xs font-extrabold bg-sky-500 text-slate-950 px-2.5 py-0.5 rounded-full";
                 badge2.textContent = "دوره";
-                badge1.className = "text-xs font-extrabold bg-slate-200 text-slate-600 px-2.5 py-0.5 rounded-full hidden";
+                badge1.className = "text-xs font-extrabold bg-slate-800 text-slate-400 px-2.5 py-0.5 rounded-full hidden";
             }
 
             const currentTeamLifelines = lifelines[activeTeam];
@@ -1480,51 +2322,53 @@
 
             let remainingCount = 0;
             const boardSlots = getBoardSlotsDefinition();
+            const rightSlots = boardSlots.filter(s => s.side === "right");
+            const leftSlots = boardSlots.filter(s => s.side === "left");
+
+            function buildSlotButton(sub, slot) {
+                const tileKey = `${sub.id}_${slot.slotId}`;
+                const isUsed = Boolean(answeredTiles[tileKey]);
+                if (!isUsed) remainingCount++;
+
+                const btn = document.createElement("button");
+                if (isUsed) {
+                    btn.disabled = true;
+                    btn.className = "h-12 w-full rounded-xl bg-slate-950 text-slate-600 font-black text-xs border border-slate-800/80 line-through tabular-nums";
+                    btn.textContent = "تم";
+                } else {
+                    btn.className = `h-12 w-full rounded-xl bg-gradient-to-br ${slot.colorStyle} text-white font-black text-base shadow-xs ring-1 ${slot.ringColor} hover:brightness-110 active:scale-95 transition-all tabular-nums flex items-center justify-center`;
+                    btn.textContent = slot.points;
+                    btn.onclick = () => openQuestionTile(sub, slot);
+                }
+                return btn;
+            }
 
             chosenSubCategories.forEach(sub => {
                 const row = document.createElement("div");
-                row.className = "bg-white rounded-2xl p-2.5 border border-slate-200/90 shadow-xs flex flex-col gap-2";
+                row.className = "bg-slate-900/95 rounded-3xl p-3 border border-blue-900/60 shadow-md grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-3";
 
-                const titleBox = document.createElement("div");
-                titleBox.className = "flex items-center justify-between px-1";
-                titleBox.innerHTML = `
-                    <div class="flex items-center gap-2 overflow-hidden">
-                        <span class="w-7 h-7 rounded-lg bg-slate-100 flex items-center justify-center text-sm shrink-0">${sub.icon}</span>
-                        <div class="text-xs font-black text-slate-900 truncate">${sub.name}</div>
+                const rightCol = document.createElement("div");
+                rightCol.className = "grid grid-cols-3 md:grid-cols-1 gap-1.5";
+                rightSlots.forEach(slot => rightCol.appendChild(buildSlotButton(sub, slot)));
+
+                const centerCard = document.createElement("div");
+                centerCard.className = "w-full md:w-44 rounded-2xl overflow-hidden border border-blue-700/50 bg-slate-950 shadow-sm shrink-0";
+                centerCard.innerHTML = `
+                    <div class="h-24 bg-gradient-to-b from-slate-900 to-blue-950/80 flex items-center justify-center text-4xl select-none">
+                        ${sub.icon}
                     </div>
-                    <span class="text-[10px] font-extrabold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md shrink-0">
-                        ${sub.isWalaKalima ? 'باركود 📷 • 6 شقوق' : '200•200 • 400•400 • 600•600'}
-                    </span>
+                    <div class="bg-blue-700 text-white text-center py-1.5 px-2 text-xs font-black truncate">
+                        ${sub.name}
+                    </div>
                 `;
-                row.appendChild(titleBox);
 
-                const buttonsGroup = document.createElement("div");
-                buttonsGroup.className = "grid grid-cols-6 gap-1.5";
+                const leftCol = document.createElement("div");
+                leftCol.className = "grid grid-cols-3 md:grid-cols-1 gap-1.5";
+                leftSlots.forEach(slot => leftCol.appendChild(buildSlotButton(sub, slot)));
 
-                boardSlots.forEach((slot, idx) => {
-                    const tileKey = `${sub.id}_${slot.slotId}`;
-                    const isUsed = Boolean(answeredTiles[tileKey]);
-                    if (!isUsed) remainingCount++;
-
-                    const pairDividerClass = idx % 2 === 1 ? "ml-0.5" : "";
-
-                    const btn = document.createElement("button");
-                    if (isUsed) {
-                        btn.disabled = true;
-                        btn.className = `h-12 rounded-xl bg-slate-100 text-slate-300 font-black text-[11px] border border-slate-200/60 line-through ${pairDividerClass}`;
-                        btn.textContent = "تم";
-                    } else {
-                        btn.className = `h-12 rounded-xl bg-gradient-to-br ${slot.colorStyle} text-white font-black shadow-xs ring-1 ${slot.ringColor} hover:brightness-110 active:scale-95 transition-all tabular-nums flex flex-col items-center justify-center leading-none gap-1 ${pairDividerClass}`;
-                        btn.innerHTML = `
-                            <span class="text-xs font-black">${slot.points}</span>
-                            <span class="text-[9px] font-bold bg-black/15 px-1.5 py-0.5 rounded-full">شق ${slot.splitLabel}</span>
-                        `;
-                        btn.onclick = () => openQuestionTile(sub, slot);
-                    }
-                    buttonsGroup.appendChild(btn);
-                });
-
-                row.appendChild(buttonsGroup);
+                row.appendChild(rightCol);
+                row.appendChild(centerCard);
+                row.appendChild(leftCol);
                 grid.appendChild(row);
             });
 
@@ -1615,7 +2459,7 @@
             document.getElementById("barcodeTitleText").textContent = d.a || "مطلوب تمثيلها بدون كلام";
             document.getElementById("barcodeArtistAvatar").textContent = d.artistEmoji || "🎤";
             document.getElementById("barcodeArtistName").textContent = d.artistName || "شخصية / فنان";
-            document.getElementById("barcodeHowToActText").textContent = d.extra || d.howToAct || "مثّل الفكرة بحركات واضحة دون التحدث.";
+            document.getElementById("barcodeHowToActText").textContent = d.howToAct || d.extra || "مثّل الفكرة بحركات واضحة دون التحدث.";
             document.getElementById("barcodeScannedCard").classList.remove("hidden");
             document.getElementById("scanBarcodeBtn").textContent = "✅ تم تصوير الباركود";
         }
@@ -1650,13 +2494,13 @@
             circle.textContent = qTimeRemaining;
 
             if (qTimeRemaining > 20) {
-                circle.className = "w-12 h-12 rounded-2xl bg-emerald-500/20 border-2 border-emerald-400 text-emerald-300 flex items-center justify-center font-black text-lg tabular-nums";
+                circle.className = "w-12 h-12 rounded-2xl bg-sky-500/20 border-2 border-sky-400 text-sky-300 flex items-center justify-center font-black text-lg tabular-nums";
                 statusLabel.textContent = "الوقت يسير بسلاسة";
             } else if (qTimeRemaining > 10) {
-                circle.className = "w-12 h-12 rounded-2xl bg-amber-500/20 border-2 border-amber-400 text-amber-300 flex items-center justify-center font-black text-lg tabular-nums";
+                circle.className = "w-12 h-12 rounded-2xl bg-blue-500/25 border-2 border-blue-400 text-blue-200 flex items-center justify-center font-black text-lg tabular-nums";
                 statusLabel.textContent = "اقترب الوقت من النهاية!";
             } else {
-                circle.className = "w-12 h-12 rounded-2xl bg-rose-500/25 border-2 border-rose-400 text-rose-300 flex items-center justify-center font-black text-lg tabular-nums animate-pulse";
+                circle.className = "w-12 h-12 rounded-2xl bg-indigo-500/30 border-2 border-sky-300 text-white flex items-center justify-center font-black text-lg tabular-nums animate-pulse";
                 statusLabel.textContent = qTimeRemaining === 0 ? "انتهى الوقت — انكشفت الإجابة" : "ثوانٍ معدودة!";
             }
         }
@@ -1742,11 +2586,9 @@
 
         function populateBankSelects() {
             const allSubs = getAllSubCategories();
-            const newSelect = document.getElementById("newQSubSelect");
             const filterSelect = document.getElementById("bankFilterSubSelect");
             const prevFilter = filterSelect.value || "ALL";
 
-            newSelect.innerHTML = allSubs.map(s => `<option value="${s.id}">${s.icon} ${s.name} (${s.groupName})</option>`).join("");
             filterSelect.innerHTML = `<option value="ALL">كل الفئات</option>` + allSubs.map(s => `<option value="${s.id}">${s.icon} ${s.name}</option>`).join("");
             filterSelect.value = prevFilter;
         }
@@ -1824,14 +2666,14 @@
                 return;
             }
 
-            listBox.innerHTML = rows.slice(0, 40).map(({ sub, lvl, item }) => `
-                <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 space-y-1">
+            listBox.innerHTML = rows.slice(0, 50).map(({ sub, lvl, item }) => `
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5 space-y-1">
                     <div class="flex items-center justify-between text-[10px] font-extrabold">
-                        <span class="text-slate-700">${sub.icon} ${sub.name}</span>
-                        <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">${lvl}</span>
+                        <span class="text-slate-300">${sub.icon} ${sub.name}</span>
+                        <span class="px-2 py-0.5 rounded-full bg-blue-950 text-sky-300 border border-blue-800/60">${lvl}</span>
                     </div>
-                    <div class="text-xs font-black text-slate-900">${item.q}</div>
-                    <div class="text-[11px] font-bold text-emerald-700">الجواب: ${item.a}</div>
+                    <div class="text-xs font-black text-white">${item.q}</div>
+                    <div class="text-[11px] font-bold text-sky-400">الجواب: ${item.a}</div>
                 </div>
             `).join("");
         }
