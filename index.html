@@ -408,10 +408,21 @@
 
                 <div id="walaKalimaBanner" class="hidden bg-blue-950/60 border border-blue-700/60 rounded-2xl p-4 space-y-3">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-black text-sky-200">🤐 تحدي «ولا كلمة» بالباركود</span>
-                        <span id="barcodeCodeLabel" class="text-xs font-mono font-extrabold bg-slate-950 px-2.5 py-0.5 rounded-lg border border-blue-700/60 text-sky-300">
-                            WK-200-1
-                        </span>
+                        <span class="text-xs font-black text-sky-200">🤐 تحدي «ولا كلمة»</span>
+                        <span class="text-[11px] font-bold text-slate-300">مرّر الجهاز للممثّل</span>
+                    </div>
+                    <button
+                        id="scanBarcodeBtn"
+                        type="button"
+                        onclick="toggleWalaPrompt()"
+                        class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-black transition"
+                    >
+                        👤 اعرض المهمة للممثّل فقط
+                    </button>
+                    <div id="barcodeScannedCard" class="hidden bg-slate-950 border border-blue-700/60 rounded-xl p-3 space-y-1.5">
+                        <div class="text-[10px] font-extrabold text-sky-300">لا تعرض المهمة للاعبين الآخرين</div>
+                        <div id="barcodeTitleText" class="text-sm font-black text-white"></div>
+                        <div id="barcodeHowToActText" class="text-xs font-bold text-slate-300"></div>
                     </div>
                 </div>
 
@@ -1509,16 +1520,16 @@
                         desc: "اضغط على زر تشغيل الصوت للاستماع إلى النغمة/الإشارة الصوتية وتخمينها!",
                         questions: {
                             200: [
-                                { q: "اضغط «شغّل الصوت الآن» واستمع إلى نبضات الساعة المتتابعة؛ ما الذي يحاكي هذا الصوت؟", a: "دقات ساعة / منبه", extra: "نبضات منتظمة متتابعة.", soundPattern: "tick" },
-                                { q: "اضغط «شغّل الصوت الآن» واستمع إلى نغمة الإنذار الصاعدة؛ ما الذي يشبه هذا الصوت؟", a: "تنبيه أو إنذار تصاعدي", extra: "تردد يصعد تدريجياً.", soundPattern: "alarm" }
+                                { q: "استمع إلى الصوت ثم خمّن مصدره.", a: "دقات ساعة", extra: "صوت متكرر بإيقاع ثابت.", soundPattern: "tick" },
+                                { q: "استمع إلى الصوت ثم خمّن مصدره.", a: "صفارة إنذار", extra: "نغمة تحذير متصاعدة.", soundPattern: "alarm" }
                             ],
                             400: [
-                                { q: "اضغط «شغّل الصوت الآن» واستمع إلى نغمة الإشعار المزدوجة؛ ماذا تمثل هذه النغمة؟", a: "إشعار رسالة أو تنبيه سريع", extra: "نغمتان متتاليتان سريعتان.", soundPattern: "notify" },
-                                { q: "اضغط «شغّل الصوت الآن» واستمع إلى نبضات السونار؛ ما الذي يشبه هذا الصوت؟", a: "رادار أو سونار بحري / نبض استشعار", extra: "نبضة صافية يتبعها صدى خفيف.", soundPattern: "sonar" }
+                                { q: "استمع إلى الصوت ثم خمّن مصدره.", a: "إشعار رسالة", extra: "نغمتان قصيرتان متتاليتان.", soundPattern: "notify" },
+                                { q: "استمع إلى الصوت ثم خمّن مصدره.", a: "نبضة جهاز رادار", extra: "صفير إلكتروني يتناقص صداه.", soundPattern: "sonar" }
                             ],
                             600: [
-                                { q: "اضغط «شغّل الصوت الآن» واستمع إلى التتابع الموسيقي؛ ما نوع الإشارة المسموعة؟", a: "سلم أو لحن صاعد ثلاثي", extra: "ثلاث نغمات متصاعدة.", soundPattern: "chime" },
-                                { q: "اضغط «شغّل الصوت الآن» واستمع إلى هبوط التردد؛ ماذا يصف هذا الصوت؟", a: "هبوط أو إغلاق طاقة / نهاية إشارة", extra: "تردد ينخفض من الأعلى للأسفل.", soundPattern: "powerdown" }
+                                { q: "استمع إلى الصوت ثم خمّن مصدره.", a: "جرس الباب", extra: "نغمتان قصيرتان مختلفتان.", soundPattern: "doorbell" },
+                                { q: "استمع إلى الصوت ثم خمّن مصدره.", a: "إيقاف جهاز إلكتروني", extra: "نغمة تهبط تدريجياً.", soundPattern: "powerdown" }
                             ]
                         }
                     },
@@ -1656,16 +1667,16 @@
                         desc: "تحديات الأصوات والمؤثرات والأصوات المميزة في حياتنا والطبيعة والألعاب.",
                         questions: {
                             200: [
-                                { q: "صوت دقات ساعة متواصلة في غرفة هادئة؛ ما الذي يصدره؟", a: "عقارب الساعة / منبه أو ساعة حائط", extra: "تيك تاك." },
-                                { q: "صوت صفير قوي مع بخار في المطبخ؛ ما الأداة التي تصدره غالباً؟", a: "قدر الضغط أو غلاية الماء", extra: "عند ارتفاع الضغط أو الغليان." }
+                                { q: "استمع إلى الصوت ثم خمّن مصدره.", a: "غلاية ماء", extra: "صفير متصاعد مع الغليان.", soundPattern: "kettle" },
+                                { q: "استمع إلى الصوت ثم خمّن مصدره.", a: "محرك سيارة يتسارع", extra: "أزيز محرك يرتفع ثم يهدأ.", soundPattern: "engine" }
                             ],
                             400: [
-                                { q: "صوت أزيز محرك سريع على حلبة سباق أو طريق سريع؛ ما الوسيلة؟", a: "سيارة رياضية أو دراجة نارية", extra: "صوت المحرك والعادم." },
-                                { q: "صوت صافرة حكم وسط ملعب ممتلئ؛ ماذا تعني غالباً؟", a: "توقف اللعب (خطأ أو هدف أو نهاية شوط)", extra: "إشارة الحكم الرسمية." }
+                                { q: "استمع إلى الصوت ثم خمّن مصدره.", a: "صافرة حكم كرة قدم", extra: "صفارة حادة قصيرة.", soundPattern: "whistle" },
+                                { q: "استمع إلى الصوت ثم خمّن مصدره.", a: "رنين هاتف", extra: "رنين متكرر بنغمتين.", soundPattern: "phone" }
                             ],
                             600: [
-                                { q: "صوت رعد يتبعه هطول مطر غزير؛ ما الظاهرة الجوية؟", a: "عاصفة رعدية ممطرة", extra: "يسبقها غالباً وميض البرق." },
-                                { q: "صوت نقر متسارع على أزرار لوحة مفاتيح مع صوت إشعار رسالة؛ ما المشهد؟", a: "شخص يكتب رسالة أو يبرمج على الحاسوب", extra: "صوت مألوف جداً." }
+                                { q: "استمع إلى الصوت ثم خمّن مصدره.", a: "رعد وعاصفة", extra: "دوي منخفض يتبعه هدير.", soundPattern: "thunder" },
+                                { q: "استمع إلى الصوت ثم خمّن مصدره.", a: "كتابة على لوحة مفاتيح", extra: "نقرات سريعة يتبعها تنبيه.", soundPattern: "keyboard" }
                             ]
                         }
                     },
@@ -1694,7 +1705,7 @@
                         name: "ولا كلمة عامة",
                         icon: "🤐",
                         isWalaKalima: true,
-                        desc: "تحدي «ولا كلمة» عام بالباركود: صوّر الباركود لتظهر الفكرة والتمثيل بدون أي كلام.",
+                        desc: "مثّل المهمة السرية بصمت؛ مرّر الجهاز للممثّل وحده لعرضها.",
                         questions: {
                             200: [
                                 {
@@ -1769,7 +1780,7 @@
                         name: "ولا كلمة كروية",
                         icon: "⚽",
                         isWalaKalima: true,
-                        desc: "تحدي «ولا كلمة» كروية بالباركود: مثّل اللقطة أو القرار الكروي بدون كلام.",
+                        desc: "مثّل لقطة أو قراراً كروياً بصمت؛ المهمة تظهر للممثّل فقط.",
                         questions: {
                             200: [
                                 {
@@ -1844,7 +1855,7 @@
                         name: "ولا كلمة",
                         icon: "🤐",
                         isWalaKalima: true,
-                        desc: "فقرة «ولا كلمة» بالباركود: صوّر الباركود لتظهر الأغنية أو المشهد واسم المغني وكيفية التمثيل بدون كلام.",
+                        desc: "مثّل أغنية أو مشهداً بصمت؛ مرّر الجهاز للممثّل وحده لعرض المهمة.",
                         questions: {
                             200: [
                                 {
@@ -1917,6 +1928,72 @@
                 ]
             }
         ];
+
+        function normalizeQuestionText(value) {
+            return String(value || "").trim().toLocaleLowerCase().replace(/\s+/g, " ");
+        }
+
+        function getQuestionIdentity(sub, item) {
+            if (sub.isWalaKalima) {
+                return `wala:${normalizeQuestionText(item.barcodeCode || item.a || item.q)}`;
+            }
+            if (sub.id === "guess_sound_cat" && item.soundPattern) {
+                return `sound:${item.soundPattern}`;
+            }
+            return `question:${normalizeQuestionText(item.q)}`;
+        }
+
+        function normalizeGameCatalog() {
+            const primaryById = new Map();
+            for (const group of GAME_CATALOG) {
+                group.subCategories = group.subCategories.filter(sub => {
+                    const primary = primaryById.get(sub.id);
+                    if (!primary) {
+                        primaryById.set(sub.id, sub);
+                        return true;
+                    }
+                    [200, 400, 600].forEach(level => {
+                        primary.questions[level] = [
+                            ...(primary.questions[level] || []),
+                            ...(sub.questions[level] || [])
+                        ];
+                    });
+                    return false;
+                });
+            }
+
+            for (const sub of primaryById.values()) {
+                const seen = new Map();
+                const uniqueByLevel = { 200: [], 400: [], 600: [] };
+                [200, 400, 600].forEach(level => {
+                    (sub.questions[level] || []).forEach(item => {
+                        if (sub.isWalaKalima) {
+                            item.q = "مرّر الجهاز للممثّل فقط لعرض المهمة، ثم مثّلها للفريق دون كلام.";
+                        }
+                        const key = getQuestionIdentity(sub, item);
+                        const previous = seen.get(key);
+                        if (!previous) {
+                            const entry = { level, item };
+                            seen.set(key, entry);
+                            uniqueByLevel[level].push(item);
+                            return;
+                        }
+                        if (!sub.isWalaKalima && sub.id !== "guess_sound_cat") {
+                            const previousScore = String(previous.item.a || "").length + String(previous.item.extra || "").length;
+                            const currentScore = String(item.a || "").length + String(item.extra || "").length;
+                            if (currentScore > previousScore) {
+                                const index = uniqueByLevel[previous.level].indexOf(previous.item);
+                                uniqueByLevel[previous.level][index] = item;
+                                seen.set(key, { level: previous.level, item });
+                            }
+                        }
+                    });
+                });
+                sub.questions = uniqueByLevel;
+            }
+        }
+
+        normalizeGameCatalog();
 
         const STORAGE_CUSTOM_Q_KEY = "challenge_board_custom_questions_v1";
 
@@ -2063,12 +2140,16 @@
                 const sub = findSubCategoryById(item.subId);
                 const lvl = Number(item.level);
                 if (sub && [200, 400, 600].includes(lvl) && item.q && item.a) {
-                    sub.questions[lvl].push({
+                    const customQuestion = {
                         q: item.q,
                         a: item.a,
                         extra: item.extra || "سؤال مضاف في بنك الأسئلة",
                         isCustom: true
-                    });
+                    };
+                    const identity = getQuestionIdentity(sub, customQuestion);
+                    if (!(sub.questions[lvl] || []).some(question => getQuestionIdentity(sub, question) === identity)) {
+                        sub.questions[lvl].push(customQuestion);
+                    }
                 }
             });
             refreshBankCountBadge();
@@ -2495,12 +2576,12 @@
             }
         }
 
-        function pickRandomQuestionFromSub(subCategory, bankLevel, slotId) {
+        function pickRandomQuestionFromSub(subCategory, bankLevel) {
             const list = subCategory.questions[bankLevel] || [];
             if (list.length === 0) {
                 return { q: "سؤال إضافي قريباً", a: "الإجابة متاحة في بنك الأسئلة", extra: "" };
             }
-            const usedKey = `${subCategory.id}_${slotId}_usedIndices`;
+            const usedKey = `${subCategory.id}_${bankLevel}_usedIndices`;
             if (!window[usedKey]) window[usedKey] = new Set();
 
             if (window[usedKey].size >= list.length) {
@@ -2524,7 +2605,7 @@
 
             const basePoints = slot.points;
             const finalPoints = isDoubleActiveForCurrentQ ? basePoints * 2 : basePoints;
-            const qData = pickRandomQuestionFromSub(subCategory, slot.bankLevel, slot.slotId);
+            const qData = pickRandomQuestionFromSub(subCategory, slot.bankLevel);
 
             currentQuestionObj = {
                 tileKey: `${subCategory.id}_${slot.slotId}`,
@@ -2542,13 +2623,15 @@
             const qPromptLabel = document.getElementById("qPromptLabel");
             if (subCategory.isWalaKalima) {
                 walaBanner.classList.remove("hidden");
-                qPromptLabel.textContent = "تحدي الباركود («ولا كلمة»):";
-                document.getElementById("barcodeCodeLabel").textContent = qData.barcodeCode || `WK-${basePoints}-${slot.splitLabel}`;
+                qPromptLabel.textContent = "تحدي التمثيل الصامت:";
+                document.getElementById("barcodeTitleText").textContent = qData.a || "مثّل المهمة دون كلام";
+                document.getElementById("barcodeHowToActText").textContent = qData.howToAct || qData.extra || "";
                 document.getElementById("barcodeScannedCard").classList.add("hidden");
-                document.getElementById("scanBarcodeBtn").textContent = "📷 تصوير الباركود";
+                document.getElementById("scanBarcodeBtn").textContent = "👤 اعرض المهمة للممثّل فقط";
             } else {
                 walaBanner.classList.add("hidden");
                 qPromptLabel.textContent = "نص السؤال:";
+                document.getElementById("barcodeScannedCard").classList.add("hidden");
             }
 
             const soundBox = document.getElementById("soundChallengeBox");
@@ -2558,7 +2641,9 @@
                 soundBox.classList.add("hidden");
             }
 
-            document.getElementById("questionTextBox").textContent = qData.q;
+            document.getElementById("questionTextBox").textContent = subCategory.isWalaKalima
+                ? "مرّر الجهاز للممثّل فقط لعرض المهمة، ثم مثّلها للفريق دون كلام."
+                : qData.q;
             document.getElementById("answerTextBox").textContent = qData.a;
             document.getElementById("answerExtraBox").textContent = qData.extra || "";
             document.getElementById("answerRevealBox").classList.add("hidden");
@@ -2574,25 +2659,39 @@
             startQuestionTimer();
         }
 
+        function toggleWalaPrompt() {
+            const promptCard = document.getElementById("barcodeScannedCard");
+            const isHidden = promptCard.classList.toggle("hidden");
+            document.getElementById("scanBarcodeBtn").textContent = isHidden
+                ? "👤 اعرض المهمة للممثّل فقط"
+                : "🙈 أخفِ المهمة عن الفريق";
+        }
+
         function playCurrentQuestionSound() {
             const pattern = currentQuestionObj && currentQuestionObj.data ? currentQuestionObj.data.soundPattern : "chime";
             try {
                 const ctx = getAudioContext();
                 if (!ctx) return;
                 const now = ctx.currentTime;
+                const tone = (frequency, offset, duration, type = "sine", volume = 0.08, endFrequency = frequency) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(frequency, now + offset);
+                    if (endFrequency !== frequency) {
+                        osc.frequency.linearRampToValueAtTime(endFrequency, now + offset + duration);
+                    }
+                    gain.gain.setValueAtTime(volume, now + offset);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + offset + duration);
+                    osc.start(now + offset);
+                    osc.stop(now + offset + duration);
+                };
 
                 if (pattern === "tick") {
-                    [0, 0.25, 0.5, 0.75].forEach(offset => {
-                        const osc = ctx.createOscillator();
-                        const gain = ctx.createGain();
-                        osc.connect(gain);
-                        gain.connect(ctx.destination);
-                        osc.type = "square";
-                        osc.frequency.setValueAtTime(920, now + offset);
-                        gain.gain.setValueAtTime(0.08, now + offset);
-                        gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.06);
-                        osc.start(now + offset);
-                        osc.stop(now + offset + 0.06);
+                    [0, 0.4, 0.8, 1.2].forEach((offset, index) => {
+                        tone(index % 2 === 0 ? 1050 : 780, offset, 0.07, "square", 0.07);
                     });
                 } else if (pattern === "alarm") {
                     const osc = ctx.createOscillator();
@@ -2602,59 +2701,68 @@
                     osc.type = "sawtooth";
                     osc.frequency.setValueAtTime(340, now);
                     osc.frequency.linearRampToValueAtTime(860, now + 0.65);
+                    osc.frequency.linearRampToValueAtTime(340, now + 1.3);
+                    osc.frequency.linearRampToValueAtTime(860, now + 1.95);
                     gain.gain.setValueAtTime(0.09, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 2);
                     osc.start(now);
-                    osc.stop(now + 0.7);
+                    osc.stop(now + 2);
                 } else if (pattern === "notify") {
                     [0, 0.16].forEach((offset, idx) => {
-                        const osc = ctx.createOscillator();
-                        const gain = ctx.createGain();
-                        osc.connect(gain);
-                        gain.connect(ctx.destination);
-                        osc.type = "sine";
-                        osc.frequency.setValueAtTime(idx === 0 ? 660 : 880, now + offset);
-                        gain.gain.setValueAtTime(0.11, now + offset);
-                        gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.14);
-                        osc.start(now + offset);
-                        osc.stop(now + offset + 0.14);
+                        tone(idx === 0 ? 660 : 880, offset, 0.18, "sine", 0.11);
                     });
                 } else if (pattern === "sonar") {
-                    const osc = ctx.createOscillator();
-                    const gain = ctx.createGain();
-                    osc.connect(gain);
-                    gain.connect(ctx.destination);
-                    osc.type = "sine";
-                    osc.frequency.setValueAtTime(1180, now);
-                    osc.frequency.exponentialRampToValueAtTime(740, now + 0.55);
-                    gain.gain.setValueAtTime(0.12, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
-                    osc.start(now);
-                    osc.stop(now + 0.6);
+                    tone(1180, 0, 0.65, "sine", 0.12, 740);
+                    tone(880, 0.32, 0.8, "sine", 0.045, 520);
+                } else if (pattern === "doorbell") {
+                    tone(659, 0, 0.35, "sine", 0.12);
+                    tone(523, 0.4, 0.55, "sine", 0.12);
                 } else if (pattern === "powerdown") {
-                    const osc = ctx.createOscillator();
+                    tone(720, 0, 0.8, "triangle", 0.12, 160);
+                } else if (pattern === "kettle") {
+                    tone(720, 0, 1.35, "sawtooth", 0.055, 1650);
+                    tone(1440, 0.9, 0.5, "sine", 0.025, 1750);
+                } else if (pattern === "engine") {
+                    tone(65, 0, 0.7, "sawtooth", 0.16, 125);
+                    tone(125, 0.7, 0.8, "sawtooth", 0.12, 82);
+                } else if (pattern === "whistle") {
+                    tone(2100, 0, 0.7, "sine", 0.1, 2450);
+                    tone(2450, 0.72, 0.45, "sine", 0.08, 2100);
+                } else if (pattern === "phone") {
+                    [0, 0.55, 1.45, 2].forEach(offset => {
+                        tone(440, offset, 0.4, "sine", 0.06);
+                        tone(480, offset, 0.4, "sine", 0.06);
+                    });
+                } else if (pattern === "thunder") {
+                    const length = Math.floor(ctx.sampleRate * 1.5);
+                    const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+                    const samples = buffer.getChannelData(0);
+                    for (let i = 0; i < length; i++) {
+                        samples[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, 2);
+                    }
+                    const noise = ctx.createBufferSource();
+                    const filter = ctx.createBiquadFilter();
                     const gain = ctx.createGain();
-                    osc.connect(gain);
+                    noise.buffer = buffer;
+                    filter.type = "lowpass";
+                    filter.frequency.setValueAtTime(240, now);
+                    noise.connect(filter);
+                    filter.connect(gain);
                     gain.connect(ctx.destination);
-                    osc.type = "triangle";
-                    osc.frequency.setValueAtTime(720, now);
-                    osc.frequency.exponentialRampToValueAtTime(160, now + 0.75);
-                    gain.gain.setValueAtTime(0.12, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
-                    osc.start(now);
-                    osc.stop(now + 0.8);
+                    gain.gain.setValueAtTime(0.55, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 1.5);
+                    noise.start(now);
+                    noise.stop(now + 1.5);
+                    tone(58, 0.12, 1.3, "sine", 0.12, 42);
+                } else if (pattern === "keyboard") {
+                    [0, 0.12, 0.21, 0.39, 0.48, 0.62].forEach((offset, index) => {
+                        tone(1250 - (index % 3) * 130, offset, 0.045, "square", 0.035);
+                    });
+                    tone(880, 0.82, 0.16, "sine", 0.08);
+                    tone(1175, 1, 0.2, "sine", 0.08);
                 } else {
-                    [440, 554.37, 659.25].forEach((freq, idx) => {
-                        const osc = ctx.createOscillator();
-                        const gain = ctx.createGain();
-                        osc.connect(gain);
-                        gain.connect(ctx.destination);
-                        osc.type = "triangle";
-                        osc.frequency.setValueAtTime(freq, now + idx * 0.15);
-                        gain.gain.setValueAtTime(0.1, now + idx * 0.15);
-                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.15 + 0.25);
-                        osc.start(now + idx * 0.15);
-                        osc.stop(now + idx * 0.15 + 0.25);
+                    [440, 554.37, 659.25].forEach((frequency, index) => {
+                        tone(frequency, index * 0.15, 0.25, "triangle", 0.1);
                     });
                 }
             } catch (_) {}
