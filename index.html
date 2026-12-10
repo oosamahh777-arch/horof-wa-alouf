@@ -14,13 +14,13 @@
             -webkit-tap-highlight-color: transparent;
         }
         body {
-            background: #060a13;
+            background: #0b3b86;
             min-height: 100vh;
             margin: 0;
             color: #f1f5f9;
         }
         .hero-gradient {
-            background: linear-gradient(120deg, #050811 0%, #0b1936 52%, #1d4ed8 100%);
+            background: linear-gradient(120deg, #0b3b86 0%, #155eef 55%, #2563eb 100%);
         }
         .dock-card-tilt {
             transform: skewX(-8deg);
@@ -44,30 +44,90 @@
         }
         .qr-pattern {
             background-image:
-                linear-gradient(45deg, #0f172a 25%, transparent 25%),
-                linear-gradient(-45deg, #0f172a 25%, transparent 25%),
-                linear-gradient(45deg, transparent 75%, #0f172a 75%),
-                linear-gradient(-45deg, transparent 75%, #0f172a 75%);
+                linear-gradient(45deg, #16458b 25%, transparent 25%),
+                linear-gradient(-45deg, #16458b 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #16458b 75%),
+                linear-gradient(-45deg, transparent 75%, #16458b 75%);
             background-size: 16px 16px;
             background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+        }
+        .half-face-composite {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1.65 / 1;
+            min-height: 180px;
+            max-height: 340px;
+            overflow: hidden;
+            background: #071a3a;
+            direction: ltr;
+        }
+        .half-face-slice {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 50%;
+            overflow: hidden;
+        }
+        .half-face-slice img {
+            position: absolute;
+            top: 0;
+            width: 200%;
+            max-width: none;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 22%;
+        }
+        #halfFaceChallengeBox[data-level="200"] .half-face-slice img {
+            filter: blur(2px) brightness(0.84) saturate(0.76);
+            transform: scale(1.06);
+        }
+        #halfFaceChallengeBox[data-level="400"] .half-face-slice img {
+            filter: blur(4px) brightness(0.72) saturate(0.62);
+            transform: scale(1.12);
+        }
+        #halfFaceChallengeBox[data-level="600"] .half-face-slice img {
+            filter: blur(6px) brightness(0.6) saturate(0.5);
+            transform: scale(1.18);
+        }
+        .half-face-slice-left {
+            left: 0;
+        }
+        .half-face-slice-left img {
+            left: -100%;
+        }
+        .half-face-slice-right {
+            right: 0;
+        }
+        .half-face-slice-right img {
+            left: 0;
+        }
+        .half-face-seam {
+            position: absolute;
+            inset-block: 0;
+            left: 50%;
+            width: 3px;
+            background: #fbbf24;
+            box-shadow: 0 0 18px #fbbf24;
+            transform: translateX(-50%);
+            z-index: 1;
         }
     </style>
 </head>
 <body>
-    <!-- شريط التنقل العلوي للموقع (شعار ثابت غير قابل للتعديل من الواجهة، هوية سوداء وزرقاء) -->
-    <nav class="bg-slate-950/95 backdrop-blur-xs border-b border-blue-900/60 sticky top-0 z-30">
+    <!-- شريط التنقل العلوي بهوية زرقاء ولمسات ذهبية -->
+    <nav class="bg-blue-700/95 backdrop-blur-xs border-b border-blue-300/40 sticky top-0 z-30">
         <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
             <div class="flex items-center gap-5 min-w-0">
                 <div class="flex items-center gap-2.5 shrink-0 select-none">
                     <div
                         aria-label="شعار حروف وألوف"
-                        class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 via-sky-500 to-slate-900 text-white font-black flex items-center justify-center shadow-md border border-blue-400/40"
+                        class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-500 via-blue-600 to-amber-400 text-white font-black flex items-center justify-center shadow-md border border-amber-200/60"
                     >
                         <span class="text-base font-black leading-none">ح أ</span>
                     </div>
                     <button onclick="goToStartScreen()" class="text-right">
-                        <div class="text-lg font-black text-sky-400 leading-none">حروف وألوف</div>
-                        <div class="text-[11px] font-bold text-slate-400 mt-0.5">ساحة التحدي • أزرق وأسود</div>
+                        <div class="text-lg font-black text-amber-300 leading-none">حروف وألوف</div>
+                        <div class="text-[11px] font-bold text-blue-100 mt-0.5">ساحة التحدي • أزرق وذهبي</div>
                     </button>
                 </div>
 
@@ -80,7 +140,7 @@
             <div class="flex items-center gap-2 shrink-0">
                 <button
                     onclick="goToCategorySetup()"
-                    class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white border border-blue-400/40 transition text-xs font-black flex items-center gap-1.5 active:scale-95"
+                    class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-blue-950 border border-amber-200/60 transition text-xs font-black flex items-center gap-1.5 active:scale-95"
                 >
                     <span>🎮</span>
                     <span>ابدأ التحدي</span>
@@ -107,11 +167,11 @@
                         الجواب عليك، والتحدي علينا
                     </p>
                     <p class="text-xs sm:text-sm font-bold text-slate-300">
-                        حتى 10 فئات • شقين لكل مستوى (200×2 • 400×2 • 600×2) • كورة، ألعاب، مسلسلات، أفلام، مغنين، ولا كلمة
+                        حتى 10 فئات • شقّان لكل مستوى • 200 متوسط، 400 صعب، 600 صعب جداً • كورة، ألعاب، مسلسلات، أفلام، مغنين، ولا كلمة
                     </p>
                 </div>
 
-                <div class="absolute inset-x-0 bottom-0 h-8 bg-[#060a13] rounded-t-[42px]"></div>
+                <div class="absolute inset-x-0 bottom-0 h-8 bg-[#0b3b86] rounded-t-[42px]"></div>
             </div>
 
             <!-- شريط البطاقات السريعة المائلة أسفل البانر -->
@@ -447,6 +507,30 @@
                     <p id="questionTextBox" class="text-lg font-black text-white leading-relaxed bg-slate-950 border border-slate-800 rounded-2xl p-4">
                         جاري تحميل السؤال...
                     </p>
+                </div>
+
+                <div id="halfFaceChallengeBox" class="hidden rounded-2xl border border-amber-300/70 bg-slate-950 p-2 shadow-lg">
+                    <div class="half-face-composite rounded-xl" role="img" aria-label="صورة مركبة من نصفي وجه لاعبين">
+                        <div class="half-face-slice half-face-slice-left">
+                            <img id="halfFaceLeftImage" alt="النصف الأيسر من وجه لاعب" decoding="async">
+                        </div>
+                        <div class="half-face-slice half-face-slice-right">
+                            <img id="halfFaceRightImage" alt="النصف الأيمن من وجه لاعب" decoding="async">
+                        </div>
+                        <div class="half-face-seam" aria-hidden="true"></div>
+                    </div>
+                    <div dir="ltr" class="flex justify-between px-1 pt-2 text-[10px] font-black text-amber-200">
+                        <span>النصف الأيسر</span>
+                        <span>النصف الأيمن</span>
+                    </div>
+                    <a
+                        class="block pt-1 text-center text-[10px] font-bold text-sky-300 underline"
+                        href="./assets/half-face/ATTRIBUTION.txt"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        مصادر الصور وتراخيصها
+                    </a>
                 </div>
 
                 <button
@@ -1938,6 +2022,9 @@
             if (sub.isWalaKalima) {
                 return `wala:${normalizeQuestionText(item.barcodeCode || item.a || item.q)}`;
             }
+            if (sub.id === "half_face_player_cat" && item.facePair) {
+                return `half-face:${item.facePair.left}|${item.facePair.right}`;
+            }
             if (sub.id === "guess_sound_cat") {
                 return `sound:${normalizeQuestionText(item.spokenClue || item.soundPattern || item.a || item.q)}`;
             }
@@ -1949,17 +2036,34 @@
             if (!revisions) {
                 throw new Error("The revised question bank did not load.");
             }
+            const expertQuestions = revisions.__expert__;
+            if (!expertQuestions) {
+                throw new Error("The expert question bank did not load.");
+            }
             let revisedCount = 0;
             GAME_CATALOG.forEach(group => {
                 group.subCategories.forEach(sub => {
                     const revisedQuestions = revisions[sub.id];
                     if (!revisedQuestions) return;
-                    sub.questions = Object.fromEntries(
-                        [200, 400, 600].map(level => [
-                            level,
-                            revisedQuestions[level].map(question => ({ ...question }))
-                        ])
-                    );
+                    if (sub.id === "half_face_player_cat") {
+                        sub.questions = Object.fromEntries(
+                            [200, 400, 600].map(level => [
+                                level,
+                                revisedQuestions[level].map(question => ({ ...question }))
+                            ])
+                        );
+                    } else {
+                        const expertSet = expertQuestions[sub.id];
+                        if (!expertSet || expertSet.length < 2) {
+                            throw new Error(`The expert question bank is incomplete for ${sub.name}.`);
+                        }
+                        // Promote the legacy tiers so 200 is challenging and 600 uses curated expert questions.
+                        sub.questions = {
+                            200: revisedQuestions[400].map(question => ({ ...question })),
+                            400: revisedQuestions[600].map(question => ({ ...question })),
+                            600: expertSet.map(question => ({ ...question }))
+                        };
+                    }
                     revisedCount++;
                 });
             });
@@ -2641,9 +2745,10 @@
             };
 
             document.getElementById("qModalCategoryBadge").textContent = `${subCategory.icon} ${subCategory.name} (${slot.splitLabel})`;
+            const difficultyLabel = { 200: "متوسط", 400: "صعب", 600: "صعب جداً" }[slot.bankLevel] || "تحدي";
             document.getElementById("qModalPointsBadge").textContent = isDoubleActiveForCurrentQ
-                ? `🔥 ${finalPoints} نقطة (مدبّل!)`
-                : `${finalPoints} نقطة`;
+                ? `🔥 ${finalPoints} نقطة • ${difficultyLabel} (مدبّل!)`
+                : `${finalPoints} نقطة • ${difficultyLabel}`;
 
             const walaBanner = document.getElementById("walaKalimaBanner");
             const qPromptLabel = document.getElementById("qPromptLabel");
@@ -2669,9 +2774,22 @@
 
             document.getElementById("questionTextBox").textContent = subCategory.isWalaKalima
                 ? "مرّر الجهاز للممثّل فقط لعرض المهمة، ثم مثّلها للفريق دون كلام."
+                : subCategory.id === "half_face_player_cat"
+                    ? "خمن اسم اللاعب في كل نصف من الصورة."
                 : qData.q;
-            document.getElementById("answerTextBox").textContent = qData.a;
-            document.getElementById("answerExtraBox").textContent = qData.extra || "";
+            const halfFaceBox = document.getElementById("halfFaceChallengeBox");
+            const isHalfFaceQuestion = subCategory.id === "half_face_player_cat";
+            halfFaceBox.classList.toggle("hidden", !isHalfFaceQuestion);
+            if (isHalfFaceQuestion) {
+                halfFaceBox.dataset.level = String(slot.bankLevel);
+                [["left", "النصف الأيسر"], ["right", "النصف الأيمن"]].forEach(([side, label]) => {
+                    const image = document.getElementById(`halfFace${side === "left" ? "Left" : "Right"}Image`);
+                    image.onerror = () => showToast(`تعذر تحميل صورة ${label}`);
+                    image.src = qData.facePair[side];
+                });
+            }
+            document.getElementById("answerTextBox").textContent = "";
+            document.getElementById("answerExtraBox").textContent = "";
             document.getElementById("answerRevealBox").classList.add("hidden");
             document.getElementById("revealAnswerBtn").classList.remove("hidden");
 
@@ -2756,9 +2874,12 @@
 
         function revealCurrentAnswer(autoTriggered = false) {
             if (isQAnswerRevealed) return;
+            if (!currentQuestionObj) return;
             isQAnswerRevealed = true;
             clearInterval(qTimerInterval);
             if (!autoTriggered) playTone("click");
+            document.getElementById("answerTextBox").textContent = currentQuestionObj.data.a;
+            document.getElementById("answerExtraBox").textContent = currentQuestionObj.data.extra || "";
             document.getElementById("answerRevealBox").classList.remove("hidden");
             document.getElementById("revealAnswerBtn").classList.add("hidden");
         }

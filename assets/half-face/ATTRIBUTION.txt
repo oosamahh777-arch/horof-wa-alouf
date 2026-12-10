@@ -1,0 +1,28 @@
+Openly licensed portraits used in the "Half a Player's Face" image puzzles
+
+These are local copies of the original photographs. The page crops them with
+CSS to show one half of each face; the image files themselves are unchanged.
+
+Toni Kroos
+- File: FIFA WC-qualification 2014 - Austria vs. Germany 2012-09-11 - Toni Kroos.JPG
+- Author/attribution: Michael Kranewitter
+- Source: https://commons.wikimedia.org/wiki/File:FIFA_WC-qualification_2014_-_Austria_vs._Germany_2012-09-11_-_Toni_Kroos.JPG
+- License: CC BY-SA 3.0, https://creativecommons.org/licenses/by-sa/3.0/
+
+Thomas Müller
+- File: FC Salzburg gegen FC Bayern München (Championsleague Achtelfinale Hinspiel 16. Februar 2022) 33.jpg
+- Author/attribution: Werner100359
+- Source: https://commons.wikimedia.org/wiki/File:FC_Salzburg_gegen_FC_Bayern_M%C3%BCnchen_(Championsleague_Achtelfinale_Hinspiel_16._Februar_2022)_33.jpg
+- License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+
+Ángel Di María
+- File: Angel di Maria-Portugal vs. Argentina.jpg
+- Author/attribution: Fanny Schertzer
+- Source: https://commons.wikimedia.org/wiki/File:Angel_di_Maria-Portugal_vs._Argentina.jpg
+- License: CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+
+James Rodríguez
+- File: James David.jpg
+- Author/attribution: Samuel Said S.S
+- Source: https://commons.wikimedia.org/wiki/File:James_David.jpg
+- License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
