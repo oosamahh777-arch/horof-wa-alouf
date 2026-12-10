@@ -413,6 +413,7 @@
                             WK-200-1
                         </span>
                     </div>
+                </div>
 
                 <div id="soundChallengeBox" class="hidden bg-blue-950/60 border border-sky-700/60 rounded-2xl p-4 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
@@ -2558,6 +2559,21 @@
             }
 
             document.getElementById("questionTextBox").textContent = qData.q;
+            document.getElementById("answerTextBox").textContent = qData.a;
+            document.getElementById("answerExtraBox").textContent = qData.extra || "";
+            document.getElementById("answerRevealBox").classList.add("hidden");
+            document.getElementById("revealAnswerBtn").classList.remove("hidden");
+
+            qTimeRemaining = 60;
+            updateTimerUI();
+
+            hideAllSections();
+            document.getElementById("questionScreen").classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+
+            startQuestionTimer();
+        }
+
         function playCurrentQuestionSound() {
             const pattern = currentQuestionObj && currentQuestionObj.data ? currentQuestionObj.data.soundPattern : "chime";
             try {
