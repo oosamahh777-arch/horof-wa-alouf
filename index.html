@@ -428,17 +428,17 @@
 
                 <div id="soundChallengeBox" class="hidden bg-blue-950/60 border border-sky-700/60 rounded-2xl p-4 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-black text-sky-200">🔊 مقطع صوتي للمستمع</span>
+                        <span class="text-xs font-black text-sky-200">🎙️ استمع إلى التلميح</span>
                         <button
                             type="button"
                             onclick="playCurrentQuestionSound()"
                             class="px-3.5 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-black transition active:scale-95"
                         >
-                            ▶️ شغّل الصوت الآن
+                            🔊 شغّل التلميح الصوتي
                         </button>
                     </div>
                     <p class="text-[11px] font-bold text-slate-300">
-                        استمع إلى النغمة/الإشارة الصوتية ثم خمّن مصدرها أو معناها قبل كشف الإجابة.
+                        استمع إلى وصف صوتي واقعي ثم خمّن الشخصية قبل كشف الإجابة.
                     </p>
                 </div>
 
@@ -579,6 +579,7 @@
 
     <div id="toastBanner" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-950 text-sky-200 border border-blue-600/70 px-4 py-2.5 rounded-2xl text-xs font-extrabold shadow-xl z-50 max-w-xs text-center"></div>
 
+    <script src="./question-bank.js"></script>
     <script>
         const SERVER_CUSTOM_QUESTIONS = [];
 
@@ -1517,7 +1518,7 @@
                         id: "guess_sound_cat",
                         name: "خمّن الصوت",
                         icon: "🔊",
-                        desc: "اضغط على زر تشغيل الصوت للاستماع إلى النغمة/الإشارة الصوتية وتخمينها!",
+                        desc: "استمع إلى وصف صوتي عن شخصية مشهورة، ثم خمن هويتها قبل كشف الإجابة.",
                         questions: {
                             200: [
                                 { q: "استمع إلى الصوت ثم خمّن مصدره.", a: "دقات ساعة", extra: "صوت متكرر بإيقاع ثابت.", soundPattern: "tick" },
@@ -1937,10 +1938,34 @@
             if (sub.isWalaKalima) {
                 return `wala:${normalizeQuestionText(item.barcodeCode || item.a || item.q)}`;
             }
-            if (sub.id === "guess_sound_cat" && item.soundPattern) {
-                return `sound:${item.soundPattern}`;
+            if (sub.id === "guess_sound_cat") {
+                return `sound:${normalizeQuestionText(item.spokenClue || item.soundPattern || item.a || item.q)}`;
             }
             return `question:${normalizeQuestionText(item.q)}`;
+        }
+
+        function applyQuestionBankRevisions() {
+            const revisions = window.GAME_QUESTION_REVISIONS;
+            if (!revisions) {
+                throw new Error("The revised question bank did not load.");
+            }
+            let revisedCount = 0;
+            GAME_CATALOG.forEach(group => {
+                group.subCategories.forEach(sub => {
+                    const revisedQuestions = revisions[sub.id];
+                    if (!revisedQuestions) return;
+                    sub.questions = Object.fromEntries(
+                        [200, 400, 600].map(level => [
+                            level,
+                            revisedQuestions[level].map(question => ({ ...question }))
+                        ])
+                    );
+                    revisedCount++;
+                });
+            });
+            if (revisedCount === 0) {
+                throw new Error("No matching categories were found in the revised question bank.");
+            }
         }
 
         function normalizeGameCatalog() {
@@ -1993,6 +2018,7 @@
             }
         }
 
+        applyQuestionBankRevisions();
         normalizeGameCatalog();
 
         const STORAGE_CUSTOM_Q_KEY = "challenge_board_custom_questions_v1";
@@ -2635,7 +2661,7 @@
             }
 
             const soundBox = document.getElementById("soundChallengeBox");
-            if (qData.soundPattern) {
+            if (qData.soundPattern || qData.spokenClue) {
                 soundBox.classList.remove("hidden");
             } else {
                 soundBox.classList.add("hidden");
@@ -2668,104 +2694,23 @@
         }
 
         function playCurrentQuestionSound() {
-            const pattern = currentQuestionObj && currentQuestionObj.data ? currentQuestionObj.data.soundPattern : "chime";
-            try {
-                const ctx = getAudioContext();
-                if (!ctx) return;
-                const now = ctx.currentTime;
-                const tone = (frequency, offset, duration, type = "sine", volume = 0.08, endFrequency = frequency) => {
-                    const osc = ctx.createOscillator();
-                    const gain = ctx.createGain();
-                    osc.connect(gain);
-                    gain.connect(ctx.destination);
-                    osc.type = type;
-                    osc.frequency.setValueAtTime(frequency, now + offset);
-                    if (endFrequency !== frequency) {
-                        osc.frequency.linearRampToValueAtTime(endFrequency, now + offset + duration);
-                    }
-                    gain.gain.setValueAtTime(volume, now + offset);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + offset + duration);
-                    osc.start(now + offset);
-                    osc.stop(now + offset + duration);
-                };
-
-                if (pattern === "tick") {
-                    [0, 0.4, 0.8, 1.2].forEach((offset, index) => {
-                        tone(index % 2 === 0 ? 1050 : 780, offset, 0.07, "square", 0.07);
-                    });
-                } else if (pattern === "alarm") {
-                    const osc = ctx.createOscillator();
-                    const gain = ctx.createGain();
-                    osc.connect(gain);
-                    gain.connect(ctx.destination);
-                    osc.type = "sawtooth";
-                    osc.frequency.setValueAtTime(340, now);
-                    osc.frequency.linearRampToValueAtTime(860, now + 0.65);
-                    osc.frequency.linearRampToValueAtTime(340, now + 1.3);
-                    osc.frequency.linearRampToValueAtTime(860, now + 1.95);
-                    gain.gain.setValueAtTime(0.09, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 2);
-                    osc.start(now);
-                    osc.stop(now + 2);
-                } else if (pattern === "notify") {
-                    [0, 0.16].forEach((offset, idx) => {
-                        tone(idx === 0 ? 660 : 880, offset, 0.18, "sine", 0.11);
-                    });
-                } else if (pattern === "sonar") {
-                    tone(1180, 0, 0.65, "sine", 0.12, 740);
-                    tone(880, 0.32, 0.8, "sine", 0.045, 520);
-                } else if (pattern === "doorbell") {
-                    tone(659, 0, 0.35, "sine", 0.12);
-                    tone(523, 0.4, 0.55, "sine", 0.12);
-                } else if (pattern === "powerdown") {
-                    tone(720, 0, 0.8, "triangle", 0.12, 160);
-                } else if (pattern === "kettle") {
-                    tone(720, 0, 1.35, "sawtooth", 0.055, 1650);
-                    tone(1440, 0.9, 0.5, "sine", 0.025, 1750);
-                } else if (pattern === "engine") {
-                    tone(65, 0, 0.7, "sawtooth", 0.16, 125);
-                    tone(125, 0.7, 0.8, "sawtooth", 0.12, 82);
-                } else if (pattern === "whistle") {
-                    tone(2100, 0, 0.7, "sine", 0.1, 2450);
-                    tone(2450, 0.72, 0.45, "sine", 0.08, 2100);
-                } else if (pattern === "phone") {
-                    [0, 0.55, 1.45, 2].forEach(offset => {
-                        tone(440, offset, 0.4, "sine", 0.06);
-                        tone(480, offset, 0.4, "sine", 0.06);
-                    });
-                } else if (pattern === "thunder") {
-                    const length = Math.floor(ctx.sampleRate * 1.5);
-                    const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
-                    const samples = buffer.getChannelData(0);
-                    for (let i = 0; i < length; i++) {
-                        samples[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, 2);
-                    }
-                    const noise = ctx.createBufferSource();
-                    const filter = ctx.createBiquadFilter();
-                    const gain = ctx.createGain();
-                    noise.buffer = buffer;
-                    filter.type = "lowpass";
-                    filter.frequency.setValueAtTime(240, now);
-                    noise.connect(filter);
-                    filter.connect(gain);
-                    gain.connect(ctx.destination);
-                    gain.gain.setValueAtTime(0.55, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 1.5);
-                    noise.start(now);
-                    noise.stop(now + 1.5);
-                    tone(58, 0.12, 1.3, "sine", 0.12, 42);
-                } else if (pattern === "keyboard") {
-                    [0, 0.12, 0.21, 0.39, 0.48, 0.62].forEach((offset, index) => {
-                        tone(1250 - (index % 3) * 130, offset, 0.045, "square", 0.035);
-                    });
-                    tone(880, 0.82, 0.16, "sine", 0.08);
-                    tone(1175, 1, 0.2, "sine", 0.08);
-                } else {
-                    [440, 554.37, 659.25].forEach((frequency, index) => {
-                        tone(frequency, index * 0.15, 0.25, "triangle", 0.1);
-                    });
-                }
-            } catch (_) {}
+            const audioData = currentQuestionObj && currentQuestionObj.data;
+            if (!audioData || !audioData.spokenClue) {
+                showToast("لا يوجد تلميح صوتي لهذا السؤال");
+                return;
+            }
+            if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+                showToast("متصفحك لا يدعم تشغيل التلميحات الصوتية");
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(audioData.spokenClue);
+            utterance.lang = "ar-SA";
+            utterance.rate = 0.88;
+            utterance.onerror = () => showToast("تعذر تشغيل التلميح الصوتي");
+            const arabicVoice = window.speechSynthesis.getVoices().find(voice => voice.lang && voice.lang.toLowerCase().startsWith("ar"));
+            if (arabicVoice) utterance.voice = arabicVoice;
+            window.speechSynthesis.speak(utterance);
         }
 
         function startQuestionTimer() {
